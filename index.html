@@ -130,6 +130,10 @@ h2{font-size:1.2rem}
 .tag.focus-partial{background:var(--accent-soft);color:var(--accent-ink)}
 .tag.focus-unconfirmed{background:var(--gray-soft);color:var(--gray-ink);border:1px dashed var(--gray-ink)}
 .tag.type{background:var(--gray-soft);color:var(--gray-ink)}
+.tag.tal{background:transparent;border:1.5px solid var(--tc);color:var(--ink)}
+.tag.tal::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tc);margin-right:5px;vertical-align:1px}
+.chip.tal[aria-pressed="true"]{background:var(--tc);border-color:var(--tc);color:#fff}
+.card{border-top:4px solid var(--tc,var(--line))}
 .tag.caution{background:var(--warn-soft);color:var(--warn)}
 .tag.absent{background:var(--ink);color:var(--surface)}
 .items{margin:0;padding-left:1.15em;font-size:.92rem}
@@ -198,6 +202,7 @@ footer p{margin-bottom:10px;max-width:80ch}
       <div class="seg days" role="group" id="daySeg" data-i18n-aria="filter_day"></div>
       <input type="search" class="search" id="q" autocomplete="off" data-i18n-ph="search_ph" data-i18n-aria="search_ph">
     </div>
+    <div class="chips" id="talChips" role="group" data-i18n-aria="filter_tal"></div>
     <div class="chips" id="chips"></div>
     <div class="tb-meta"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="reset" data-i18n="reset"></button></div>
   </div>
@@ -411,7 +416,180 @@ const CIRCLES = [
     items:{ zh:['【寄售】なでこ 結城さくな cosplay 寫真集『L\'ÉCUME DES MERS』','9-nine- cosplay 寫真集（其他作品）'], ja:['【委託】なでこ 結城さくな コスプレ写真集『L\'ÉCUME DES MERS』','9-nine- コスプレ写真集（別ジャンル）'] },
     cos:{ zh:'【寄售】なでこ『L\'ÉCUME DES MERS』（第 3 天）', ja:'【委託】なでこ『L\'ÉCUME DES MERS』（3日目）' },
     links:[ { url:'https://x.com/itsnadeko/status/2133178866575593674', label:{ zh:'なでこ お品書き', ja:'なでこ お品書き' } } ],
-    note:{ zh:'與 9-nine- 結城希亜本一起買的「結城套組」有折扣。', ja:'9-nine- 結城希亜本との「結城セット」で割引あり。' } }
+    note:{ zh:'與 9-nine- 結城希亜本一起買的「結城套組」有折扣。', ja:'9-nine- 結城希亜本との「結城セット」で割引あり。' } },
+
+  /* ============ hololive：さくらみこ ============ */
+  { id:'d2-w2-o06ab', day:2, hall:'西2', block:'お', space:'06ab', circle:'White　Koron', author:'くろねころん', handle:'kuronekoron2', talents:['miko'],
+    focus:'main', types:['book','goods'], tweetId:'2132780348513935750',
+    items:{ zh:['新刊：第 4 本みこち單人本（聖誕みこち封面，客座 4 名）','周邊'], ja:['新刊：4冊目のみこち単独本（サンタみこち表紙・ゲスト4名）','グッズ'] },
+    links:[ { url:'https://x.com/kuronekoron2/status/2118636228799250518', label:{ zh:'當選公告', ja:'当選告知' } } ] },
+  { id:'d2-w2-o07a', day:2, hall:'西2', block:'お', space:'07a', circle:'ぽてとすふぇあ', author:'いも坊や', handle:'imobouya', talents:['miko'],
+    focus:'main', types:['book','goods'], tweetId:'2134263890309701797',
+    items:{ zh:['全彩插畫本『桜＊吹雪Ⅲ』（さくらみこ×白上フブキ）','再版『桜＊吹雪Ⅱ』','壓克力立牌・壓克力鑰匙圈（4 款）'], ja:['フルカラーイラスト本『桜＊吹雪Ⅲ』（さくらみこ×白上フブキ）','【再版】『桜＊吹雪Ⅱ』','アクスタ・アクキー（全4種）'] } },
+  { id:'d2-w2-o07b', day:2, hall:'西2', block:'お', space:'07b', circle:'サツキイロ。', author:'さくらめい', handle:'sakura_dan5', talents:['miko'],
+    focus:'main', types:['book'], tweetId:'2133164045780082877',
+    items:{ zh:['新刊（みこち封面）'], ja:['新刊（みこち表紙）'] } },
+  { id:'d2-w2-o08a', day:2, hall:'西2', block:'お', space:'08a', circle:'ピーチメロウ', author:'ミケ', handle:'Mi_Ke0224', talents:['miko'],
+    focus:'main', types:['book','goods'], tweetId:'2132391887248220513',
+    items:{ zh:['新刊','新刊套組（附みこち壓克力立牌）','既刊套組（少量）'], ja:['新刊','新刊セット（みこちアクスタ付き）','既刊セット（少数）'] },
+    links:[ { url:'https://x.com/Mi_Ke0224/status/2132780087468769283', label:{ zh:'立牌樣品', ja:'アクスタ見本' } } ] },
+  { id:'d2-w2-o09b', day:2, hall:'西2', block:'お', space:'09b', circle:'おこめのきもち', author:'shie（しいちゃん）', handle:'shiechyan', talents:['miko'],
+    focus:'main', types:['book','goods'], tweetId:'2133872402538930417',
+    items:{ zh:['みこち新刊','みこち新周邊','過去周邊・既刊（少量）'], ja:['みこち新刊','みこち新作グッズ','過去グッズ・既刊（少数）'] } },
+  { id:'d2-w2-a29ab', day:2, hall:'西2', block:'あ', space:'29ab', circle:'おうち大好きインドア派', author:'岐兎こるた', handle:'kito_koruta', talents:['miko'],
+    focus:'main', types:['book','goods'], tweetId:'2133500882000244773',
+    items:{ zh:['みこ單人插畫本','2nd LIVE 主題壓克力立牌','灰姑娘みこち 立體場景壓克力立牌'], ja:['みこ単独イラスト本','2ndLIVEテーマのアクスタ','シンデレラみこち ジオラマアクスタ'] },
+    links:[ { url:'https://x.com/kito_koruta/status/2128438613616795993', label:{ zh:'場景立牌', ja:'ジオラマアクスタ' } } ],
+    note:{ zh:'新刊套組已在メロンブックス開放預約。', ja:'新刊セットはメロンブックスで予約受付中。' } },
+  { id:'d2-w2-e33ab', day:2, hall:'西2', block:'え', space:'33ab', circle:'しゅわしゅわ大社', author:'ラムネ花火', handle:'kimagure_13', talents:['miko'],
+    focus:'main', types:['book'], tweetId:'2126994585649918316',
+    items:{ zh:['連載漫畫第 13 集（封面是さくらみこ）'], ja:['シリーズ漫画 第13巻（表紙はさくらみこ）'] } },
+  { id:'d2-w2-e32a', day:2, hall:'西2', block:'え', space:'32a', circle:'しゃこー堂', author:null, handle:null, talents:['miko'],
+    focus:'main', types:['book'],
+    items:{ zh:['【短篇集】『すいちゃんみこちゃんのこと甘やかしすぎ！』','【短篇集】『ビジパ大好きみこめっつ』'], ja:['【短編集】『すいちゃんみこちゃんのこと甘やかしすぎ！』','【短編集】『ビジパ大好きみこめっつ』'] },
+    note:{ zh:'品項取自 Web Catalog 的社團 PR。', ja:'頒布物はWebカタログのサークルPRより。' } },
+  { id:'d2-w2-a15a', day:2, hall:'西2', block:'あ', space:'15a', circle:'路地裏同盟', author:null, handle:'rojiura1515', talents:['miko'],
+    focus:'main', types:['goods'], tweetId:'2128807778684678618',
+    items:{ zh:['遊戲墊「さくらみこ SECRET Ver.」'], ja:['プレイマット「さくらみこ SECRET Ver.」'] } },
+  { id:'d2-w2-a25ab', day:2, hall:'西2', block:'あ', space:'25ab', circle:'空色姉妹', author:null, handle:null, talents:['miko'],
+    focus:'main', types:['goods'],
+    items:{ zh:['さくらみこ 等身大掛軸'], ja:['さくらみこ等身大タペストリー'] },
+    note:{ zh:'在 Web Catalog 以「さくらみこ」搜尋時列出。賣子為 cosplayer 芹伽るぅ（@ruu_serika），當天服裝未確認。', ja:'Webカタログで「さくらみこ」検索にヒット。売り子はレイヤーの芹伽るぅさん（@ruu_serika）、当日の衣装は未確認。' } },
+  { id:'d2-w2-i03a', day:2, hall:'西2', block:'い', space:'03a', circle:'ねくまい', author:'ねく', handle:'neeek002869', talents:['miko'],
+    focus:'main', types:['cosplay'], tweetId:'2133156433122447751',
+    items:{ zh:['さくらみこ 2nd LIVE 衣裝 cosplay 寫真集『Sakura in Bloom』'], ja:['さくらみこ 2ndライブ衣装 コスプレ写真集『Sakura in Bloom』'] },
+    cos:{ zh:'ねく『Sakura in Bloom』— さくらみこ 2nd LIVE 衣裝', ja:'ねく『Sakura in Bloom』— さくらみこ 2ndライブ衣装' } },
+  { id:'d2-w2-e05ab', day:2, hall:'西2', block:'え', space:'05ab', circle:'松脂販売店', author:'まつやに', handle:'DD29941198', talents:['miko'],
+    focus:'partial', types:['goods'], tweetId:'2131042103107215531',
+    items:{ zh:['みこち主題 發光樹脂吊飾','其他樹脂周邊'], ja:['みこちモチーフの光るレジンチャーム','レジングッズ'] } },
+  { id:'d2-w2-a11ab', day:2, hall:'西2', block:'あ', space:'11ab', circle:'うめぼしもどき', author:'羽鳥えんる（委託）', handle:'enru_ya', talents:['miko'],
+    focus:'partial', types:['goods'], tweetId:'2130671369612615720',
+    items:{ zh:['遊戲墊（含みこち）'], ja:['プレイマット（みこち含む）'] },
+    note:{ zh:'羽鳥えんる 在此攤位委託販售。', ja:'羽鳥えんるさんの委託頒布。' } },
+  { id:'d2-w2-i24b', day:2, hall:'西2', block:'い', space:'24b', circle:'可哀想は可愛い', author:null, handle:null, talents:['miko'],
+    focus:'partial', types:['book'],
+    items:{ zh:['『お嬢様みこちとメイドすいちゃん』'], ja:['『お嬢様みこちとメイドすいちゃん』'] },
+    note:{ zh:'品項取自 Web Catalog 的社團 PR。', ja:'頒布物はWebカタログのサークルPRより。' } },
+  { id:'d2-w2-ke09b', day:2, hall:'西2', block:'け', space:'09b', circle:'ハチマルロク', author:'しを', handle:'7se806', talents:['miko','nene'],
+    focus:'unconfirmed', types:[], wc:'さくらみこ／桃鈴ねね' },
+  { id:'d2-w-ka13ab', day:2, hall:'西', block:'か', space:'13ab', circle:'永遠線香花火', author:null, handle:null, talents:['miko','ayame'],
+    focus:'unconfirmed', types:[], wc:'さくらみこ／百鬼あやめ' },
+  { id:'d2-w2-o10a', day:2, hall:'西2', block:'お', space:'10a', circle:'おっちゃんな唄', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d2-w2-o10b', day:2, hall:'西2', block:'お', space:'10b', circle:'Gloomy Groove', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
+  { id:'d2-w2-o31b', day:2, hall:'西2', block:'お', space:'31b', circle:'ひまわりロケット', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d2-w2-o50b', day:2, hall:'西2', block:'お', space:'50b', circle:'まめもち', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d2-w2-e32b', day:2, hall:'西2', block:'え', space:'32b', circle:'よもぎのき', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
+  { id:'d2-w2-e37a', day:2, hall:'西2', block:'え', space:'37a', circle:'C.R.C.', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
+  { id:'d2-w2-e50b', day:2, hall:'西2', block:'え', space:'50b', circle:'CircleまStar。', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d2-w-u31ab', day:2, hall:'西', block:'う', space:'31ab', circle:'博衣亭', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d2-w2-ko11ab', day:2, hall:'西2', block:'こ', space:'11ab', circle:'Akowarium', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d1-w2-so02a', day:1, hall:'西2', block:'そ', space:'02a', circle:'ねこちゃんかわいい', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d1-e7-H23a', day:1, hall:'東7', block:'H', space:'23a', circle:'はっさくだいふく', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d1-s-s27a', day:1, hall:'南', block:'s', space:'27a', circle:'MK-M2 Seeker', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d1-s1-k24a', day:1, hall:'南1', block:'k', space:'24a', circle:'音色符', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
+
+  /* ============ hololive：百鬼あやめ ============ */
+  { id:'d2-w2-o13ab', day:2, hall:'西2', block:'お', space:'13ab', circle:'えんどるふぃん', author:'いるか', handle:'1ruka34', talents:['ayame'],
+    focus:'partial', types:['goods'], tweetId:'2134091767695933719',
+    items:{ zh:['巫女あやめ 插畫滑鼠墊'], ja:['巫女あやめイラストのマウスパッド'] },
+    note:{ zh:'第 3 天另在 西1 ふ41a 出攤。', ja:'3日目は 西1 ふ41a にも参加。' } },
+  { id:'d2-w2-o14ab', day:2, hall:'西2', block:'お', space:'14ab', circle:'しろまんじゅう', author:'幻中ふみ', handle:'fumibeing', talents:['ayame'],
+    focus:'unconfirmed', types:[],
+    note:{ zh:'作者常發 #百鬼絵巻 插畫並已完成入稿；頒布內容未確認。', ja:'#百鬼絵巻 を継続投稿・入稿済み。頒布物は未確認。' } },
+  { id:'d2-w2-o15b', day:2, hall:'西2', block:'お', space:'15b', circle:'おちゃえりあす', author:'もるれろ', handle:'morurero_929', talents:['ayame'],
+    focus:'partial', types:['goods'], tweetId:'2133752819698258232',
+    items:{ zh:['繪馬（あやめ・フブキ・ミオ 三人）'], ja:['絵馬（あやめ・フブキ・ミオの3人分）'] },
+    note:{ zh:'這次沒有新刊。', ja:'今回は新刊なし。' } },
+  { id:'d2-w2-o16a', day:2, hall:'西2', block:'お', space:'16a', circle:'鷲ノ宮寺', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w2-o17a', day:2, hall:'西2', block:'お', space:'17a', circle:'シュガーワールド', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w2-o18a', day:2, hall:'西2', block:'お', space:'18a', circle:'あんこもちもち', author:'あんころろ', handle:'ankororo_afm', talents:['ayame'],
+    focus:'main', types:['book'], tweetId:'2129519204143628673',
+    items:{ zh:['新刊（あやめ插畫）','既刊（あやめ插畫）'], ja:['新刊（あやめちゃんイラスト）','既刊（あやめちゃんイラスト）'] } },
+  { id:'d2-w2-o18b', day:2, hall:'西2', block:'お', space:'18b', circle:'月見猫屋', author:'月光にゃ', handle:'tsukihikarinya', talents:['ayame'],
+    focus:'unconfirmed', types:[],
+    note:{ zh:'作者持續發表 #百鬼絵巻 系列插畫；頒布內容未確認。', ja:'#百鬼絵巻 のシリーズイラストを継続投稿。頒布物は未確認。' } },
+  { id:'d2-w2-o19ab', day:2, hall:'西2', block:'お', space:'19ab', circle:'Lainwand', author:'水瀬ハク', handle:'MK_haku', talents:['ayame'],
+    focus:'main', types:['book','goods'], tweetId:'2134248552515932383',
+    items:{ zh:['新刊（溫泉×余 封面）','新刊套組（附貼紙）','新作橡膠墊・月曆（當選時預告）','既刊周邊（價格有調整）'], ja:['新刊（温泉×余 表紙）','新刊セット（ステッカー付き）','新作ラバーマット・カレンダー（当選時告知）','既刊グッズ（価格改定あり）'] },
+    links:[ { url:'https://x.com/MK_haku/status/2133520801412657509', label:{ zh:'新刊封面', ja:'新刊表紙' } } ] },
+  { id:'d2-w2-o20ab', day:2, hall:'西2', block:'お', space:'20ab', circle:'はげちゃった', author:'HAGE', handle:'Ohagetty', talents:['ayame'],
+    focus:'main', types:['book'], tweetId:'2134212158531764654',
+    items:{ zh:['多本描き下ろし新刊'], ja:['描き下ろし新刊多数'] },
+    note:{ zh:'在 Web Catalog 以「百鬼あやめ」搜尋時列出；會後有通販。第 3 天另在 西1 は49b 出攤。', ja:'Webカタログで「百鬼あやめ」検索にヒット。事後通販あり。3日目は 西1 は49b にも参加。' } },
+  { id:'d2-w2-i06a', day:2, hall:'西2', block:'い', space:'06a', circle:'ちね部屋', author:'ちねつ', handle:'Chinetttu', talents:['ayame'],
+    focus:'main', types:['cosplay'], tweetId:'2128783520441278969',
+    items:{ zh:['百鬼あやめ 軍服 cosplay 寫真集（C109 新刊封面）'], ja:['百鬼あやめ 軍服衣装 コスプレ写真集（C109新刊表紙）'] },
+    cos:{ zh:'ちねつ — 百鬼あやめ 軍服 cosplay 寫真集', ja:'ちねつ — 百鬼あやめ 軍服コスプレ写真集' },
+    note:{ zh:'第 1 天另在 東2 テ14a 出攤；寫真集在哪一天販售請以本人告知為準。', ja:'1日目は 東2 テ14a にも参加。写真集の頒布日は本人の告知をご確認ください。' } },
+  { id:'d2-w2-o33ab', day:2, hall:'西2', block:'お', space:'33ab', circle:'果廿酢 / かにジュース', author:null, handle:null, talents:['ayame','nene'],
+    focus:'partial', types:['book'],
+    items:{ zh:['『大空さん家のかなでちゃん』','『ラプラス侵略中！』','『はたらけ！SSRB（仮）』'], ja:['『大空さん家のかなでちゃん』','『ラプラス侵略中！』','『はたらけ！SSRB（仮）』'] },
+    note:{ zh:'在 Web Catalog 以「百鬼あやめ」「桃鈴ねね」搜尋時列出，品項取自社團 PR；兩人的登場比例未確認。', ja:'Webカタログで「百鬼あやめ」「桃鈴ねね」検索にヒット（頒布物はサークルPRより）。登場割合は未確認。' } },
+  { id:'d2-w2-a45ab', day:2, hall:'西2', block:'あ', space:'45ab', circle:'Stella Lucia', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w-u37b', day:2, hall:'西', block:'う', space:'37b', circle:'日のあたる場所', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w2-ko35ab', day:2, hall:'西2', block:'こ', space:'35ab', circle:'Sepia Color', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w2-i29a', day:2, hall:'西2', block:'い', space:'29a', circle:'BABOA', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w-ku44a', day:2, hall:'西', block:'く', space:'44a', circle:'V中部', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d1-e7-E33a', day:1, hall:'東7', block:'E', space:'33a', circle:'（社團名未查到）', author:'remi', handle:'swi_m_ingoo', talents:['ayame'],
+    focus:'main', types:['book'], tweetId:'2132818291244867830',
+    items:{ zh:['新刊漫畫『百鬼ONSEN夜行』（A5／30 頁／全年齡）'], ja:['新刊漫画『百鬼ONSEN夜行』（A5／30P／全年齢）'] } },
+
+  /* ============ hololive：桃鈴ねね ============ */
+  { id:'d2-w2-ke02a', day:2, hall:'西2', block:'け', space:'02a', circle:'くるくるまわる', author:'くるす', handle:'kuru_3939', talents:['nene'],
+    focus:'main', types:['goods'], tweetId:'2133869925295116505',
+    items:{ zh:['女僕ねねち 大型壓克力立牌（附展示台座）','トワ 周邊'], ja:['メイドねねち BIGアクスタ（ディスプレイ台座付き）','トワ様グッズ'] } },
+  { id:'d2-w2-ke06a', day:2, hall:'西2', block:'け', space:'06a', circle:'あまはねの湯', author:'あまくも', handle:'_amakumo', talents:['nene'], focus:'unconfirmed', types:[], wc:'桃鈴ねね' },
+  { id:'d2-w2-ke07a', day:2, hall:'西2', block:'け', space:'07a', circle:'みみんがみ', author:'みみに', handle:'gigi_mimi3', talents:['nene'],
+    focus:'main', types:['book','goods'], tweetId:'2134272146268619164',
+    items:{ zh:['ねねち滿載的新刊','壓克力立牌・壓克力鑰匙圈','瀏海夾・段數記號扣 等'], ja:['ねねちたっぷりの新刊','アクスタ・アクキー','前髪クリップ・ステッチマーカー ほか'] } },
+  { id:'d2-w2-ke07b', day:2, hall:'西2', block:'け', space:'07b', circle:'どろーどろぉ', author:'どろー', handle:'Draw_doro', talents:['nene'],
+    focus:'unconfirmed', types:[], tweetId:'2127152433562562943',
+    note:{ zh:'作者發表了「お団子ねねち」色紙草稿；其他頒布內容未確認。', ja:'「お団子ねねち」の色紙ラフを投稿。その他の頒布物は未確認。' } },
+  { id:'d2-w2-ke08a', day:2, hall:'西2', block:'け', space:'08a', circle:'ヒイロイズム', author:'悠夜アキハル', handle:'hiiro_yuya2nd', talents:['nene'],
+    focus:'main', types:['book','goods'], tweetId:'2131717731460477212',
+    items:{ zh:['新刊插畫集『キミの日常にねねいろLog』（2025–26 X 作品精選＋4 張新繪）','兔女郎聖誕ねねち 燙金壓克力立牌','Q 版壓克力立牌 2・ピー滑鼠墊鑰匙圈','ねっこ 夜光壓克力鑰匙圈・ねぽらぼ 全像壓克力立牌','【委託】EQ8 的おかゆ・ねね周邊'], ja:['新刊イラスト集『キミの日常にねねいろLog』（2025〜26年のX投稿＋描き下ろし4枚）','バニーサンタねねち 箔押しアクスタ','ミニキャラアクスタ2・ピーマウスパッドキーホルダー','ねっこ蓄光アクキー・ねぽらぼ ホロアクスタ','【委託】EQ8さんのおかゆ・ねねグッズ'] },
+    links:[ { url:'https://x.com/hiiro_yuya2nd/status/2128482563895574741', label:{ zh:'周邊一覽', ja:'グッズ一覧' } },
+            { url:'https://x.com/hiiro_yuya2nd/status/2132436958622151142', label:{ zh:'EQ8 委託', ja:'EQ8 委託' } } ],
+    note:{ zh:'新刊已在メロンブックス開放預約（附燙金明信片特典）。', ja:'新刊はメロンブックスで予約受付中（厚盛り箔ポストカード特典付き）。' } },
+  { id:'d2-w-u04a', day:2, hall:'西', block:'う', space:'04a', circle:'Guild Plus', author:null, handle:null, talents:['nene'], focus:'unconfirmed', types:[], wc:'桃鈴ねね' },
+  { id:'d2-w-u02ab', day:2, hall:'西', block:'う', space:'02ab', circle:'新緑バンガード', author:null, handle:null, talents:['nene'],
+    focus:'partial', types:['book'], caution:true,
+    items:{ zh:['ねねち新刊（成人向）','白上フブキ 本'], ja:['ねねち新刊（成人向け）','白上フブキ本'] },
+    note:{ zh:'品項取自 Web Catalog 的社團 PR。', ja:'頒布物はWebカタログのサークルPRより。' } },
+
+  /* ============ hololive：FUWAMOCO ============ */
+  { id:'d2-w2-i18b', day:2, hall:'西2', block:'い', space:'18b', circle:'うさうさみさや', author:'あしやみさき', handle:'0603panini', talents:['fwmc'],
+    focus:'main', types:['cosplay','goods'], tweetId:'2131004405252260087',
+    items:{ zh:['FUWAMOCO cosplay 寫真集（A4／60 頁，¥3000）','新刊套組（寫真集＋正月 大型壓克力立牌＋拍立得，¥6000）','抽獎'], ja:['FUWAMOCO コスプレ写真集（A4／60P・¥3000）','新刊セット（写真集＋お正月BIGアクスタ＋チェキ・¥6000）','くじ'] },
+    note:{ zh:'預留表單在お品書き貼文的回覆中。', ja:'お取り置きフォームはお品書きポストのリプ欄。' },
+    cos:{ zh:'あしやみさき — FUWAMOCO cosplay 寫真集（本人當天穿正月フワワ服裝）', ja:'あしやみさき — FUWAMOCOコスプレ写真集（当日はお正月フワワ衣装で参加）' },
+    links:[ { url:'https://x.com/0603panini/status/2133896192459423829', label:{ zh:'最新お品書き', ja:'最新お品書き' } },
+            { url:'https://x.com/0603panini/status/2118679460199448906', label:{ zh:'當天服裝預告', ja:'当日衣装の告知' } } ] },
+  { id:'d2-w2-i35a', day:2, hall:'西2', block:'い', space:'35a', circle:'MochiDaruma', author:'餅雪', handle:'Gigfor1', talents:['fwmc'],
+    focus:'partial', types:['goods','book'], tweetId:'2133915095868809434',
+    items:{ zh:['「フワモコお散歩」壓克力立牌（12×12 cm）','新刊搞笑漫畫（B5／28 頁）'], ja:['「フワモコお散歩アクスタ」（12×12cm）','新刊ギャグ漫画（B5／28P）'] } },
+  { id:'d2-w2-ko41a', day:2, hall:'西2', block:'こ', space:'41a', circle:'snowmya', author:null, handle:null, talents:['fwmc'], focus:'unconfirmed', types:[], wc:'モココ' },
+  { id:'d2-w2-ko42ab', day:2, hall:'西2', block:'こ', space:'42ab', circle:'チーズ屋', author:'Mauve', handle:'MauveSR', talents:['fwmc'],
+    focus:'main', types:['goods'], tweetId:'2130948930833879233',
+    items:{ zh:['FUWAMOCO 新作壓克力立牌'], ja:['FUWAMOCO 新作アクスタ'] },
+    note:{ zh:'第 1 天另以「WATA★PUNCH」在 南2 b23b 出攤。', ja:'1日目は「WATA★PUNCH」として 南2 b23b にも参加。' } },
+  { id:'d2-w2-ko45ab', day:2, hall:'西2', block:'こ', space:'45ab', circle:'MIKUZIN', author:'ちゃむ', handle:'mikuzin24', talents:['fwmc'],
+    focus:'partial', types:['goods'], tweetId:'2118662368863596583',
+    items:{ zh:['フワモコ 換裝毛絨徽章'], ja:['フワモコ着せ替えふわふわ缶バッジ'] } },
+  { id:'d2-w2-ko46a', day:2, hall:'西2', block:'こ', space:'46a', circle:'chenchen', author:null, handle:null, talents:['fwmc'], focus:'unconfirmed', types:[], wc:'モココ' },
+  { id:'d2-w2-ko46b', day:2, hall:'西2', block:'こ', space:'46b', circle:'すちね工房', author:null, handle:null, talents:['fwmc'],
+    focus:'main', types:['book','goods'],
+    items:{ zh:['『BAUtiful everyday!』','FUWAMOCO 掛軸'], ja:['『BAUtiful everyday!』','FUWAMOCOタペストリー'] },
+    note:{ zh:'品項取自 Web Catalog 的社團 PR。', ja:'頒布物はWebカタログのサークルPRより。' } },
+  { id:'d2-w2-ko47a', day:2, hall:'西2', block:'こ', space:'47a', circle:'にゃまにく', author:'ゆっけ', handle:'yukkenya', talents:['fwmc'],
+    focus:'main', types:['goods'], tweetId:'2133542954228998312',
+    items:{ zh:['FUWAMOCO 周邊套組（附壓克力藝術板特典）'], ja:['FUWAMOCOグッズセット（アクリルアートボード特典付き）'] } },
+  { id:'d2-w2-ko51b', day:2, hall:'西2', block:'こ', space:'51b', circle:'ＢＬＵＥ　ＡＭＢＩＥＮＣＥ', author:null, handle:null, talents:['fwmc'], focus:'unconfirmed', types:[], wc:'モココ' },
+  { id:'d2-w1-no11ab', day:2, hall:'西1', block:'の', space:'11ab', circle:'くるみゆべし', author:'クルミ', handle:'k_purarine', talents:['fwmc'],
+    focus:'main', types:['cosplay'], tweetId:'2133175473169707487',
+    items:{ zh:['モココ cosplay 寫真集（含美國・新加坡外拍）','ブルアカ 寫真集（其他作品）'], ja:['モココ コスプレ写真集（アメリカ・シンガポール撮影分も収録）','ブルアカ写真集（別ジャンル）'] },
+    cos:{ zh:'クルミ — モココ cosplay 寫真集', ja:'クルミ — モココ コスプレ写真集' },
+    links:[ { url:'https://x.com/k_purarine/status/2118626299879342320', label:{ zh:'當選公告', ja:'当選告知' } } ] }
 ];
 
 /* 會場 cosplay・賣子情報（皆為未確定資訊） */
@@ -424,8 +602,27 @@ const COS_NOTES = [
     url:'https://x.com/hiiragisensei/status/2120093974455369978' },
   { zh:'なでこ在 12/16 的回覆中表示會在「西 い40ab」（てん写室）擔任賣子。回覆寫的是「2日目」，但該攤位排在第 3 天（12/31），日期與服裝請以本人告知為準。',
     ja:'なでこさんが12/16のリプライで「西い40abで売り子します」と投稿。リプライでは「2日目」とありますが、同スペース（てん写室）は3日目（12/31）の配置です。日程・衣装は本人の告知をご確認ください。',
-    url:'https://x.com/itsnadeko/status/2133047774472262062' }
+    url:'https://x.com/itsnadeko/status/2133047774472262062' },
+  { zh:'【FUWAMOCO】雙胞胎 coser（@nikapiryuu25・@fuwafuwacos25）預告第 2 天（12/30）以正月版フワモコ 雙人 cos 參加。@fuwafuwacos25 第 1 天可能 cos さくらみこ（未定）。',
+    ja:'【FUWAMOCO】双子レイヤー（@nikapiryuu25・@fuwafuwacos25）が2日目（12/30）にお正月フワモコで参加予定と告知。@fuwafuwacos25 さんは1日目さくらみこの可能性あり（未定）。',
+    url:'https://x.com/i/status/2130460560382931320' },
+  { zh:'【FUWAMOCO】西2 う13a「秋ひらめ」預告由 coser 擔任賣子：daten（モココ）、こむぎぎむ（フワワ）。',
+    ja:'【FUWAMOCO】西2 う13a「秋ひらめ」で、daten さん（モココ）・こむぎぎむさん（フワワ）がコスプレ売り子予定。',
+    url:'https://x.com/pieces_4ll/status/2133189805869789481' },
+  { zh:'【百鬼あやめ】coser まひな（西2 い16a「まひにゃ屋さん」）發表了あやめ cos 照片；攤位頒布內容與當天服裝未確認。',
+    ja:'【百鬼あやめ】まひなさん（西2 い16a「まひにゃ屋さん」）があやめコスを投稿。頒布物・当日衣装は未確認。',
+    url:'https://x.com/mahina_cos/status/2130600156378849472' }
 ];
+
+const TALENTS = {
+  sakuna:{ color:'#e0609a', zh:'結城さくな', ja:'結城さくな', kw:['結城昨日奈','さくな','さくたん','sakuna'] },
+  miko:  { color:'#ff5c8a', zh:'さくらみこ', ja:'さくらみこ', kw:['みこち','miko','35p','hololive','ホロライブ'] },
+  ayame: { color:'#c8323c', zh:'百鬼あやめ', ja:'百鬼あやめ', kw:['あやめ','余','百鬼','ayame','hololive','ホロライブ'] },
+  nene:  { color:'#f3a03a', zh:'桃鈴ねね', ja:'桃鈴ねね', kw:['ねねち','nene','hololive','ホロライブ'] },
+  fwmc:  { color:'#4a9fe0', zh:'FUWAMOCO', ja:'FUWAMOCO', kw:['フワモコ','フワワ','モココ','fuwawa','mococo','hololive','ホロライブ'] }
+};
+const TALENT_KEYS = Object.keys(TALENTS);
+const talentsOf = c => c.talents || ['sakuna'];
 
 const DAYS = {
   1:{ date:'12/29', zh:'二', ja:'火' },
@@ -436,20 +633,21 @@ const TYPE_ICON = { book:'📖', goods:'🧸', cosplay:'📷' };
 
 const I18N = {
   zh:{
-    title:'C109 結城さくな 攤位＆Cosplay 指南',
-    subtitle:'コミックマーケット109（2026 冬コミ）中，VTuber 結城さくな（結城昨日奈）相關社團與 cosplay 情報整理。',
+    title:'C109 結城さくな＋hololive 攤位＆Cosplay 指南',
+    subtitle:'コミックマーケット109（2026 冬コミ）中，VTuber 結城さくな（結城昨日奈），以及 hololive さくらみこ・百鬼あやめ・桃鈴ねね・FUWAMOCO 的相關社團與 cosplay 情報整理。',
     unofficial:'非官方粉絲整理', lang_label:'介面語言', theme_label:'切換深色／淺色',
     notice_head:'請注意', notice:'攤位與頒布物可能變動，請以各社團的最新告知為準。社團名與筆名已和 Comiket Web Catalog 核對。資料更新日：'+UPDATED+'。',
     venue:'東京ビッグサイト',
     day_n:n=>'第 '+n+' 天', day_full:(n,d)=>'第 '+n+' 天 '+d.date+'（'+d.zh+'）',
-    hero_none:'尚未查到相關社團', hero_d2:'さくな島：南1ホール「m」區 m14b〜m34，另有西1・西2 攤位', hero_d3:'東7・西2 有相關攤位',
+    hero_none:'尚未查到相關社團', hero_d1:'東・西・南 各區零星攤位（hololive 為主）', hero_d2:'さくな島：南1「m」區／hololive：西2「お」（みこ・あやめ）、「け」（ねね）、「こ」（FUWAMOCO）', hero_d3:'さくな：東7・西2 有相關攤位',
     hero_count:n=>n+' 個攤位',
-    filter_day:'日期', all:'全部',
+    filter_day:'日期', filter_tal:'依角色篩選', all:'全部',
+    wc_note:w=>'在 Comiket Web Catalog 以「'+w+'」搜尋時列出；頒布內容尚未確認。',
     type_book:'同人誌・插畫本', type_goods:'周邊', type_cosplay:'Cosplay 寫真集',
-    focus_main:'主打さくな', focus_partial:'部分相關', focus_unconfirmed:'未確認',
+    focus_main:'主打', focus_partial:'部分相關', focus_unconfirmed:'未確認',
     fav_only:'★ 只看收藏', search_ph:'搜尋社團、作者、攤位、商品…', reset:'清除篩選',
     count:(n,t)=>'顯示 '+n+' / '+t+' 筆',
-    island_title:'南1「m」區 攤位順序', island_hint:'依攤位號排列，並非實際平面圖。點一下可跳到該社團，★ 為已收藏。',
+    island_title:'さくな島：南1「m」區 攤位順序', island_hint:'依攤位號排列，並非實際平面圖。點一下可跳到該社團，★ 為已收藏。',
     list_title:'社團一覽', empty:'沒有符合條件的社團。', empty_day1:'目前沒有查到第 1 天（12/29）的結城さくな相關社團。',
     btn_embed:'展開 X 貼文', btn_collapse:'收合貼文', btn_open:'在 X 開啟', btn_profile:'X 個人頁', btn_search:'在 X 搜尋社團',
     fav_add:'加入收藏', fav_remove:'取消收藏',
@@ -457,28 +655,29 @@ const I18N = {
     embed_loading:'貼文載入中…', embed_fail:'無法內嵌這則貼文，請直接在 X 開啟。',
     items_none:'頒布內容尚未公布',
     cos_title:'Cosplay 專區', cos_books:'Cosplay 寫真集', cos_venue:'會場 cosplay・賣子情報', jump:'查看社團卡片', source:'出處',
-    cos_none:'截至 '+UPDATED+'，尚未查到公開表示會在 cosplay 區以結城さくな造型出現的告知（這類預定多半在活動前幾天才發表）。可用下方連結查看最新貼文。',
+    cos_none:'截至 '+UPDATED+'，以上之外尚未查到其他會在 cosplay 區出現的告知（這類預定多半在活動前幾天才發表）。可用下方連結查看各角色的最新貼文。',
     cos_s1:'X：結城さくな コスプレ C109', cos_s2:'X：#C109コスプレ さくな', cos_s3:'Yahoo!即時搜尋',
     f_sources:'資料來源', f_s1:'Comiket Web Catalog（社團名・筆名・攤位）', f_s2:'各社團作者在 X 的公開貼文（當選告知、お品書き）', f_s3:'Yahoo!リアルタイム検索', f_s4:'コミックマーケット109 官方資訊',
     f_about:'關於本頁',
-    f_disclaimer:'本頁是粉絲自行整理的非官方資訊，與結城さくな本人及コミックマーケット準備会無關。社團名、作品名的權利屬於各權利人。本頁不轉載任何插畫或照片，お品書き以 X 官方內嵌方式顯示原貼文。',
+    f_disclaimer:'本頁是粉絲自行整理的非官方資訊，與結城さくな、hololive／カバー株式会社、各成員本人及コミックマーケット準備会無關。社團名、作品名的權利屬於各權利人。本頁不轉載任何插畫或照片，お品書き以 X 官方內嵌方式顯示原貼文。',
     f_update:'更新方式：編輯本檔案內的 CIRCLES 陣列即可。標示「未確認」的項目表示尚未找到作者本人的明確告知。'
   },
   ja:{
-    title:'C109 結城さくな サークル＆コスプレまとめ',
-    subtitle:'コミックマーケット109（2026冬コミ）の、VTuber 結城さくな 関連サークル・コスプレ情報まとめ。',
+    title:'C109 結城さくな＋ホロライブ サークル＆コスプレまとめ',
+    subtitle:'コミックマーケット109（2026冬コミ）の、VTuber 結城さくな と、ホロライブ さくらみこ・百鬼あやめ・桃鈴ねね・FUWAMOCO 関連サークル・コスプレ情報まとめ。',
     unofficial:'非公式ファンまとめ', lang_label:'表示言語', theme_label:'ダーク／ライト切替',
     notice_head:'ご注意', notice:'スペース・頒布物は変更になる場合があります。各サークルの最新告知をご確認ください。サークル名・執筆者名はコミケWebカタログと照合済みです。最終更新：'+UPDATED+'。',
     venue:'東京ビッグサイト',
     day_n:n=>n+'日目', day_full:(n,d)=>n+'日目 '+d.date+'（'+d.ja+'）',
-    hero_none:'関連サークルは見つかっていません', hero_d2:'さくな島：南1ホール「ｍ」ブロック m14b〜m34、ほか西1・西2にも', hero_d3:'東7・西2に関連スペースあり',
+    hero_none:'関連サークルは見つかっていません', hero_d1:'東・西・南に点在（主にホロライブ）', hero_d2:'さくな島：南1「ｍ」／ホロライブ：西2「お」（みこ・あやめ）・「け」（ねね）・「こ」（FUWAMOCO）', hero_d3:'さくな：東7・西2に関連スペースあり',
     hero_count:n=>n+' スペース',
-    filter_day:'日程', all:'すべて',
+    filter_day:'日程', filter_tal:'キャラで絞り込み', all:'すべて',
+    wc_note:w=>'コミケWebカタログで「'+w+'」検索にヒット。頒布物は未確認。',
     type_book:'同人誌・イラスト本', type_goods:'グッズ', type_cosplay:'コスプレ写真集',
-    focus_main:'さくなメイン', focus_partial:'一部さくな', focus_unconfirmed:'未確認',
+    focus_main:'メイン', focus_partial:'一部', focus_unconfirmed:'未確認',
     fav_only:'★ お気に入りのみ', search_ph:'サークル・作者・スペース・頒布物で検索…', reset:'条件をクリア',
     count:(n,t)=>n+' / '+t+' 件を表示',
-    island_title:'南1「ｍ」ブロック スペース順', island_hint:'スペース番号順で、実際の配置図ではありません。タップでカードへ移動、★はお気に入り。',
+    island_title:'さくな島：南1「ｍ」ブロック スペース順', island_hint:'スペース番号順で、実際の配置図ではありません。タップでカードへ移動、★はお気に入り。',
     list_title:'サークル一覧', empty:'条件に合うサークルがありません。', empty_day1:'1日目（12/29）の結城さくな関連サークルは見つかっていません。',
     btn_embed:'Xのポストを表示', btn_collapse:'ポストを閉じる', btn_open:'Xで開く', btn_profile:'Xプロフィール', btn_search:'Xでサークルを検索',
     fav_add:'お気に入りに追加', fav_remove:'お気に入り解除',
@@ -486,11 +685,11 @@ const I18N = {
     embed_loading:'ポストを読み込み中…', embed_fail:'ポストを埋め込めませんでした。Xで直接ご覧ください。',
     items_none:'頒布物は未発表',
     cos_title:'コスプレ情報', cos_books:'コスプレ写真集', cos_venue:'会場コスプレ・売り子情報', jump:'カードを見る', source:'出典',
-    cos_none:UPDATED+' 時点で、コスプレエリアに結城さくなコスで参加するという公開告知は見つかっていません（直前に発表されることが多いです）。下のリンクから最新のポストをご確認ください。',
+    cos_none:UPDATED+' 時点で、上記以外にコスプレエリアでの参加告知は見つかっていません（直前に発表されることが多いです）。下のリンクからキャラ別の最新ポストをご確認ください。',
     cos_s1:'X：結城さくな コスプレ C109', cos_s2:'X：#C109コスプレ さくな', cos_s3:'Yahoo!リアルタイム検索',
     f_sources:'情報源', f_s1:'コミケWebカタログ（サークル名・執筆者名・配置）', f_s2:'各サークル作者のXでの公開ポスト（当選告知・お品書き）', f_s3:'Yahoo!リアルタイム検索', f_s4:'コミックマーケット109 公式情報',
     f_about:'このページについて',
-    f_disclaimer:'このページはファンが個人でまとめた非公式情報です。結城さくなさんご本人およびコミックマーケット準備会とは関係ありません。サークル名・作品名の権利は各権利者に帰属します。イラスト・写真の転載は行わず、お品書きはX公式の埋め込みで元ポストを表示しています。',
+    f_disclaimer:'このページはファンが個人でまとめた非公式情報です。結城さくなさん、ホロライブ／カバー株式会社、各タレントご本人およびコミックマーケット準備会とは関係ありません。サークル名・作品名の権利は各権利者に帰属します。イラスト・写真の転載は行わず、お品書きはX公式の埋め込みで元ポストを表示しています。',
     f_update:'更新方法：このファイル内の CIRCLES 配列を編集してください。「未確認」は作者ご本人の明確な告知が見つかっていない項目です。'
   }
 };
@@ -511,12 +710,15 @@ if (lang !== 'zh' && lang !== 'ja') lang = (navigator.language || '').toLowerCas
 let theme = store.get(K.theme, null);
 if (theme !== 'light' && theme !== 'dark') theme = null;
 const favs = new Set((store.get(K.favs, []) || []).filter(id => typeof id === 'string'));
-const state = { day:'all', types:new Set(), focus:new Set(), q:'', favOnly:false };
+const state = { day:'all', types:new Set(), focus:new Set(), tal:new Set(), q:'', favOnly:false };
 const BY_ID = {};
 CIRCLES.forEach(c => {
   BY_ID[c.id] = c;
-  c._hay = norm([c.circle, c.author, c.handle || '', c.hall, c.block + c.space, c.hall + c.block + c.space,
-    (c.items.zh || []).join(' '), (c.items.ja || []).join(' '), c.note ? c.note.zh + ' ' + c.note.ja : ''].join(' '));
+  c._tal = talentsOf(c);
+  c.items = c.items || { zh:[], ja:[] };
+  c._hay = norm([c.circle, c.author || '', c.handle || '', c.hall, c.block + c.space, c.hall + c.block + c.space,
+    c.items.zh.join(' '), c.items.ja.join(' '), c.note ? c.note.zh + ' ' + c.note.ja : '', c.wc || '',
+    c._tal.map(k => TALENTS[k].ja + ' ' + TALENTS[k].kw.join(' ')).join(' ')].join(' '));
 });
 
 function t(key){
@@ -534,6 +736,7 @@ function matches(c){
   if (state.day !== 'all' && c.day !== +state.day) return false;
   if (state.types.size && !c.types.some(x => state.types.has(x))) return false;
   if (state.focus.size && !state.focus.has(c.focus)) return false;
+  if (state.tal.size && !c._tal.some(k => state.tal.has(k))) return false;
   if (state.favOnly && !favs.has(c.id)) return false;
   if (state.q){
     const terms = norm(state.q).split(/\s+/).filter(Boolean);
@@ -542,7 +745,7 @@ function matches(c){
   return true;
 }
 function resetFilters(){
-  state.day = 'all'; state.types.clear(); state.focus.clear(); state.q = ''; state.favOnly = false;
+  state.day = 'all'; state.types.clear(); state.focus.clear(); state.tal.clear(); state.q = ''; state.favOnly = false;
   $('#q').value = '';
   renderControls(); renderList();
 }
@@ -561,7 +764,7 @@ function renderHero(){
   const live = CIRCLES.filter(c => !c.absent);
   const html = [1, 2, 3].map(n => {
     const cnt = live.filter(c => c.day === n).length;
-    const body = n === 2 ? t('hero_d2') : (cnt ? t('hero_d3') : t('hero_none'));
+    const body = cnt ? t('hero_d' + n) : t('hero_none');
     return '<div class="day-card' + (n === 2 ? ' hot' : '') + '">' +
       '<div class="d-label">' + esc(t('day_n', n)) + ' ・ <span lang="ja">' + esc(t('venue')) + '</span></div>' +
       '<div class="d-date">' + DAYS[n].date + '（' + DAYS[n][lang] + '）</div>' +
@@ -577,6 +780,9 @@ function renderControls(){
   const chip = (group, val, label) =>
     '<button type="button" class="chip" data-group="' + group + '" data-val="' + val + '" aria-pressed="' +
     (group === 'fav' ? state.favOnly : state[group].has(val)) + '">' + esc(label) + '</button>';
+  $('#talChips').innerHTML = TALENT_KEYS.map(k =>
+    '<button type="button" class="chip tal" style="--tc:' + TALENTS[k].color + '" data-group="tal" data-val="' + k + '" aria-pressed="' +
+    state.tal.has(k) + '"><span lang="ja">' + esc(TALENTS[k][lang]) + '</span> <small>' + CIRCLES.filter(c => c._tal.includes(k)).length + '</small></button>').join('');
   $('#chips').innerHTML =
     chip('fav', '1', t('fav_only')) + '<span class="chip-sep" aria-hidden="true"></span>' +
     ['main', 'partial', 'unconfirmed'].map(f => chip('focus', f, t('focus_' + f))).join('') +
@@ -586,7 +792,8 @@ function renderControls(){
 function cardHTML(c){
   const fav = favs.has(c.id);
   const items = (c.items && c.items[lang]) || [];
-  const tags = ['<span class="tag focus-' + c.focus + '">' + esc(t('focus_' + c.focus)) + '</span>'];
+  const tags = c._tal.map(k => '<span class="tag tal" style="--tc:' + TALENTS[k].color + '" lang="ja">' + esc(TALENTS[k][lang]) + '</span>');
+  tags.push('<span class="tag focus-' + c.focus + '">' + esc(t('focus_' + c.focus)) + '</span>');
   c.types.forEach(tp => tags.push('<span class="tag type">' + TYPE_ICON[tp] + ' ' + esc(t('type_' + tp)) + '</span>'));
   if (c.caution) tags.push('<span class="tag caution">⚠ ' + esc(t('tag_caution')) + '</span>');
   if (c.absent) tags.push('<span class="tag absent">' + esc(t('tag_absent')) + '</span>');
@@ -601,19 +808,20 @@ function cardHTML(c){
     acts.push('<a class="btn" href="' + esc(xSearch('"' + c.circle + '" C109')) + '"' + ext + '>' + esc(t('btn_search')) + ' ↗</a>');
   }
   (c.links || []).forEach(l => acts.push('<a class="btn" href="' + esc(l.url) + '"' + ext + '>' + esc(l.label[lang]) + ' ↗</a>'));
-  const by = '<span lang="ja">' + esc(c.author) + '</span>' +
-    (c.handle ? ' ・ <a href="https://x.com/' + esc(c.handle) + '"' + ext + '>@' + esc(c.handle) + '</a>' : '');
-  return '<article class="card' + (c.absent ? ' is-absent' : '') + '" id="c-' + c.id + '" tabindex="-1">' +
+  const by = (c.author ? '<span lang="ja">' + esc(c.author) + '</span>' : '') +
+    (c.handle ? (c.author ? ' ・ ' : '') + '<a href="https://x.com/' + esc(c.handle) + '"' + ext + '>@' + esc(c.handle) + '</a>' : '');
+  const note = c.note ? c.note[lang] : (c.wc ? t('wc_note', c.wc) : '');
+  return '<article class="card' + (c.absent ? ' is-absent' : '') + '" id="c-' + c.id + '" tabindex="-1" style="--tc:' + TALENTS[c._tal[0]].color + '">' +
     '<div class="card-top"><div><div class="space" lang="ja"><small>' + esc(c.hall) + '</small>' + esc(c.block + c.space) + '</div>' +
     '<span class="daypill">' + esc(t('day_full', c.day, DAYS[c.day])) + '</span></div>' +
     '<button type="button" class="fav" data-act="fav" data-id="' + c.id + '" aria-pressed="' + fav + '" aria-label="' +
     esc(t(fav ? 'fav_remove' : 'fav_add')) + '" title="' + esc(t(fav ? 'fav_remove' : 'fav_add')) + '">' + (fav ? '★' : '☆') + '</button></div>' +
     '<h3 lang="ja">' + esc(c.circle) + '</h3>' +
-    '<p class="by">' + by + '</p>' +
+    (by ? '<p class="by">' + by + '</p>' : '') +
     '<div class="tags">' + tags.join('') + '</div>' +
     (items.length ? '<ul class="items">' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>'
                   : '<ul class="items none"><li>' + esc(t('items_none')) + '</li></ul>') +
-    (c.note ? '<p class="note">' + esc(c.note[lang]) + '</p>' : '') +
+    (note ? '<p class="note">' + esc(note) + '</p>' : '') +
     '<div class="actions">' + acts.join('') + '</div>' +
     '<div class="embed" hidden></div></article>';
 }
@@ -623,21 +831,21 @@ function renderList(){
   if (shown.length){
     box.innerHTML = shown.map(cardHTML).join('');
   } else {
-    const plainDay1 = state.day === '1' && !state.types.size && !state.focus.size && !state.q && !state.favOnly;
-    box.innerHTML = '<p class="empty">' + esc(t(plainDay1 ? 'empty_day1' : 'empty')) + '</p>';
+    box.innerHTML = '<p class="empty">' + esc(t('empty')) + '</p>';
   }
   $('#count').textContent = t('count', shown.length, CIRCLES.length);
   renderStrip(new Set(shown.map(c => c.id)));
 }
 function renderStrip(shownIds){
   const island = CIRCLES.filter(c => c.day === 2 && c.hall === '南1' && c.block === 'm');
+  $('#island').hidden = state.tal.size > 0 && !state.tal.has('sakuna');
   $('#strip').innerHTML = island.map(c => {
     const fav = favs.has(c.id);
     const cls = ['cell', 'focus-' + c.focus];
     if (c.absent) cls.push('is-absent');
     if (fav) cls.push('is-fav');
     if (shownIds && !shownIds.has(c.id)) cls.push('dim');
-    return '<button type="button" class="' + cls.join(' ') + '" data-jump="' + c.id + '" title="' + esc(c.circle + ' / ' + c.author) + '">' +
+    return '<button type="button" class="' + cls.join(' ') + '" data-jump="' + c.id + '" title="' + esc(c.circle + (c.author ? ' / ' + c.author : '')) + '">' +
       '<span class="cell-sp">m' + esc(c.space) + '</span><span class="cell-nm" lang="ja">' + esc(c.circle) + '</span>' +
       (fav ? '<span class="cell-star" aria-hidden="true">★</span>' : '') + '</button>';
   }).join('');
@@ -648,16 +856,15 @@ function renderCosplay(){
   const rows = books.map(c =>
     '<li><div class="r-sp" lang="ja">' + esc(spaceLabel(c)) + '<small>' + esc(t('day_full', c.day, DAYS[c.day])) + '</small></div>' +
     '<div class="r-body"><div>' + esc((c.cos && c.cos[lang]) || c.items[lang][0] || '') + '</div>' +
-    '<div class="hint"><span lang="ja">' + esc(c.circle) + '</span>' + (c.caution ? ' ・ ⚠ ' + esc(t('tag_caution')) : '') + '</div>' +
+    '<div class="hint"><span lang="ja">' + esc(c._tal.map(k => TALENTS[k][lang]).join('・') + ' ／ ' + c.circle) + '</span>' + (c.caution ? ' ・ ⚠ ' + esc(t('tag_caution')) : '') + '</div>' +
     '<button type="button" class="link-btn" data-jump="' + c.id + '">' + esc(t('jump')) + ' →</button></div></li>').join('');
   const notes = COS_NOTES.map(n => '<li>' + esc(n[lang]) + ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(t('source')) + ' ↗</a></li>').join('');
   $('#cos').innerHTML =
     '<div class="panel"><h3>' + esc(t('cos_books')) + '</h3><ul class="rows">' + rows + '</ul></div>' +
     '<div class="panel"><h3>' + esc(t('cos_venue')) + '</h3><ul class="plain">' + notes + '<li>' + esc(t('cos_none')) + '</li></ul>' +
     '<div class="links">' +
-    '<a class="btn" href="' + esc(xSearch('結城さくな コスプレ C109')) + '"' + ext + '>' + esc(t('cos_s1')) + ' ↗</a>' +
-    '<a class="btn" href="' + esc(xSearch('#C109コスプレ (さくな OR さくたん)')) + '"' + ext + '>' + esc(t('cos_s2')) + ' ↗</a>' +
-    '<a class="btn" href="https://search.yahoo.co.jp/realtime/search?p=' + encodeURIComponent('結城さくな コスプレ C109') + '"' + ext + '>' + esc(t('cos_s3')) + ' ↗</a>' +
+    TALENT_KEYS.map(k => '<a class="btn" href="' + esc(xSearch('C109 コスプレ ' + (k === 'fwmc' ? '(フワモコ OR FUWAMOCO OR フワワ OR モココ)' : k === 'sakuna' ? '(さくな OR さくたん)' : '"' + TALENTS[k].ja + '"'))) + '"' + ext + '>X：<span lang="ja">' + esc(TALENTS[k][lang]) + '</span> ↗</a>').join('') +
+    '<a class="btn" href="https://search.yahoo.co.jp/realtime/search?p=' + encodeURIComponent('C109 コスプレ') + '"' + ext + '>' + esc(t('cos_s3')) + ' ↗</a>' +
     '</div></div>';
 }
 function renderFooter(){
