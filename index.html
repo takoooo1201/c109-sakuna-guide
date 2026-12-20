@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C109 結城さくな 攤位＆Cosplay 指南</title>
+<meta name="description" content="コミックマーケット109（2026 冬コミ）中，VTuber 結城さくな 相關社團攤位與 cosplay 情報的非官方粉絲整理。">
+<style>
+:root{
+  --bg:#fff6fa; --bg2:#ffe9f2; --surface:#ffffff; --ink:#3b2731; --muted:#8a6878; --line:#f2d0df;
+  --accent:#e4407b; --accent-ink:#b21f59; --accent-soft:#ffe1ee; --on-accent:#ffffff;
+  --warn:#8f4f00; --warn-soft:#ffefd2; --gray-soft:#f3ebef; --gray-ink:#6f5a64;
+  --shadow:0 1px 2px rgba(120,40,80,.06),0 8px 24px rgba(120,40,80,.07);
+  --radius:16px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1317; --bg2:#23171d; --surface:#2a1d24; --ink:#f7e8ef; --muted:#c3a4b2; --line:#4a3340;
+    --accent:#ff86b5; --accent-ink:#ffb5d2; --accent-soft:#44222f; --on-accent:#3a0d21;
+    --warn:#ffc46b; --warn-soft:#3f2e12; --gray-soft:#34262d; --gray-ink:#c9b3bd;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1317; --bg2:#23171d; --surface:#2a1d24; --ink:#f7e8ef; --muted:#c3a4b2; --line:#4a3340;
+  --accent:#ff86b5; --accent-ink:#ffb5d2; --accent-soft:#44222f; --on-accent:#3a0d21;
+  --warn:#ffc46b; --warn-soft:#3f2e12; --gray-soft:#34262d; --gray-ink:#c9b3bd;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;color:var(--ink);line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","PingFang TC","Noto Sans TC","Noto Sans JP","Yu Gothic UI","Microsoft JhengHei",Meiryo,sans-serif;
+  background:var(--bg);
+  background-image:radial-gradient(circle at 24px 24px,var(--bg2) 0 7px,transparent 8px),radial-gradient(circle at 64px 70px,var(--bg2) 0 4px,transparent 5px);
+  background-size:96px 96px;
+}
+[lang="ja"]{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,"PingFang TC",sans-serif}
+a{color:var(--accent-ink)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+
+/* header */
+.site-header{padding:22px 0 8px}
+.head-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.brand{min-width:0;flex:1 1 320px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h1{font-size:clamp(1.45rem,1rem + 2.2vw,2.2rem);letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
+.subtitle{color:var(--muted);margin-top:8px;max-width:62ch;font-size:.95rem}
+.head-tools{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-width:40px;min-height:40px;cursor:pointer;font-size:1.05rem;line-height:1}
+
+/* hero */
+.hero{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:14px 0 12px}
+.day-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.day-card.hot{border-color:var(--accent);background:linear-gradient(180deg,var(--accent-soft),var(--surface) 70%)}
+.day-card .d-label{font-size:.8rem;color:var(--muted);font-weight:700}
+.day-card .d-date{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
+.day-card .d-body{font-size:.9rem;margin-top:4px}
+.day-card .d-count{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.notice{display:flex;gap:10px;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:.88rem;margin-bottom:14px}
+.notice b{white-space:nowrap}
+
+/* toolbar */
+.toolbar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-block:1px solid var(--line);z-index:20}
+@media (min-width:760px){.toolbar{position:sticky;top:0}}
+.tb-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:40px;font:inherit;font-size:.92rem}
+.search::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px;align-items:center}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;min-height:36px;font-size:.86rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
+.chip-sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:4px 2px}
+.tb-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px;font-size:.84rem;color:var(--muted)}
+.link-btn{border:0;background:none;color:var(--accent-ink);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:36px;font-size:.84rem}
+
+/* sections */
+section{margin:26px 0}
+.sec-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+h2{font-size:1.2rem}
+.hint{color:var(--muted);font-size:.84rem}
+
+/* island strip */
+.strip{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));padding:4px 0 6px}
+@media (min-width:760px){.strip{gap:8px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+.cell{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 8px;cursor:pointer;min-height:50px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cell:hover{border-color:var(--accent)}
+.cell-sp{font-weight:800;font-size:.92rem;font-variant-numeric:tabular-nums}
+.cell-nm{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cell.focus-main{border-left:4px solid var(--accent)}
+.cell.focus-partial{border-left:4px solid color-mix(in srgb,var(--accent) 45%,var(--line))}
+.cell.focus-unconfirmed{border-left:4px dashed var(--gray-ink)}
+.cell.is-absent{opacity:.5}
+.cell.is-absent .cell-sp{text-decoration:line-through}
+.cell.is-fav{background:var(--accent-soft)}
+.cell-star{position:absolute;top:4px;right:7px;color:var(--accent);font-size:.8rem}
+.cell.dim{opacity:.35}
+
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:150px}
+.cards:has(.card.open){align-items:start}
+.card.is-absent{opacity:.66}
+.card.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--accent)}25%{box-shadow:0 0 0 5px var(--accent)}100%{box-shadow:var(--shadow)}}
+.card-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.space{font-weight:800;font-size:1.4rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+.space small{font-size:.82rem;font-weight:700;color:var(--muted);margin-right:4px}
+.daypill{display:inline-block;font-size:.76rem;font-weight:700;color:var(--muted);margin-top:4px}
+.fav{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-width:42px;min-height:42px;cursor:pointer;font-size:1.15rem;line-height:1;color:var(--muted);flex:none}
+.fav[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.card h3{font-size:1.1rem;overflow-wrap:anywhere}
+.by{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.focus-main{background:var(--accent);color:var(--on-accent)}
+.tag.focus-partial{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.focus-unconfirmed{background:var(--gray-soft);color:var(--gray-ink);border:1px dashed var(--gray-ink)}
+.tag.type{background:var(--gray-soft);color:var(--gray-ink)}
+.tag.caution{background:var(--warn-soft);color:var(--warn)}
+.tag.absent{background:var(--ink);color:var(--surface)}
+.items{margin:0;padding-left:1.15em;font-size:.92rem}
+.items li{margin:2px 0;overflow-wrap:anywhere}
+.items.none{list-style:none;padding-left:0;color:var(--muted);font-style:italic}
+.note{font-size:.82rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:.86rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
+.embed{border-top:1px dashed var(--line);padding-top:10px;min-width:0}
+.embed-status{font-size:.86rem;color:var(--muted);text-align:center;padding:8px 0}
+.embed .twitter-tweet{margin:0 auto!important}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 16px}
+
+/* cosplay */
+.cos-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.panel h3{font-size:1rem;margin-bottom:10px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rows li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.rows li:first-child{border-top:0;padding-top:0}
+.r-sp{font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-sp small{display:block;font-weight:700;color:var(--muted);font-size:.72rem}
+.r-body{font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.r-body .link-btn{display:inline-block}
+.plain{margin:0;padding-left:1.15em;font-size:.9rem;display:grid;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 40px;color:var(--muted);font-size:.84rem}
+footer h2{font-size:.95rem;color:var(--ink);margin-bottom:6px}
+footer ul{margin:0 0 14px;padding-left:1.15em}
+footer p{margin-bottom:10px;max-width:80ch}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .seg.days{width:100%}
+  .seg.days button{flex:1;padding-inline:6px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap head-row">
+    <div class="brand">
+      <span class="eyebrow">🎀🐾 <span data-i18n="unofficial"></span></span>
+      <h1 data-i18n="title"></h1>
+      <p class="subtitle" data-i18n="subtitle"></p>
+    </div>
+    <div class="head-tools">
+      <div class="seg" role="group" data-i18n-aria="lang_label">
+        <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+        <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" data-i18n-aria="theme_label">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="hero"></div>
+  <div class="notice"><b>⚠ <span data-i18n="notice_head"></span></b><span data-i18n="notice"></span></div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tb-row">
+      <div class="seg days" role="group" id="daySeg" data-i18n-aria="filter_day"></div>
+      <input type="search" class="search" id="q" autocomplete="off" data-i18n-ph="search_ph" data-i18n-aria="search_ph">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="tb-meta"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="reset" data-i18n="reset"></button></div>
+  </div>
+
+  <section id="island" aria-labelledby="islandTitle">
+    <div class="sec-head"><h2 id="islandTitle" data-i18n="island_title"></h2><span class="hint" data-i18n="island_hint"></span></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section aria-labelledby="listTitle">
+    <div class="sec-head"><h2 id="listTitle" data-i18n="list_title"></h2></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="cosplay" aria-labelledby="cosTitle">
+    <div class="sec-head"><h2 id="cosTitle">📷 <span data-i18n="cos_title"></span></h2></div>
+    <div class="cos-grid" id="cos"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footer"></div>
+</footer>
+<noscript><p style="padding:16px">此頁面需要 JavaScript 才能顯示。／このページの表示には JavaScript が必要です。</p></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   資料：要更新內容時，只需要修改這個 CIRCLES 陣列。
+   day    : 1=12/29(火) 2=12/30(水) 3=12/31(木)
+   focus  : 'main' 主打さくな / 'partial' 部分相關 / 'unconfirmed' 未確認
+   types  : 'book' 同人誌・插畫本 / 'goods' 周邊 / 'cosplay' cosplay 寫真集
+   tweetId: 要內嵌的 X 貼文 ID（需同時有 handle）
+   ============================================================ */
+const UPDATED = '2026-12-20';
+const CIRCLES = [
+  /* ---------- 2日目 南1 m ブロック（さくな島） ---------- */
+  { id:'d2-s1-m14b', day:2, hall:'南1', block:'m', space:'14b', circle:'NewfrontiaSoftware', author:'城雅音 武', handle:null,
+    focus:'partial', types:['book'],
+    items:{ zh:['直播 VTuber 推薦類型診斷 特別冊子','20 週年紀念本'], ja:['配信VTuberおすすめタイプ診断 特別冊子','20周年記念本'] },
+    note:{ zh:'在 Web Catalog 以「結城さくな」搜尋時列出；さくな相關內容的比例未確認。', ja:'Webカタログで「結城さくな」検索にヒット。さくな関連の割合は未確認。' } },
+  { id:'d2-s1-m15ab', day:2, hall:'南1', block:'m', space:'15ab', circle:'とけかけソーダ', author:'冷凍みかん。', handle:'so_ma_arigatou',
+    focus:'main', types:['goods'], absent:true, tweetId:'2127301329500656106',
+    items:{ zh:['（原定）さくたん周邊'], ja:['（当初予定）さくたんグッズ'] },
+    note:{ zh:'作者已於 11/30 公告缺席 C109，當天此攤位為空位。', ja:'11/30にC109欠席を告知。当日は空席となります。' } },
+  { id:'d2-s1-m16ab', day:2, hall:'南1', block:'m', space:'16ab', circle:'あくありーむ', author:'柊せんせー', handle:'hiiragisensei',
+    focus:'main', types:['book','goods'], tweetId:'2118632224467902623',
+    items:{ zh:['新刊全彩漫畫『ご注文はさくなですか？』','插畫集（全像加工）','壓克力立牌','B1 掛軸'], ja:['新刊フルカラー漫画『ご注文はさくなですか？』','イラスト集（ホログラム加工）','アクリルスタンド','B1タペストリー'] },
+    note:{ zh:'第 3 天也在 東7 B48ab 出攤。', ja:'3日目は 東7 B48ab にも参加。' } },
+  { id:'d2-s1-m17a', day:2, hall:'南1', block:'m', space:'17a', circle:'はんなりの杜', author:'はんなり', handle:'Hannari369',
+    focus:'main', types:['book','goods'], tweetId:'2125897350220853653',
+    items:{ zh:['さくたん本','滑鼠墊','周邊'], ja:['さくたん本','マウスパッド','グッズ'] } },
+  { id:'d2-s1-m17b', day:2, hall:'南1', block:'m', space:'17b', circle:'瑠璃の涙', author:'nikoo', handle:'0nikoo0',
+    focus:'main', types:['book','goods'], tweetId:'2134272792262791442',
+    items:{ zh:['新刊','さくたん 旋轉壓克力立牌','貓耳毛絨徽章','毛氈吊飾（少量）','さくふぁみ口罩'], ja:['新刊','さくたんぐるぐるアクスタ','猫耳ふわふわ缶バッジ','フェルトチャーム（少量）','さくふぁみマスク'] } },
+  { id:'d2-s1-m18a', day:2, hall:'南1', block:'m', space:'18a', circle:'ゅゅ87', author:'はゅ', handle:'87____ym',
+    focus:'main', types:['book','goods'], tweetId:'2130981045927580107',
+    items:{ zh:['新刊（新衣裝さくなちゃん；客座：碧/ao、木乃伊みら、y-ha）','周邊'], ja:['新刊（新衣装さくなちゃん／ゲスト：碧/ao・木乃伊みら・y-ha）','グッズ'] } },
+  { id:'d2-s1-m18b', day:2, hall:'南1', block:'m', space:'18b', circle:'さしみじょうゆ', author:'さしみ（琉璃）', handle:'Sasimi561',
+    focus:'main', types:['goods'], tweetId:'2118643140525785312',
+    items:{ zh:['以さくなちゃん為主的周邊','さくろあ 壓克力鑰匙圈'], ja:['さくなちゃんグッズ中心','さくろあアクキー'] } },
+  { id:'d2-s1-m19a', day:2, hall:'南1', block:'m', space:'19a', circle:'まかろん計画', author:'柊', handle:'h0lly1201eva',
+    focus:'main', types:['book','goods'], tweetId:'2134460143043838040',
+    items:{ zh:['さくたん本','壓克力立牌 3 款（あくたん・さくたん・ろあちゃん）','SD さくたん 特典貼紙'], ja:['さくたん本','アクスタ3種（あくたん・さくたん・ろあちゃん）','SDさくたん ノベルティシール'] },
+    note:{ zh:'あくたん、ろあちゃん立牌數量較少。', ja:'あくたん・ろあちゃんのアクスタは少なめとのこと。' } },
+  { id:'d2-s1-m19b', day:2, hall:'南1', block:'m', space:'19b', circle:'結城流', author:'みあゆ', handle:'miailsss',
+    focus:'main', types:['book','goods'], tweetId:'2133511736930263264',
+    items:{ zh:['新刊插畫本（あくあ＆さくな 制服封面）','壓克力立牌（預定）'], ja:['新刊イラスト本（あくあ＆さくな 制服表紙）','アクスタ（予定）'] },
+    note:{ zh:'原定的「あくたん＆さくたん妹本」續刊延到夏コミ。', ja:'「あくたんさくたん妹本」の続きは夏コミに延期。' } },
+  { id:'d2-s1-m20a', day:2, hall:'南1', block:'m', space:'20a', circle:'えぬぴよ', author:'NP', handle:'0_0yay__yay',
+    focus:'main', types:['book'], tweetId:'2120787614232174649',
+    items:{ zh:['漫畫『さくなが5人に増える話』（作者首本漫畫）'], ja:['漫画『さくなが5人に増える話』（初の漫画本）'] } },
+  { id:'d2-s1-m20b', day:2, hall:'南1', block:'m', space:'20b', circle:'はな*いろみ', author:'すずな', handle:'suzu_na__',
+    focus:'main', types:['book','goods'], tweetId:'2132785697690153153',
+    items:{ zh:['さくなちゃん插畫本','貓耳會搖的壓克力鑰匙圈','周邊'], ja:['さくなちゃんイラスト本','ねこみみが揺れるアクキー','グッズ'] } },
+  { id:'d2-s1-m21a', day:2, hall:'南1', block:'m', space:'21a', circle:'りんどろっぷ', author:'りんどろっぷ', handle:'rin_rin_riiin05',
+    focus:'main', types:['book','goods'], tweetId:'2133487933890142496',
+    items:{ zh:['結城さくなちゃん插畫本','周邊'], ja:['結城さくなちゃんイラスト本','グッズ'] },
+    note:{ zh:'可透過お品書き貼文回覆中的表單預留。', ja:'お取り置きはお品書きポストのリプ欄フォームから。' } },
+  { id:'d2-s1-m21b', day:2, hall:'南1', block:'m', space:'21b', circle:'ぽぽうさぎ', author:'ぽぽ', handle:'popo1011mal',
+    focus:'main', types:['book','goods'], tweetId:'2134221066218463528',
+    items:{ zh:['新刊套組（含新繪的全彩さくなちゃん插畫本）','周邊'], ja:['新刊セット（描き下ろし収録のフルカラーイラスト本）','グッズ'] } },
+  { id:'d2-s1-m22a', day:2, hall:'南1', block:'m', space:'22a', circle:'りなみこ屋', author:'ももくり', handle:'kirakomomo',
+    focus:'main', types:['book','goods'], tweetId:'2133836779996528958',
+    items:{ zh:['以さくたん為主的女僕本','壓克力立牌','今年既刊與過往周邊','色紙'], ja:['さくたんメインのメイド本','アクスタ','今年の既刊・過去グッズ','色紙'] } },
+  { id:'d2-s1-m22b', day:2, hall:'南1', block:'m', space:'22b', circle:'ラーメンチップス', author:'ラチぷ', handle:'RACHIP19',
+    focus:'main', types:['book','goods'], tweetId:'2133517581780979729',
+    items:{ zh:['新刊套組（客座 4 名）','周邊','色紙 5 張'], ja:['新刊セット（寄稿4名）','グッズ','色紙5枚'] } },
+  { id:'d2-s1-m23ab', day:2, hall:'南1', block:'m', space:'23ab', circle:'pitsche', author:'ももしき', handle:'momoshiki',
+    focus:'main', types:['goods'], tweetId:'2133510323756036240',
+    items:{ zh:['さくたん／めあたむ 周邊套組（壓克力立牌・拍立得風卡片・明信片）'], ja:['さくたん／めあたむ グッズセット（アクスタ・チェキ風カード・ポストカード）'] },
+    note:{ zh:'さくめあ（結城さくな × 神楽めあ）。', ja:'さくめあ（結城さくな × 神楽めあ）。' } },
+  { id:'d2-s1-m24ab', day:2, hall:'南1', block:'m', space:'24ab', circle:'てんし予報', author:'おゆはる', handle:'oyuharu_',
+    focus:'main', types:['book','goods','cosplay'], tweetId:'2133864860266189247',
+    items:{ zh:['新刊插畫集『Sakuna Holic』（客座：TELU、ぽめ、HAGE）','新刊完整套組僅限會場','周邊','【寄售】なでこ cosplay 寫真集『L\'ÉCUME DES MERS』'], ja:['新刊イラスト集『Sakuna Holic』（ゲスト：TELU・ぽめ・HAGE）','新刊フルセットは会場限定','グッズ','【委託】なでこ コスプレ写真集『L\'ÉCUME DES MERS』'] },
+    cos:{ zh:'【寄售】なでこ『L\'ÉCUME DES MERS』— B5／32 頁／全彩，さくなだすいぞくかん服裝', ja:'【委託】なでこ『L\'ÉCUME DES MERS』— B5／32P／フルカラー、さくなだすいぞくかん衣装' },
+    links:[ { url:'https://x.com/oyuharu_/status/2132065949654384948', label:{ zh:'通販預約公告', ja:'通販予約のお知らせ' } },
+            { url:'https://x.com/itsnadeko/status/2133178866575593674', label:{ zh:'なでこ お品書き', ja:'なでこ お品書き' } } ],
+    note:{ zh:'『Sakuna Holic』為メロンブックス專賣並已開放預約。', ja:'『Sakuna Holic』はメロンブックス専売で予約受付中。' } },
+  { id:'d2-s1-m25a', day:2, hall:'南1', block:'m', space:'25a', circle:'BABYすけっちぶっく', author:'はずれ', handle:'Hazure_rakugaki',
+    focus:'main', types:['book','goods'], tweetId:'2133864985579430067',
+    items:{ zh:['插畫本『さくたんすけっち！』（B5／16 頁）','新刊套組','等身大壓克力立板','周邊'], ja:['イラスト本『さくたんすけっち！』（B5／16P）','新刊セット','等身大アクリルパネル','グッズ'] } },
+  { id:'d2-s1-m25b', day:2, hall:'南1', block:'m', space:'25b', circle:'本日休館', author:'きりま', handle:null,
+    focus:'main', types:[],
+    items:{ zh:[], ja:[] },
+    note:{ zh:'在 Web Catalog 以「結城さくな」搜尋時列出；未查到作者的 X 告知。', ja:'Webカタログで「結城さくな」検索にヒット。Xでの告知は見つかっていません。' } },
+  { id:'d2-s1-m26a', day:2, hall:'南1', block:'m', space:'26a', circle:'HALCYON', author:'り～れ', handle:null,
+    focus:'main', types:[],
+    items:{ zh:[], ja:[] },
+    note:{ zh:'在 Web Catalog 以「さくたん」搜尋時列於最前；未查到作者的 X 告知。', ja:'Webカタログの「さくたん」検索で最上位。Xでの告知は見つかっていません。' } },
+  { id:'d2-s1-m26b', day:2, hall:'南1', block:'m', space:'26b', circle:'Cosmonaut', author:'cet', handle:'hajisirazunoko',
+    focus:'main', types:['book'], tweetId:'2134200319391481981',
+    items:{ zh:['新刊：歷來さくたん插畫總集（多數有重新修圖）','既刊插畫本'], ja:['新刊：これまでのさくたんイラストまとめ本（レタッチあり）','既刊イラスト本'] } },
+  { id:'d2-s1-m27a', day:2, hall:'南1', block:'m', space:'27a', circle:'aqua journey', author:'ひとしゃむ', handle:'hitoshabusan',
+    focus:'main', types:[],
+    items:{ zh:[], ja:[] },
+    note:{ zh:'作者持續發表 #さくなあーと；截至 12/20 尚未查到お品書き。', ja:'#さくなあーと を継続投稿。12/20時点でお品書きは未確認。' } },
+  { id:'d2-s1-m27b', day:2, hall:'南1', block:'m', space:'27b', circle:'ビリビリBOX', author:'我N（われーぬ）', handle:'sum_nyampus',
+    focus:'main', types:['book','goods'], tweetId:'2118627035073700077',
+    items:{ zh:['さくめあ 本','さくめあ 周邊'], ja:['さくめあ本','さくめあグッズ'] } },
+  { id:'d2-s1-m28a', day:2, hall:'南1', block:'m', space:'28a', circle:'テバサキサブマリン', author:'ポケチュウ', handle:'pokephics',
+    focus:'main', types:[], tweetId:'2118649094210199810',
+    items:{ zh:[], ja:[] },
+    note:{ zh:'在 Web Catalog 以「結城さくな」搜尋時列出；頒布內容尚未查到。', ja:'Webカタログで「結城さくな」検索にヒット。頒布物は未確認。' } },
+  { id:'d2-s1-m28b', day:2, hall:'南1', block:'m', space:'28b', circle:'NS方程式', author:'まさはる', handle:'masaharu21_',
+    focus:'main', types:['book','goods'], caution:true, tweetId:'2133768552310333861',
+    items:{ zh:['さくたん插畫集','壓克力立牌'], ja:['さくたんイラスト集','アクリルスタンド'] },
+    note:{ zh:'作者表示內容「不適合以 #さくなあーと 發表」，購買前請自行確認。', ja:'作者いわく「さくなーとではとても出せない」内容とのこと。ご確認のうえどうぞ。' } },
+  { id:'d2-s1-m29a', day:2, hall:'南1', block:'m', space:'29a', circle:'さーくるゆたっと。', author:'みやはらゆう。', handle:'yutaltsuto',
+    focus:'main', types:['book','goods'], tweetId:'2129538849638670534',
+    items:{ zh:['『さくまで雑なまとめ漫画の本④』','『超かぐら姫！』（結城さくな × 神楽めあ 喜劇漫畫）','冬季もぐもぐさくたん套組（餐具・午餐托特包・餐墊）','周邊'], ja:['『さくまで雑なまとめ漫画の本④』','『超かぐら姫！』（結城さくな×神楽めあ コメディ漫画）','冬のもぐもぐさくたんセット（カトラリー・ランチトート・ランチョンマット）','グッズ'] },
+    note:{ zh:'第 3 天的 南1 l09b 為賽馬類，非さくな。', ja:'3日目 南1 l09b は競馬ジャンル（さくなではありません）。' } },
+  { id:'d2-s1-m29b', day:2, hall:'南1', block:'m', space:'29b', circle:'あるむ王国', author:'あるむ', handle:'oma2_4649',
+    focus:'main', types:['goods'], tweetId:'2118617877620367781',
+    items:{ zh:['さくろあちゃん 周邊','色紙'], ja:['さくろあちゃんグッズ','色紙'] } },
+  { id:'d2-s1-m30ab', day:2, hall:'南1', block:'m', space:'30ab', circle:'シトロン庭園', author:'おこしろ', handle:'okojodon',
+    focus:'main', types:['book','goods'], tweetId:'2133872477130645647',
+    items:{ zh:['新刊（さくなちゃん）','新刊套組','周邊'], ja:['新刊（さくなちゃん）','新刊セット','グッズ'] },
+    links:[ { url:'https://x.com/okojodon/status/2134242343901634601', label:{ zh:'通販預約公告', ja:'通販予約のお知らせ' } } ],
+    note:{ zh:'新刊與套組已在メロンブックス開放預約。', ja:'新刊・新刊セットはメロンブックスで予約開始。' } },
+  { id:'d2-s1-m31a', day:2, hall:'南1', block:'m', space:'31a', circle:'にゃんこ大天使', author:'みなとみら', handle:'tehslu_cosab_xx',
+    focus:'main', types:['cosplay','book','goods'], tweetId:'2118648135606235623',
+    items:{ zh:['さくたん cosplay 寫真集','さくめあ本（こさめ）','插畫周邊'], ja:['さくたんコスプレ写真集','さくめあ本（こさめ）','イラストグッズ'] },
+    cos:{ zh:'みなとみら さくたん cosplay 寫真集', ja:'みなとみら さくたんコスプレ写真集' },
+    links:[ { url:'https://x.com/tehslu_cosab_xx/status/2129139170140655956', label:{ zh:'さくめあ本公告', ja:'さくめあ本のお知らせ' } } ],
+    note:{ zh:'第 1 天的 東1 エ06b 為其他類別。', ja:'1日目 東1 エ06b は別ジャンル。' } },
+  { id:'d2-s1-m31b', day:2, hall:'南1', block:'m', space:'31b', circle:'るあちゃんほんぽ', author:'るあち', handle:'ruqu_u',
+    focus:'main', types:['cosplay'], tweetId:'2133125288259412048',
+    items:{ zh:['首本さくなちゃん cosplay 寫真集'], ja:['初のさくなちゃんコスプレ写真集'] },
+    cos:{ zh:'るあち 首本さくなちゃん cosplay 寫真集', ja:'るあち 初のさくなちゃんコスプレ写真集' } },
+  { id:'d2-s1-m32a', day:2, hall:'南1', block:'m', space:'32a', circle:'四季遊々', author:'いちのせゆうか', handle:'1nose_yuuka',
+    focus:'unconfirmed', types:['book','goods'], tweetId:'2118617468038209604',
+    items:{ zh:['壓克力立牌','拍立得風卡片','本'], ja:['アクスタ','チェキ風カード','本'] },
+    note:{ zh:'頒布對象與さくな的關聯未能核實，請以作者告知為準。', ja:'さくなとの関連は確認できていません。作者の告知をご確認ください。' } },
+  { id:'d2-s1-m33a', day:2, hall:'南1', block:'m', space:'33a', circle:'まどろみ跡地', author:'微睡みんと', handle:'pochiwan1108',
+    focus:'partial', types:['goods'], tweetId:'2133505514608926784',
+    items:{ zh:['さくろあちゃん套組','ろあちゃん套組','壓克力鑰匙圈'], ja:['さくろあちゃんセット','ろあちゃんセット','アクキー'] } },
+  { id:'d2-s1-m34a', day:2, hall:'南1', block:'m', space:'34a', circle:'あぉんうぉん', author:'碧/ao', handle:'Ao_growth_20',
+    focus:'unconfirmed', types:[], tweetId:'2133196026186211789',
+    items:{ zh:[], ja:[] },
+    note:{ zh:'作者為ゅゅ87 新刊的さくな客座繪師；本攤品項請看お品書き貼文。', ja:'ゅゅ87新刊にさくなイラストを寄稿。当スペースの頒布物はお品書きポストをご確認ください。' } },
+  { id:'d2-s1-m34b', day:2, hall:'南1', block:'m', space:'34b', circle:'こがしたけもの', author:'くまのあぶり', handle:'kumanoaburi',
+    focus:'partial', types:['goods'], tweetId:'2133866082280853577',
+    items:{ zh:['さくろあ 壓克力立牌'], ja:['さくろあ アクスタ'] } },
+  { id:'d2-s1-m44b', day:2, hall:'南1', block:'m', space:'44b', circle:'しろみの加工場', author:'銀鏡にと', handle:'shiromi_nito',
+    focus:'partial', types:['goods'], tweetId:'2129156574627410392',
+    items:{ zh:['さくたん 壓克力立牌（新作）','ウェザプラ 周邊套組'], ja:['さくたんアクスタ（新規）','ウェザプラ グッズセット'] },
+    note:{ zh:'主要為ウェザプラ。', ja:'メインはウェザプラ。' } },
+
+  /* ---------- 2日目 その他 ---------- */
+  { id:'d2-s1-n13a', day:2, hall:'南1', block:'n', space:'13a', circle:'ユキマルドウ', author:'おちょぴおんぷえ', handle:'ochopiompue',
+    focus:'partial', types:['book'], tweetId:'2132873150170095896',
+    items:{ zh:['新刊『Pool Party Meatamu!!』（神楽めあ）'], ja:['新刊『Pool Party Meatamu!!』（神楽めあ）'] },
+    note:{ zh:'在 Web Catalog 以「さくめあ」搜尋時列出；さくな登場比例未確認。', ja:'Webカタログで「さくめあ」検索にヒット。さくなの登場割合は未確認。' } },
+  { id:'d2-s1-a43ab', day:2, hall:'南1', block:'a', space:'43ab', circle:'紙切ればさみ', author:'やすゆき', handle:'yasu00kamiki',
+    focus:'unconfirmed', types:[], tweetId:'2118631930824626683',
+    items:{ zh:[], ja:[] },
+    note:{ zh:'在 Web Catalog 以「結城さくな」搜尋時列出；頒布內容尚未查到。', ja:'Webカタログで「結城さくな」検索にヒット。頒布物は未確認。' } },
+  { id:'d2-w1-te03a', day:2, hall:'西1', block:'て', space:'03a', circle:'エリの魔法工房', author:'Touou', handle:'Hoshinofujiou',
+    focus:'main', types:['cosplay'], caution:true, tweetId:'2133862343578972424',
+    items:{ zh:['新刊 cosplay 寫真集『メイド in Pink』','當選時另預告地雷系主題寫真集'], ja:['新刊コスプレ写真集『メイド in Pink』','当選時告知：地雷系テーマの写真集'] },
+    cos:{ zh:'Touou『メイド in Pink』— さくたん cosplay 寫真集', ja:'Touou『メイド in Pink』— さくたんコスプレ写真集' },
+    note:{ zh:'含女僕裝與內衣造型。', ja:'メイド服・ランジェリー衣装を含みます。' } },
+  { id:'d2-w2-ku52ab', day:2, hall:'西2', block:'く', space:'52ab', circle:'おそしみーる', author:'なめたけこ', handle:'na_mtk5',
+    focus:'unconfirmed', types:['book','goods'], tweetId:'2132014773177127248',
+    items:{ zh:['トワつな 新刊（雙封面）','周邊套組'], ja:['トワつな新刊（W表紙）','グッズセット'] },
+    note:{ zh:'主要為トワつな；在 Web Catalog 以「結城さくな」搜尋時列出，さくな相關品項未確認。', ja:'メインはトワつな。Webカタログで「結城さくな」検索にヒットしますが、さくな関連の頒布物は未確認。' } },
+  { id:'d2-w2-sa23a', day:2, hall:'西2', block:'さ', space:'23a', circle:'カナタノアトリエ', author:'かなたなか', handle:'atelier_kanata',
+    focus:'partial', types:['goods'], tweetId:'2124487417063514446',
+    items:{ zh:['さくたん 壓克力立牌'], ja:['さくたんアクスタ'] } },
+  { id:'d2-w2-i50b', day:2, hall:'西2', block:'い', space:'50b', circle:'かなミ屋', author:'かなミ', handle:'kanami9731',
+    focus:'unconfirmed', types:['book'], tweetId:'2118618080964378729',
+    items:{ zh:['當選時表示「未定的本可能會是さくたん本」'], ja:['当選時「未定はさくたん本になる可能性…？」とのこと'] } },
+  { id:'d2-w2-a66ab', day:2, hall:'西2', block:'あ', space:'66ab', circle:'syrup rondo', author:'楪', handle:'nx_e78',
+    focus:'unconfirmed', types:['goods'], tweetId:'2091023794483965977',
+    items:{ zh:['トワ様・ねこたつ 中華風主題周邊與插畫本','さくたん周邊（報名時表示「可以的話想帶去」）'], ja:['トワ様・ねこたつ チャイナテーマのグッズ・イラストまとめ本','さくたんグッズ（申込時「できれば持っていきたい」）'] } },
+
+  /* ---------- 3日目 ---------- */
+  { id:'d3-e7-I26b', day:3, hall:'東7', block:'I', space:'26b', circle:'結城流＆ALIOTH', author:'みあゆ', handle:'miailsss',
+    focus:'unconfirmed', types:[],
+    items:{ zh:[], ja:[] },
+    note:{ zh:'與第 2 天 m19b「結城流」同作者；第 3 天的頒布內容尚未查到。', ja:'2日目 m19b「結城流」と同じ作者。3日目の頒布物は未確認。' } },
+  { id:'d3-e7-B48ab', day:3, hall:'東7', block:'B', space:'48ab', circle:'あくありーむ', author:'柊せんせー', handle:'hiiragisensei',
+    focus:'partial', types:['book'], tweetId:'2118632224467902623',
+    items:{ zh:['原創新刊等（與第 2 天 m16ab 同社團）'], ja:['オリジナル新刊ほか（2日目 m16ab と同サークル）'] },
+    note:{ zh:'第 3 天是否販售さくたん本請以作者告知為準。', ja:'3日目のさくたん本の取り扱いは作者の告知をご確認ください。' } },
+  { id:'d3-w2-i40ab', day:3, hall:'西2', block:'い', space:'40ab', circle:'てん写室', author:'てんげす', handle:'cjx000000',
+    focus:'partial', types:['cosplay'], tweetId:'2133148485470007793',
+    items:{ zh:['【寄售】なでこ 結城さくな cosplay 寫真集『L\'ÉCUME DES MERS』','9-nine- cosplay 寫真集（其他作品）'], ja:['【委託】なでこ 結城さくな コスプレ写真集『L\'ÉCUME DES MERS』','9-nine- コスプレ写真集（別ジャンル）'] },
+    cos:{ zh:'【寄售】なでこ『L\'ÉCUME DES MERS』（第 3 天）', ja:'【委託】なでこ『L\'ÉCUME DES MERS』（3日目）' },
+    links:[ { url:'https://x.com/itsnadeko/status/2133178866575593674', label:{ zh:'なでこ お品書き', ja:'なでこ お品書き' } } ],
+    note:{ zh:'與 9-nine- 結城希亜本一起買的「結城套組」有折扣。', ja:'9-nine- 結城希亜本との「結城セット」で割引あり。' } }
+];
+
+/* 會場 cosplay・賣子情報（皆為未確定資訊） */
+const COS_NOTES = [
+  { zh:'m20b「はな*いろみ」在 11/8 徵求第 2 天的賣子，並註明「能 cos さくなちゃん者優先」，當天可能有さくな cos 的賣子（未確認）。',
+    ja:'m20b「はな*いろみ」が11/8に2日目の売り子を募集（「さくなちゃんのコスプレができる方は優遇」）。当日さくなコスの売り子がいる可能性あり（未確認）。',
+    url:'https://x.com/suzu_na__/status/2119368938652160337' },
+  { zh:'m16ab「あくありーむ」作者在 11/10 表示，這次冬コミ「可能會有さくたん coser 與 VTuber 來當賣子」（未確認）。',
+    ja:'m16ab「あくありーむ」の作者が11/10に「さくたんレイヤーとVtuberが売り子してるかも」と投稿（未確認）。',
+    url:'https://x.com/hiiragisensei/status/2120093974455369978' },
+  { zh:'なでこ在 12/16 的回覆中表示會在「西 い40ab」（てん写室）擔任賣子。回覆寫的是「2日目」，但該攤位排在第 3 天（12/31），日期與服裝請以本人告知為準。',
+    ja:'なでこさんが12/16のリプライで「西い40abで売り子します」と投稿。リプライでは「2日目」とありますが、同スペース（てん写室）は3日目（12/31）の配置です。日程・衣装は本人の告知をご確認ください。',
+    url:'https://x.com/itsnadeko/status/2133047774472262062' }
+];
+
+const DAYS = {
+  1:{ date:'12/29', zh:'二', ja:'火' },
+  2:{ date:'12/30', zh:'三', ja:'水' },
+  3:{ date:'12/31', zh:'四', ja:'木' }
+};
+const TYPE_ICON = { book:'📖', goods:'🧸', cosplay:'📷' };
+
+const I18N = {
+  zh:{
+    title:'C109 結城さくな 攤位＆Cosplay 指南',
+    subtitle:'コミックマーケット109（2026 冬コミ）中，VTuber 結城さくな（結城昨日奈）相關社團與 cosplay 情報整理。',
+    unofficial:'非官方粉絲整理', lang_label:'介面語言', theme_label:'切換深色／淺色',
+    notice_head:'請注意', notice:'攤位與頒布物可能變動，請以各社團的最新告知為準。社團名與筆名已和 Comiket Web Catalog 核對。資料更新日：'+UPDATED+'。',
+    venue:'東京ビッグサイト',
+    day_n:n=>'第 '+n+' 天', day_full:(n,d)=>'第 '+n+' 天 '+d.date+'（'+d.zh+'）',
+    hero_none:'尚未查到相關社團', hero_d2:'さくな島：南1ホール「m」區 m14b〜m34，另有西1・西2 攤位', hero_d3:'東7・西2 有相關攤位',
+    hero_count:n=>n+' 個攤位',
+    filter_day:'日期', all:'全部',
+    type_book:'同人誌・插畫本', type_goods:'周邊', type_cosplay:'Cosplay 寫真集',
+    focus_main:'主打さくな', focus_partial:'部分相關', focus_unconfirmed:'未確認',
+    fav_only:'★ 只看收藏', search_ph:'搜尋社團、作者、攤位、商品…', reset:'清除篩選',
+    count:(n,t)=>'顯示 '+n+' / '+t+' 筆',
+    island_title:'南1「m」區 攤位順序', island_hint:'依攤位號排列，並非實際平面圖。點一下可跳到該社團，★ 為已收藏。',
+    list_title:'社團一覽', empty:'沒有符合條件的社團。', empty_day1:'目前沒有查到第 1 天（12/29）的結城さくな相關社團。',
+    btn_embed:'展開 X 貼文', btn_collapse:'收合貼文', btn_open:'在 X 開啟', btn_profile:'X 個人頁', btn_search:'在 X 搜尋社團',
+    fav_add:'加入收藏', fav_remove:'取消收藏',
+    tag_caution:'內容注意', tag_absent:'缺席',
+    embed_loading:'貼文載入中…', embed_fail:'無法內嵌這則貼文，請直接在 X 開啟。',
+    items_none:'頒布內容尚未公布',
+    cos_title:'Cosplay 專區', cos_books:'Cosplay 寫真集', cos_venue:'會場 cosplay・賣子情報', jump:'查看社團卡片', source:'出處',
+    cos_none:'截至 '+UPDATED+'，尚未查到公開表示會在 cosplay 區以結城さくな造型出現的告知（這類預定多半在活動前幾天才發表）。可用下方連結查看最新貼文。',
+    cos_s1:'X：結城さくな コスプレ C109', cos_s2:'X：#C109コスプレ さくな', cos_s3:'Yahoo!即時搜尋',
+    f_sources:'資料來源', f_s1:'Comiket Web Catalog（社團名・筆名・攤位）', f_s2:'各社團作者在 X 的公開貼文（當選告知、お品書き）', f_s3:'Yahoo!リアルタイム検索', f_s4:'コミックマーケット109 官方資訊',
+    f_about:'關於本頁',
+    f_disclaimer:'本頁是粉絲自行整理的非官方資訊，與結城さくな本人及コミックマーケット準備会無關。社團名、作品名的權利屬於各權利人。本頁不轉載任何插畫或照片，お品書き以 X 官方內嵌方式顯示原貼文。',
+    f_update:'更新方式：編輯本檔案內的 CIRCLES 陣列即可。標示「未確認」的項目表示尚未找到作者本人的明確告知。'
+  },
+  ja:{
+    title:'C109 結城さくな サークル＆コスプレまとめ',
+    subtitle:'コミックマーケット109（2026冬コミ）の、VTuber 結城さくな 関連サークル・コスプレ情報まとめ。',
+    unofficial:'非公式ファンまとめ', lang_label:'表示言語', theme_label:'ダーク／ライト切替',
+    notice_head:'ご注意', notice:'スペース・頒布物は変更になる場合があります。各サークルの最新告知をご確認ください。サークル名・執筆者名はコミケWebカタログと照合済みです。最終更新：'+UPDATED+'。',
+    venue:'東京ビッグサイト',
+    day_n:n=>n+'日目', day_full:(n,d)=>n+'日目 '+d.date+'（'+d.ja+'）',
+    hero_none:'関連サークルは見つかっていません', hero_d2:'さくな島：南1ホール「ｍ」ブロック m14b〜m34、ほか西1・西2にも', hero_d3:'東7・西2に関連スペースあり',
+    hero_count:n=>n+' スペース',
+    filter_day:'日程', all:'すべて',
+    type_book:'同人誌・イラスト本', type_goods:'グッズ', type_cosplay:'コスプレ写真集',
+    focus_main:'さくなメイン', focus_partial:'一部さくな', focus_unconfirmed:'未確認',
+    fav_only:'★ お気に入りのみ', search_ph:'サークル・作者・スペース・頒布物で検索…', reset:'条件をクリア',
+    count:(n,t)=>n+' / '+t+' 件を表示',
+    island_title:'南1「ｍ」ブロック スペース順', island_hint:'スペース番号順で、実際の配置図ではありません。タップでカードへ移動、★はお気に入り。',
+    list_title:'サークル一覧', empty:'条件に合うサークルがありません。', empty_day1:'1日目（12/29）の結城さくな関連サークルは見つかっていません。',
+    btn_embed:'Xのポストを表示', btn_collapse:'ポストを閉じる', btn_open:'Xで開く', btn_profile:'Xプロフィール', btn_search:'Xでサークルを検索',
+    fav_add:'お気に入りに追加', fav_remove:'お気に入り解除',
+    tag_caution:'内容注意', tag_absent:'欠席',
+    embed_loading:'ポストを読み込み中…', embed_fail:'ポストを埋め込めませんでした。Xで直接ご覧ください。',
+    items_none:'頒布物は未発表',
+    cos_title:'コスプレ情報', cos_books:'コスプレ写真集', cos_venue:'会場コスプレ・売り子情報', jump:'カードを見る', source:'出典',
+    cos_none:UPDATED+' 時点で、コスプレエリアに結城さくなコスで参加するという公開告知は見つかっていません（直前に発表されることが多いです）。下のリンクから最新のポストをご確認ください。',
+    cos_s1:'X：結城さくな コスプレ C109', cos_s2:'X：#C109コスプレ さくな', cos_s3:'Yahoo!リアルタイム検索',
+    f_sources:'情報源', f_s1:'コミケWebカタログ（サークル名・執筆者名・配置）', f_s2:'各サークル作者のXでの公開ポスト（当選告知・お品書き）', f_s3:'Yahoo!リアルタイム検索', f_s4:'コミックマーケット109 公式情報',
+    f_about:'このページについて',
+    f_disclaimer:'このページはファンが個人でまとめた非公式情報です。結城さくなさんご本人およびコミックマーケット準備会とは関係ありません。サークル名・作品名の権利は各権利者に帰属します。イラスト・写真の転載は行わず、お品書きはX公式の埋め込みで元ポストを表示しています。',
+    f_update:'更新方法：このファイル内の CIRCLES 配列を編集してください。「未確認」は作者ご本人の明確な告知が見つかっていない項目です。'
+  }
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const norm = s => String(s).normalize('NFKC').toLowerCase();
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const K = { lang:'c109sakuna:lang', theme:'c109sakuna:theme', favs:'c109sakuna:favs' };
+
+let lang = store.get(K.lang, null);
+if (lang !== 'zh' && lang !== 'ja') lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'zh';
+let theme = store.get(K.theme, null);
+if (theme !== 'light' && theme !== 'dark') theme = null;
+const favs = new Set((store.get(K.favs, []) || []).filter(id => typeof id === 'string'));
+const state = { day:'all', types:new Set(), focus:new Set(), q:'', favOnly:false };
+const BY_ID = {};
+CIRCLES.forEach(c => {
+  BY_ID[c.id] = c;
+  c._hay = norm([c.circle, c.author, c.handle || '', c.hall, c.block + c.space, c.hall + c.block + c.space,
+    (c.items.zh || []).join(' '), (c.items.ja || []).join(' '), c.note ? c.note.zh + ' ' + c.note.ja : ''].join(' '));
+});
+
+function t(key){
+  const v = I18N[lang][key];
+  if (typeof v === 'function') return v.apply(null, Array.prototype.slice.call(arguments, 1));
+  return v === undefined ? key : v;
+}
+const isDark = () => theme ? theme === 'dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+const tweetUrl = c => 'https://x.com/' + c.handle + '/status/' + c.tweetId;
+const spaceLabel = c => c.hall + ' ' + c.block + c.space;
+const xSearch = q => 'https://x.com/search?q=' + encodeURIComponent(q) + '&f=live';
+
+/* ---------- filtering ---------- */
+function matches(c){
+  if (state.day !== 'all' && c.day !== +state.day) return false;
+  if (state.types.size && !c.types.some(x => state.types.has(x))) return false;
+  if (state.focus.size && !state.focus.has(c.focus)) return false;
+  if (state.favOnly && !favs.has(c.id)) return false;
+  if (state.q){
+    const terms = norm(state.q).split(/\s+/).filter(Boolean);
+    if (!terms.every(tm => c._hay.includes(tm))) return false;
+  }
+  return true;
+}
+function resetFilters(){
+  state.day = 'all'; state.types.clear(); state.focus.clear(); state.q = ''; state.favOnly = false;
+  $('#q').value = '';
+  renderControls(); renderList();
+}
+
+/* ---------- rendering ---------- */
+function renderStatic(){
+  document.documentElement.lang = lang === 'ja' ? 'ja' : 'zh-Hant';
+  document.title = t('title');
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#themeBtn').textContent = isDark() ? '☀️' : '🌙';
+}
+function renderHero(){
+  const live = CIRCLES.filter(c => !c.absent);
+  const html = [1, 2, 3].map(n => {
+    const cnt = live.filter(c => c.day === n).length;
+    const body = n === 2 ? t('hero_d2') : (cnt ? t('hero_d3') : t('hero_none'));
+    return '<div class="day-card' + (n === 2 ? ' hot' : '') + '">' +
+      '<div class="d-label">' + esc(t('day_n', n)) + ' ・ <span lang="ja">' + esc(t('venue')) + '</span></div>' +
+      '<div class="d-date">' + DAYS[n].date + '（' + DAYS[n][lang] + '）</div>' +
+      '<div class="d-body">' + (n === 2 ? '🎀 ' : '') + esc(body) + '</div>' +
+      (cnt ? '<span class="d-count">' + esc(t('hero_count', cnt)) + '</span>' : '') + '</div>';
+  }).join('');
+  $('#hero').innerHTML = html;
+}
+function renderControls(){
+  const days = [['all', t('all')], ['1', t('day_n', 1)], ['2', t('day_n', 2)], ['3', t('day_n', 3)]];
+  $('#daySeg').innerHTML = days.map(d =>
+    '<button type="button" data-day="' + d[0] + '" aria-pressed="' + (state.day === d[0]) + '">' + esc(d[1]) + '</button>').join('');
+  const chip = (group, val, label) =>
+    '<button type="button" class="chip" data-group="' + group + '" data-val="' + val + '" aria-pressed="' +
+    (group === 'fav' ? state.favOnly : state[group].has(val)) + '">' + esc(label) + '</button>';
+  $('#chips').innerHTML =
+    chip('fav', '1', t('fav_only')) + '<span class="chip-sep" aria-hidden="true"></span>' +
+    ['main', 'partial', 'unconfirmed'].map(f => chip('focus', f, t('focus_' + f))).join('') +
+    '<span class="chip-sep" aria-hidden="true"></span>' +
+    ['book', 'goods', 'cosplay'].map(tp => chip('types', tp, TYPE_ICON[tp] + ' ' + t('type_' + tp))).join('');
+}
+function cardHTML(c){
+  const fav = favs.has(c.id);
+  const items = (c.items && c.items[lang]) || [];
+  const tags = ['<span class="tag focus-' + c.focus + '">' + esc(t('focus_' + c.focus)) + '</span>'];
+  c.types.forEach(tp => tags.push('<span class="tag type">' + TYPE_ICON[tp] + ' ' + esc(t('type_' + tp)) + '</span>'));
+  if (c.caution) tags.push('<span class="tag caution">⚠ ' + esc(t('tag_caution')) + '</span>');
+  if (c.absent) tags.push('<span class="tag absent">' + esc(t('tag_absent')) + '</span>');
+  const acts = [];
+  const ext = ' target="_blank" rel="noopener noreferrer"';
+  if (c.handle && c.tweetId){
+    acts.push('<button type="button" class="btn primary" data-act="embed" data-id="' + c.id + '" aria-expanded="false">' + esc(t('btn_embed')) + '</button>');
+    acts.push('<a class="btn" href="' + esc(tweetUrl(c)) + '"' + ext + '>' + esc(t('btn_open')) + ' ↗</a>');
+  } else if (c.handle){
+    acts.push('<a class="btn" href="https://x.com/' + esc(c.handle) + '"' + ext + '>' + esc(t('btn_profile')) + ' ↗</a>');
+  } else {
+    acts.push('<a class="btn" href="' + esc(xSearch('"' + c.circle + '" C109')) + '"' + ext + '>' + esc(t('btn_search')) + ' ↗</a>');
+  }
+  (c.links || []).forEach(l => acts.push('<a class="btn" href="' + esc(l.url) + '"' + ext + '>' + esc(l.label[lang]) + ' ↗</a>'));
+  const by = '<span lang="ja">' + esc(c.author) + '</span>' +
+    (c.handle ? ' ・ <a href="https://x.com/' + esc(c.handle) + '"' + ext + '>@' + esc(c.handle) + '</a>' : '');
+  return '<article class="card' + (c.absent ? ' is-absent' : '') + '" id="c-' + c.id + '" tabindex="-1">' +
+    '<div class="card-top"><div><div class="space" lang="ja"><small>' + esc(c.hall) + '</small>' + esc(c.block + c.space) + '</div>' +
+    '<span class="daypill">' + esc(t('day_full', c.day, DAYS[c.day])) + '</span></div>' +
+    '<button type="button" class="fav" data-act="fav" data-id="' + c.id + '" aria-pressed="' + fav + '" aria-label="' +
+    esc(t(fav ? 'fav_remove' : 'fav_add')) + '" title="' + esc(t(fav ? 'fav_remove' : 'fav_add')) + '">' + (fav ? '★' : '☆') + '</button></div>' +
+    '<h3 lang="ja">' + esc(c.circle) + '</h3>' +
+    '<p class="by">' + by + '</p>' +
+    '<div class="tags">' + tags.join('') + '</div>' +
+    (items.length ? '<ul class="items">' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>'
+                  : '<ul class="items none"><li>' + esc(t('items_none')) + '</li></ul>') +
+    (c.note ? '<p class="note">' + esc(c.note[lang]) + '</p>' : '') +
+    '<div class="actions">' + acts.join('') + '</div>' +
+    '<div class="embed" hidden></div></article>';
+}
+function renderList(){
+  const shown = CIRCLES.filter(matches);
+  const box = $('#cards');
+  if (shown.length){
+    box.innerHTML = shown.map(cardHTML).join('');
+  } else {
+    const plainDay1 = state.day === '1' && !state.types.size && !state.focus.size && !state.q && !state.favOnly;
+    box.innerHTML = '<p class="empty">' + esc(t(plainDay1 ? 'empty_day1' : 'empty')) + '</p>';
+  }
+  $('#count').textContent = t('count', shown.length, CIRCLES.length);
+  renderStrip(new Set(shown.map(c => c.id)));
+}
+function renderStrip(shownIds){
+  const island = CIRCLES.filter(c => c.day === 2 && c.hall === '南1' && c.block === 'm');
+  $('#strip').innerHTML = island.map(c => {
+    const fav = favs.has(c.id);
+    const cls = ['cell', 'focus-' + c.focus];
+    if (c.absent) cls.push('is-absent');
+    if (fav) cls.push('is-fav');
+    if (shownIds && !shownIds.has(c.id)) cls.push('dim');
+    return '<button type="button" class="' + cls.join(' ') + '" data-jump="' + c.id + '" title="' + esc(c.circle + ' / ' + c.author) + '">' +
+      '<span class="cell-sp">m' + esc(c.space) + '</span><span class="cell-nm" lang="ja">' + esc(c.circle) + '</span>' +
+      (fav ? '<span class="cell-star" aria-hidden="true">★</span>' : '') + '</button>';
+  }).join('');
+}
+function renderCosplay(){
+  const ext = ' target="_blank" rel="noopener noreferrer"';
+  const books = CIRCLES.filter(c => c.types.includes('cosplay'));
+  const rows = books.map(c =>
+    '<li><div class="r-sp" lang="ja">' + esc(spaceLabel(c)) + '<small>' + esc(t('day_full', c.day, DAYS[c.day])) + '</small></div>' +
+    '<div class="r-body"><div>' + esc((c.cos && c.cos[lang]) || c.items[lang][0] || '') + '</div>' +
+    '<div class="hint"><span lang="ja">' + esc(c.circle) + '</span>' + (c.caution ? ' ・ ⚠ ' + esc(t('tag_caution')) : '') + '</div>' +
+    '<button type="button" class="link-btn" data-jump="' + c.id + '">' + esc(t('jump')) + ' →</button></div></li>').join('');
+  const notes = COS_NOTES.map(n => '<li>' + esc(n[lang]) + ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(t('source')) + ' ↗</a></li>').join('');
+  $('#cos').innerHTML =
+    '<div class="panel"><h3>' + esc(t('cos_books')) + '</h3><ul class="rows">' + rows + '</ul></div>' +
+    '<div class="panel"><h3>' + esc(t('cos_venue')) + '</h3><ul class="plain">' + notes + '<li>' + esc(t('cos_none')) + '</li></ul>' +
+    '<div class="links">' +
+    '<a class="btn" href="' + esc(xSearch('結城さくな コスプレ C109')) + '"' + ext + '>' + esc(t('cos_s1')) + ' ↗</a>' +
+    '<a class="btn" href="' + esc(xSearch('#C109コスプレ (さくな OR さくたん)')) + '"' + ext + '>' + esc(t('cos_s2')) + ' ↗</a>' +
+    '<a class="btn" href="https://search.yahoo.co.jp/realtime/search?p=' + encodeURIComponent('結城さくな コスプレ C109') + '"' + ext + '>' + esc(t('cos_s3')) + ' ↗</a>' +
+    '</div></div>';
+}
+function renderFooter(){
+  const ext = ' target="_blank" rel="noopener noreferrer"';
+  $('#footer').innerHTML =
+    '<h2>' + esc(t('f_sources')) + '</h2><ul>' +
+    '<li><a href="https://webcatalog.circle.ms/"' + ext + '>' + esc(t('f_s1')) + '</a></li>' +
+    '<li>' + esc(t('f_s2')) + '</li>' +
+    '<li><a href="https://search.yahoo.co.jp/realtime"' + ext + '>' + esc(t('f_s3')) + '</a></li>' +
+    '<li><a href="https://www.comiket.co.jp/info-a/C109/C109Info.html"' + ext + '>' + esc(t('f_s4')) + '</a></li></ul>' +
+    '<h2>' + esc(t('f_about')) + '</h2><p>' + esc(t('f_disclaimer')) + '</p><p>' + esc(t('f_update')) + '</p>';
+}
+function renderAll(){
+  renderStatic(); renderHero(); renderControls(); renderList(); renderCosplay(); renderFooter();
+}
+
+/* ---------- X embed (lazy) ---------- */
+let twPromise = null;
+function loadTwitter(){
+  if (window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
+  if (!twPromise){
+    twPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://platform.twitter.com/widgets.js';
+      s.async = true;
+      s.onload = () => { if (window.twttr && window.twttr.ready) window.twttr.ready(resolve); else reject(new Error('twttr missing')); };
+      s.onerror = () => { twPromise = null; reject(new Error('widgets.js failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  return twPromise;
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+let embedSeq = 0;
+async function toggleEmbed(btn){
+  const c = BY_ID[btn.dataset.id];
+  const box = $('.embed', btn.closest('.card'));
+  if (btn.getAttribute('aria-expanded') === 'true'){
+    btn.setAttribute('aria-expanded', 'false'); btn.textContent = t('btn_embed');
+    box.hidden = true; box.innerHTML = ''; box.dataset.seq = '';
+    btn.closest('.card').classList.remove('open');
+    return;
+  }
+  btn.closest('.card').classList.add('open');
+  const seq = String(++embedSeq);
+  box.dataset.seq = seq;
+  btn.setAttribute('aria-expanded', 'true'); btn.textContent = t('btn_collapse');
+  box.hidden = false;
+  box.innerHTML = '<p class="embed-status">' + esc(t('embed_loading')) + '</p>';
+  try{
+    const tw = await withTimeout(loadTwitter(), 12000);
+    if (box.dataset.seq !== seq) return;
+    const holder = document.createElement('div');
+    box.appendChild(holder);
+    const el = await withTimeout(tw.widgets.createTweet(c.tweetId, holder, {
+      lang: lang === 'ja' ? 'ja' : 'zh-tw', theme: isDark() ? 'dark' : 'light', dnt: true, align: 'center'
+    }), 15000);
+    if (box.dataset.seq !== seq) return;
+    if (!el) throw new Error('tweet unavailable');
+    const st = $('.embed-status', box); if (st) st.remove();
+  }catch(e){
+    if (box.dataset.seq !== seq) return;
+    box.innerHTML = '<p class="embed-status">' + esc(t('embed_fail')) + ' <a href="' + esc(tweetUrl(c)) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(t('btn_open')) + ' ↗</a></p>';
+  }
+}
+
+/* ---------- interactions ---------- */
+function jumpTo(id){
+  let el = document.getElementById('c-' + id);
+  if (!el){ resetFilters(); el = document.getElementById('c-' + id); }
+  if (!el) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'center' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  el.focus({ preventScroll:true });
+}
+function toggleFav(id){
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  store.set(K.favs, Array.from(favs));
+  if (state.favOnly){ renderList(); return; }
+  const btn = $('#c-' + CSS.escape(id) + ' .fav');
+  if (btn){
+    const on = favs.has(id);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '★' : '☆';
+    btn.setAttribute('aria-label', t(on ? 'fav_remove' : 'fav_add'));
+    btn.title = t(on ? 'fav_remove' : 'fav_add');
+  }
+  renderStrip(new Set(CIRCLES.filter(matches).map(c => c.id)));
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act],[data-jump],[data-day],[data-group],[data-lang]');
+  if (!el) return;
+  if (el.dataset.act === 'fav') return toggleFav(el.dataset.id);
+  if (el.dataset.act === 'embed') return toggleEmbed(el);
+  if (el.dataset.jump) return jumpTo(el.dataset.jump);
+  if (el.dataset.day){ state.day = el.dataset.day; renderControls(); renderList(); return; }
+  if (el.dataset.group){
+    const g = el.dataset.group, v = el.dataset.val;
+    if (g === 'fav') state.favOnly = !state.favOnly;
+    else if (state[g].has(v)) state[g].delete(v); else state[g].add(v);
+    renderControls(); renderList(); return;
+  }
+  if (el.dataset.lang && el.dataset.lang !== lang){
+    lang = el.dataset.lang; store.set(K.lang, lang); renderAll();
+  }
+});
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim(); renderList(); });
+$('#reset').addEventListener('click', resetFilters);
+$('#themeBtn').addEventListener('click', () => {
+  theme = isDark() ? 'light' : 'dark';
+  store.set(K.theme, theme);
+  document.documentElement.dataset.theme = theme;
+  renderStatic();
+});
+
+if (theme) document.documentElement.dataset.theme = theme;
+renderAll();
+window.__C109 = { CIRCLES, state, favs };
+})();
+</script>
+</body>
+</html>
