@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C109 結城さくな 攤位＆Cosplay 指南</title>
 <meta name="description" content="コミックマーケット109（2026 冬コミ）中，VTuber 結城さくな 相關社團攤位與 cosplay 情報的非官方粉絲整理。">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="C109">
 <style>
 :root{
   --bg:#fff6fa; --bg2:#ffe9f2; --surface:#ffffff; --ink:#3b2731; --muted:#8a6878; --line:#f2d0df;
@@ -72,6 +77,12 @@ h1{font-size:clamp(1.45rem,1rem + 2.2vw,2.2rem);letter-spacing:.01em;word-break:
 .day-card .d-count{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
 .notice{display:flex;gap:10px;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:.88rem;margin-bottom:14px}
 .notice b{white-space:nowrap}
+.offline{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.88rem;margin-bottom:14px}
+.offline p{margin:0}
+.offline summary{cursor:pointer;color:var(--accent-ink);padding:8px 0 2px}
+.offline ul{margin:6px 0 0;padding-left:1.2em}
+.offline li{margin:4px 0}
+.offline button{font:inherit;font-weight:700;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:8px 16px;margin-top:8px;cursor:pointer}
 
 /* toolbar */
 .toolbar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-block:1px solid var(--line);z-index:20}
@@ -255,6 +266,8 @@ footer p{margin-bottom:10px;max-width:80ch}
 <main class="wrap">
   <div class="hero" id="hero"></div>
   <div class="notice"><b>⚠ <span data-i18n="notice_head"></span></b><span data-i18n="notice"></span></div>
+
+  <div class="offline" id="offline" role="status" hidden></div>
 
   <div class="toolbar" id="toolbar">
     <div class="tb-row">
@@ -671,6 +684,8 @@ const I18N = {
     btn_embed:'展開 X 貼文', btn_collapse:'收合貼文', btn_open:'在 X 開啟', btn_profile:'X 個人頁', btn_search:'在 X 搜尋社團',
     fav_add:'加入收藏', fav_remove:'取消收藏',
     tag_caution:'內容注意', tag_absent:'缺席', tag_corp:'企業攤位', day_multi:'第 1–3 天 12/29–12/31',
+    off_saving:'⏳ 正在存到這台裝置，請保持連線…', off_ready:'✅ 已存到這台裝置，沒有網路也能開啟。', off_now:'📴 目前離線，正在使用這台裝置上的存檔。', off_fail:'⚠ 還沒存好，目前無法離線使用。請在訊號好的地方重新整理。', off_new:'🔄 已下載新版資料，重新整理後生效。', off_reload:'重新整理',
+    off_how:'離線使用說明', off_tips:['攤位、地圖、動線、收藏、筆記都能離線使用；X 貼文與外部連結需要網路。','用 Safari 直接開啟這個網址即可，建議加入書籤。','也可以按「分享」→「加入主畫面」。主畫面版的收藏和筆記與 Safari 分開儲存，不會互通；加入後請先連網開啟一次，看到 ✅ 再出門。','請勿使用私密瀏覽，也不要清除 Safari 的網站資料，否則存檔、收藏和筆記會消失。'], embed_offline:'目前離線，連上網路後才能看貼文。',
     embed_loading:'貼文載入中…', embed_fail:'無法內嵌這則貼文，請直接在 X 開啟。',
     items_none:'頒布內容尚未公布',
     cos_title:'Cosplay 專區', cos_books:'Cosplay 寫真集・coser 攤位', cos_venue:'會場 cosplay・賣子情報',
@@ -711,6 +726,8 @@ const I18N = {
     btn_embed:'Xのポストを表示', btn_collapse:'ポストを閉じる', btn_open:'Xで開く', btn_profile:'Xプロフィール', btn_search:'Xでサークルを検索',
     fav_add:'お気に入りに追加', fav_remove:'お気に入り解除',
     tag_caution:'内容注意', tag_absent:'欠席', tag_corp:'企業ブース', day_multi:'1〜3日目 12/29〜12/31',
+    off_saving:'⏳ この端末に保存中です。接続したままお待ちください…', off_ready:'✅ この端末に保存済み。オフラインでも開けます。', off_now:'📴 オフラインです。この端末の保存データを表示しています。', off_fail:'⚠ まだ保存できていないため、オフラインでは使えません。電波の良い場所で再読み込みしてください。', off_new:'🔄 新しいデータを取得しました。再読み込みで反映されます。', off_reload:'再読み込み',
+    off_how:'オフラインでの使い方', off_tips:['スペース情報・地図・ルート・お気に入り・メモはオフラインで使えます。Xのポストと外部リンクには通信が必要です。','SafariでこのURLを開くだけで使えます。ブックマークがおすすめです。','「共有」→「ホーム画面に追加」も可能です。ホーム画面版のお気に入りとメモはSafariとは別に保存され、共有されません。追加後は一度オンラインで開き、✅ を確認してください。','プライベートブラウズは使わず、Safariのサイトデータも消去しないでください。保存データ・お気に入り・メモが消えます。'], embed_offline:'オフラインのため、ポストは接続後にご覧ください。',
     embed_loading:'ポストを読み込み中…', embed_fail:'ポストを埋め込めませんでした。Xで直接ご覧ください。',
     items_none:'頒布物は未発表',
     cos_title:'コスプレ情報', cos_books:'コスプレ写真集・レイヤーさんのいるスペース', cos_venue:'会場コスプレ・売り子情報',
@@ -941,6 +958,7 @@ function renderFooter(){
     '<h2>' + esc(t('f_about')) + '</h2><p>' + esc(t('f_disclaimer')) + '</p><p>' + esc(t('f_update')) + '</p>';
 }
 function renderAll(){
+  renderOffline();
   renderStatic(); renderHero(); renderControls(); renderList(); renderCosplay(); renderFooter();
 }
 
@@ -1255,6 +1273,11 @@ async function toggleEmbed(btn){
     return;
   }
   btn.closest('.card').classList.add('open');
+  if (navigator.onLine === false){
+    btn.setAttribute('aria-expanded', 'true'); btn.textContent = t('btn_collapse');
+    box.hidden = false; box.innerHTML = '<p class="embed-status">' + esc(t('embed_offline')) + '</p>';
+    return;
+  }
   const seq = String(++embedSeq);
   box.dataset.seq = seq;
   btn.setAttribute('aria-expanded', 'true'); btn.textContent = t('btn_collapse');
@@ -1276,6 +1299,36 @@ async function toggleEmbed(btn){
     box.innerHTML = '<p class="embed-status">' + esc(t('embed_fail')) + ' <a href="' + esc(tweetUrl(c)) +
       '" target="_blank" rel="noopener noreferrer">' + esc(t('btn_open')) + ' ↗</a></p>';
   }
+}
+
+/* ---------- offline ---------- */
+let offState = 'saving', offNew = false;
+function renderOffline(){
+  const box = $('#offline');
+  if (!('serviceWorker' in navigator) || !window.caches){ box.hidden = true; return; }
+  const open = !!$('details[open]', box);
+  const key = offNew ? 'off_new' : offState !== 'ready' ? 'off_' + offState : navigator.onLine === false ? 'off_now' : 'off_ready';
+  box.hidden = false;
+  box.innerHTML = '<p>' + esc(t(key)) + '</p>' + (offNew ? '<button type="button" id="offReload">' + esc(t('off_reload')) + '</button>' : '') +
+    '<details' + (open ? ' open' : '') + '><summary>' + esc(t('off_how')) + '</summary><ul>' + t('off_tips').map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></details>';
+  const b = $('#offReload'); if (b) b.addEventListener('click', () => location.reload());
+}
+async function initOffline(){
+  if (!('serviceWorker' in navigator) || !window.caches) return;
+  // 以「存檔真的存在」為準，不只看註冊是否成功
+  const saved = async () => { try{ return !!(await caches.match(new URL('./', location.href).href)); }catch(e){ return false; } };
+  const update = (s) => { offState = s; renderOffline(); };
+  addEventListener('online', renderOffline); addEventListener('offline', renderOffline);
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'c109-updated'){ offNew = true; renderOffline(); } });
+  try{
+    if (navigator.serviceWorker.controller && await saved()) update('ready');
+    const reg = await navigator.serviceWorker.register('sw.js');
+    if (offState === 'ready') return;
+    if (reg.installing) reg.installing.addEventListener('statechange', e => { if (e.target.state === 'redundant' && offState !== 'ready') update('fail'); });
+    await navigator.serviceWorker.ready;
+    update(await saved() ? 'ready' : 'fail');
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  }catch(e){ if (offState !== 'ready') update('fail'); }
 }
 
 /* ---------- interactions ---------- */
@@ -1359,6 +1412,7 @@ $('#themeBtn').addEventListener('click', () => {
 
 if (theme) document.documentElement.dataset.theme = theme;
 renderAll();
+initOffline();
 window.__C109 = { CIRCLES, state, favs, VENUE, plan };
 })();
 </script>
