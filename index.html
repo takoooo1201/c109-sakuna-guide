@@ -213,6 +213,12 @@ h2{font-size:1.2rem}
 .r-sp small{display:block;font-weight:700;color:var(--muted);font-size:.72rem}
 .r-body{font-size:.9rem;min-width:0;overflow-wrap:anywhere}
 .r-body .link-btn{display:inline-block}
+.tag.coser-cos{background:var(--accent);color:var(--on-accent)}
+.tag.coser-seller,.tag.coser-other{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.coser-consign,.tag.coser-unknown{background:var(--gray-soft);color:var(--gray-ink)}
+.at-h{margin:16px 0 8px;font-size:.92rem;color:var(--accent-ink)}
+.at-over{color:var(--muted)}
+.at-none{margin-top:14px}
 .plain{margin:0;padding-left:1.15em;font-size:.9rem;display:grid;gap:8px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
@@ -588,26 +594,28 @@ const CIRCLES = [
 
 /* 會場 cosplay・賣子情報（皆為未確定資訊） */
 const COS_NOTES = [
-  {"zh": "【12/30 更新・さくな】m16ab「あくありーむ」：みずきん（@o_niku_m）第 2 天以「さくなばーす」服裝的結城さくな cos 擔任賣子，第 3 天在同社團的 東7 B48ab。", "ja": "【12/30更新・さくな】m16ab「あくありーむ」：みずきんさん（@o_niku_m）が2日目「さくなばーす」衣装の結城さくなコスで売り子、3日目は同サークルの東7 B48ab。", "url": "https://x.com/o_niku_m/status/2137377188639134171"},
-  {"zh": "【12/30 更新・さくな】なでこ（@itsnadeko）12/29 晚間表示「明天是さくたん cos」，即第 2 天（12/30）；所在攤位請看本人帳號。第 3 天在 西2 い40ab「てん写室」展示。", "ja": "【12/30更新・さくな】なでこさん（@itsnadeko）が12/29夜に「明日さくたんのコスプレ」と投稿（＝2日目 12/30）。スペースは本人のアカウントをご確認ください。3日目は西2 い40ab「てん写室」で展示。", "url": "https://x.com/itsnadeko/status/2137890404364427746"},
-  {"zh": "【12/30 新增・さくらみこ】まっっちこぱん（@_MAchi_maCHI_）第 2 天以みこち居家服服裝參加；芹伽るぅ（@ruu_serika）在 西2 あ25ab「空色姉妹」擔任賣子並頒布みこ寫真集（當天服裝未確認）。", "ja": "【12/30追加・さくらみこ】まっっちこぱんさん（@_MAchi_maCHI_）が2日目みこちのルームウェア衣装で参加予定。芹伽るぅさん（@ruu_serika）は西2 あ25ab「空色姉妹」で売り子、みこ写真集を頒布（当日衣装は未確認）。", "url": "https://x.com/_MAchi_maCHI_/status/2137893322895307091"},
-  {"zh": "【12/30 新增・艾莉同學】仔猫ねこ（@2k0nekoneko）12/29 晚間預告第 2 天（12/30）cos アーリャ。", "ja": "【12/30追加・ロシデレ】仔猫ねこさん（@2k0nekoneko）が12/29夜に、2日目（12/30）アーリャのコスで参加と告知。", "url": "https://x.com/2k0nekoneko/status/2137846880050843867"},
-  {"zh": "【12/30 新增・FUWAMOCO】ゆなた（@yunata_cos）第 2 天以正月服裝フワワ cos 參加，與 @chill_672 合體。", "ja": "【12/30追加・FUWAMOCO】ゆなたさん（@yunata_cos）が2日目、フワワのお正月衣装で参加予定（@chill_672 さんとフワモコ合わせ）。", "url": "https://x.com/yunata_cos/status/2137899091241922616"},
-  {"zh": "【12/30 新增・莉可莉絲】第 2 天：仁夏（@Rire_auxlol）預告參加莉可莉絲團體 cos。", "ja": "【12/30追加・リコリコ】2日目：仁夏さん（@Rire_auxlol）がリコリコ併せで参加予定。", "url": "https://x.com/Rire_auxlol/status/2137385550009229437"},
-  {"zh": "【12/30 新增・莉可莉絲】第 3 天（12/31）：もちゃ（@mocha_mcmc）cos 井ノ上たきな；いーちゃん（@pyomYEy0If7gYhW）也 cos たきな，並與千束一起。", "ja": "【12/30追加・リコリコ】3日目（12/31）：もちゃさん（@mocha_mcmc）が井ノ上たきな、いーちゃんさん（@pyomYEy0If7gYhW）も井ノ上たきなで千束と一緒に参加予定。", "url": "https://x.com/mocha_mcmc/status/2137347163973943557"},
-  {"zh": "【12/27 新增】m32a「四季遊々」：coser 式波 惡（@_phantomXIII_）第 2 天在攤位以制服結城さくな cos 擔任賣子，並表示歡迎拍照；第 1 天以其他角色 cos 參加。", "ja": "【12/27追加】m32a「四季遊々」：式波 惡さん（@_phantomXIII_）が2日目、制服の結城さくなコスで売り子（撮影歓迎とのこと）。1日目は別キャラでコス参加。", "url": "https://x.com/1nose_yuuka/status/2137863451280396375"},
-  {"zh": "m20b「はな*いろみ」在 11/8 徵求第 2 天的賣子，並註明「能 cos さくなちゃん者優先」，當天可能有さくな cos 的賣子（未確認）。", "ja": "m20b「はな*いろみ」が11/8に2日目の売り子を募集（「さくなちゃんのコスプレができる方は優遇」）。当日さくなコスの売り子がいる可能性あり（未確認）。", "url": "https://x.com/suzu_na__/status/2119368938652160337"},
-  {"zh": "【12/27 新增・さくらみこ】coser きなこ（@kinako_2332）預告第 2 天（12/30）以さくらみこ cos 參加，與星街すいせい cos 合體（みこめっと）。", "ja": "【12/27追加・さくらみこ】きなこさん（@kinako_2332）が2日目（12/30）にさくらみこコスで参加予定、星街すいせいコスと併せ（みこめっと）。", "url": "https://x.com/kinako_2332/status/2136663875613569174"},
-  {"zh": "【FUWAMOCO】雙胞胎 coser（@nikapiryuu25・@fuwafuwacos25）預告第 2 天（12/30）以正月版フワモコ 雙人 cos 參加。@fuwafuwacos25 第 1 天可能 cos さくらみこ（未定）。", "ja": "【FUWAMOCO】双子レイヤー（@nikapiryuu25・@fuwafuwacos25）が2日目（12/30）にお正月フワモコで参加予定と告知。@fuwafuwacos25 さんは1日目さくらみこの可能性あり（未定）。", "url": "https://x.com/i/status/2130460560382931320"},
-  {"zh": "【12/27 新增・FUWAMOCO】桃芭らら（@rrrrrrara）與ろぼ（@lil__wolf69，モココ）預告以フワモコ雙人 cos 參加；兩人帳號名稱皆標示 12/31（第 3 天）。", "ja": "【12/27追加・FUWAMOCO】桃芭ららさん（@rrrrrrara）とろぼさん（@lil__wolf69・モココ）がフワモコ併せで参加予定。両名ともアカウント名に12/31（3日目）と記載。", "url": "https://x.com/lil__wolf69/status/2135561806735437936"},
-  {"zh": "【FUWAMOCO】西2 う13a「秋ひらめ」預告由 coser 擔任賣子：daten（モココ）、こむぎぎむ（フワワ）。", "ja": "【FUWAMOCO】西2 う13a「秋ひらめ」で、daten さん（モココ）・こむぎぎむさん（フワワ）がコスプレ売り子予定。", "url": "https://x.com/pieces_4ll/status/2133189805869789481"},
-  {"zh": "【百鬼あやめ】coser まひな（西2 い16a「まひにゃ屋さん」）發表了あやめ cos 照片；攤位頒布內容與當天服裝未確認。", "ja": "【百鬼あやめ】まひなさん（西2 い16a「まひにゃ屋さん」）があやめコスを投稿。頒布物・当日衣装は未確認。", "url": "https://x.com/mahina_cos/status/2130600156378849472"},
-  {"zh": "（第 1 天，已結束）【12/27 更新・莉可莉絲】第 1 天（12/29）：ゆゆ（@yuyuchama2323，錦木千束）與おしぼり（@OSHI_BOR1，井ノ上たきな）預告以ちさたき雙人 cos 參加。", "ja": "（1日目・終了）【12/27更新・リコリコ】1日目（12/29）：ゆゆさん（@yuyuchama2323・錦木千束）とおしぼりさん（@OSHI_BOR1・井ノ上たきな）がちさたき併せで参加予定。", "url": "https://x.com/yuyuchama2323/status/2136790850445484420"},
-  {"zh": "【12/27 新增・莉可莉絲】第 2 天（12/30）：イズ（@Katamachi_Izu）預告 cos 井ノ上たきな（兔女郎服裝）並與千束合體；隆幸（@TakaNaNaruto）預告 cos 錦木千束。", "ja": "【12/27追加・リコリコ】2日目（12/30）：イズさん（@Katamachi_Izu）が井ノ上たきな（バニー衣装）で千束と併せ予定。隆幸さん（@TakaNaNaruto）は錦木千束で参加予定。", "url": "https://x.com/Katamachi_Izu/status/2136018621470290217"},
-  {"zh": "【12/27 新增・莉可莉絲】東1 カ13a「赤とらむの森」：作者當天以和風摩登真島 cos 在攤位，同伴 cos ミズキ。", "ja": "【12/27追加・リコリコ】東1 カ13a「赤とらむの森」：作者が和モダン真島コス、相方がミズキコスでスペースに。", "url": "https://x.com/red_rum_rain/status/2135713403683631488"},
-  {"zh": "【12/27 更新・莉可莉絲】千束 coser moca（@moca070521）第 2 天在 西1 な22a 頒布錦木千束 cosplay 寫真集新刊（詳見社團列表）；當天服裝未確認。", "ja": "【12/27更新・リコリコ】千束レイヤーのmocaさん（@moca070521）は2日目 西1 な22aで錦木千束コスプレ写真集の新刊を頒布（サークル一覧参照）。当日の衣装は未確認。", "url": "https://x.com/moca070521/status/2136243904391582139"},
-  {"zh": "【12/28 新增・艾莉同學】ひ夢（@HiiiYuuu0403）預告第 2 天（12/30）cos 艾莉的姊姊マーシャ（瑪莎），第 3 天（12/31）cos 周防有希；本人表示這次不是アーリャ。地點依當天人潮而定，可能會到屋上展示場。", "ja": "【12/28追加・ロシデレ】ひ夢さん（@HiiiYuuu0403）が2日目（12/30）マーシャ、3日目（12/31）周防有希のコスで参加予定（アーリャではないとのこと）。場所は当日の混雑次第で、おそらく屋上には行くとのこと。", "url": "https://x.com/HiiiYuuu0403/status/2136774055059710098"},
-  {"zh": "【12/29 新增・湊あくあ】宮城きょう（@kmiyagi18）預告第 2 天（12/30）在 西2 こ35ab「Sepia Color」以湊あくあ cosplay 擔任賣子。", "ja": "【12/29追加・湊あくあ】宮城きょうさん（@kmiyagi18）が2日目（12/30）、西2 こ35ab「Sepia Color」で湊あくあコスの売り子として参加予定。", "url": "https://x.com/kmiyagi18/status/2135116906822807842"}
+  {"zh": "【12/30 更新・さくな】m16ab「あくありーむ」：みずきん（@o_niku_m）第 2 天以「さくなばーす」服裝的結城さくな cos 擔任賣子，第 3 天在同社團的 東7 B48ab。", "ja": "【12/30更新・さくな】m16ab「あくありーむ」：みずきんさん（@o_niku_m）が2日目「さくなばーす」衣装の結城さくなコスで売り子、3日目は同サークルの東7 B48ab。", "url": "https://x.com/o_niku_m/status/2137377188639134171", "at": "booth", "jump": "d2-s1-m16ab"},
+  {"zh": "【12/30 更新・さくな】なでこ（@itsnadeko）12/29 晚間表示「明天是さくたん cos」，即第 2 天（12/30）；所在攤位請看本人帳號。第 3 天在 西2 い40ab「てん写室」展示。", "ja": "【12/30更新・さくな】なでこさん（@itsnadeko）が12/29夜に「明日さくたんのコスプレ」と投稿（＝2日目 12/30）。スペースは本人のアカウントをご確認ください。3日目は西2 い40ab「てん写室」で展示。", "url": "https://x.com/itsnadeko/status/2137890404364427746", "at": "place"},
+  {"zh": "【12/30 新增・さくらみこ】まっっちこぱん（@_MAchi_maCHI_）第 2 天以みこち居家服服裝參加。", "ja": "【12/30追加・さくらみこ】まっっちこぱんさん（@_MAchi_maCHI_）が2日目みこちのルームウェア衣装で参加予定。", "url": "https://x.com/_MAchi_maCHI_/status/2137893322895307091", "at": "place"},
+  {"zh": "【さくらみこ】芹伽るぅ（@ruu_serika）第 2 天在 西2 あ25ab「空色姉妹」擔任賣子並頒布みこ寫真集；人會在攤位，當天服裝未確認。", "ja": "【さくらみこ】芹伽るぅさん（@ruu_serika）が2日目、西2 あ25ab「空色姉妹」で売り子、みこ写真集を頒布。当日の衣装は未確認。", "url": "https://x.com/_MAchi_maCHI_/status/2137893322895307091", "at": "maybe", "jump": "d2-w2-a25ab"},
+  {"zh": "【12/30 新增・艾莉同學】仔猫ねこ（@2k0nekoneko）12/29 晚間預告第 2 天（12/30）cos アーリャ。", "ja": "【12/30追加・ロシデレ】仔猫ねこさん（@2k0nekoneko）が12/29夜に、2日目（12/30）アーリャのコスで参加と告知。", "url": "https://x.com/2k0nekoneko/status/2137846880050843867", "at": "place"},
+  {"zh": "【12/30 新增・FUWAMOCO】ゆなた（@yunata_cos）第 2 天以正月服裝フワワ cos 參加，與 @chill_672 合體。", "ja": "【12/30追加・FUWAMOCO】ゆなたさん（@yunata_cos）が2日目、フワワのお正月衣装で参加予定（@chill_672 さんとフワモコ合わせ）。", "url": "https://x.com/yunata_cos/status/2137899091241922616", "at": "place"},
+  {"zh": "【12/30 新增・莉可莉絲】第 2 天：仁夏（@Rire_auxlol）預告參加莉可莉絲團體 cos。", "ja": "【12/30追加・リコリコ】2日目：仁夏さん（@Rire_auxlol）がリコリコ併せで参加予定。", "url": "https://x.com/Rire_auxlol/status/2137385550009229437", "at": "place"},
+  {"zh": "【12/30 新增・莉可莉絲】第 3 天（12/31）：もちゃ（@mocha_mcmc）cos 井ノ上たきな；いーちゃん（@pyomYEy0If7gYhW）也 cos たきな，並與千束一起。", "ja": "【12/30追加・リコリコ】3日目（12/31）：もちゃさん（@mocha_mcmc）が井ノ上たきな、いーちゃんさん（@pyomYEy0If7gYhW）も井ノ上たきなで千束と一緒に参加予定。", "url": "https://x.com/mocha_mcmc/status/2137347163973943557", "at": "place"},
+  {"zh": "【12/27 新增】m32a「四季遊々」：coser 式波 惡（@_phantomXIII_）第 2 天在攤位以制服結城さくな cos 擔任賣子，並表示歡迎拍照；第 1 天以其他角色 cos 參加。", "ja": "【12/27追加】m32a「四季遊々」：式波 惡さん（@_phantomXIII_）が2日目、制服の結城さくなコスで売り子（撮影歓迎とのこと）。1日目は別キャラでコス参加。", "url": "https://x.com/1nose_yuuka/status/2137863451280396375", "at": "booth", "jump": "d2-s1-m32a"},
+  {"zh": "m20b「はな*いろみ」在 11/8 徵求第 2 天的賣子，並註明「能 cos さくなちゃん者優先」，當天可能有さくな cos 的賣子（未確認）。", "ja": "m20b「はな*いろみ」が11/8に2日目の売り子を募集（「さくなちゃんのコスプレができる方は優遇」）。当日さくなコスの売り子がいる可能性あり（未確認）。", "url": "https://x.com/suzu_na__/status/2119368938652160337", "at": "maybe", "jump": "d2-s1-m20b"},
+  {"zh": "【12/27 新增・さくらみこ】coser きなこ（@kinako_2332）預告第 2 天（12/30）以さくらみこ cos 參加，與星街すいせい cos 合體（みこめっと）。", "ja": "【12/27追加・さくらみこ】きなこさん（@kinako_2332）が2日目（12/30）にさくらみこコスで参加予定、星街すいせいコスと併せ（みこめっと）。", "url": "https://x.com/kinako_2332/status/2136663875613569174", "at": "place"},
+  {"zh": "【FUWAMOCO】雙胞胎 coser（@nikapiryuu25・@fuwafuwacos25）預告第 2 天（12/30）以正月版フワモコ 雙人 cos 參加。@fuwafuwacos25 第 1 天可能 cos さくらみこ（未定）。", "ja": "【FUWAMOCO】双子レイヤー（@nikapiryuu25・@fuwafuwacos25）が2日目（12/30）にお正月フワモコで参加予定と告知。@fuwafuwacos25 さんは1日目さくらみこの可能性あり（未定）。", "url": "https://x.com/i/status/2130460560382931320", "at": "place"},
+  {"zh": "【12/27 新增・FUWAMOCO】桃芭らら（@rrrrrrara）與ろぼ（@lil__wolf69，モココ）預告以フワモコ雙人 cos 參加；兩人帳號名稱皆標示 12/31（第 3 天）。", "ja": "【12/27追加・FUWAMOCO】桃芭ららさん（@rrrrrrara）とろぼさん（@lil__wolf69・モココ）がフワモコ併せで参加予定。両名ともアカウント名に12/31（3日目）と記載。", "url": "https://x.com/lil__wolf69/status/2135561806735437936", "at": "place"},
+  {"zh": "【FUWAMOCO】西2 う13a「秋ひらめ」預告由 coser 擔任賣子：daten（モココ）、こむぎぎむ（フワワ）。", "ja": "【FUWAMOCO】西2 う13a「秋ひらめ」で、daten さん（モココ）・こむぎぎむさん（フワワ）がコスプレ売り子予定。", "url": "https://x.com/pieces_4ll/status/2133189805869789481", "at": "booth", "jump": "d2-w2-u13a"},
+  {"zh": "【百鬼あやめ】coser まひな（西2 い16a「まひにゃ屋さん」）發表了あやめ cos 照片；攤位頒布內容與當天服裝未確認。", "ja": "【百鬼あやめ】まひなさん（西2 い16a「まひにゃ屋さん」）があやめコスを投稿。頒布物・当日衣装は未確認。", "url": "https://x.com/mahina_cos/status/2130600156378849472", "at": "maybe"},
+  {"zh": "（第 1 天，已結束）【12/27 更新・莉可莉絲】第 1 天（12/29）：ゆゆ（@yuyuchama2323，錦木千束）與おしぼり（@OSHI_BOR1，井ノ上たきな）預告以ちさたき雙人 cos 參加。", "ja": "（1日目・終了）【12/27更新・リコリコ】1日目（12/29）：ゆゆさん（@yuyuchama2323・錦木千束）とおしぼりさん（@OSHI_BOR1・井ノ上たきな）がちさたき併せで参加予定。", "url": "https://x.com/yuyuchama2323/status/2136790850445484420", "at": "over"},
+  {"zh": "【12/27 新增・莉可莉絲】第 2 天（12/30）：イズ（@Katamachi_Izu）預告 cos 井ノ上たきな（兔女郎服裝）並與千束合體；隆幸（@TakaNaNaruto）預告 cos 錦木千束。", "ja": "【12/27追加・リコリコ】2日目（12/30）：イズさん（@Katamachi_Izu）が井ノ上たきな（バニー衣装）で千束と併せ予定。隆幸さん（@TakaNaNaruto）は錦木千束で参加予定。", "url": "https://x.com/Katamachi_Izu/status/2136018621470290217", "at": "place"},
+  {"zh": "【12/27 新增・莉可莉絲】東1 カ13a「赤とらむの森」：作者當天以和風摩登真島 cos 在攤位，同伴 cos ミズキ。", "ja": "【12/27追加・リコリコ】東1 カ13a「赤とらむの森」：作者が和モダン真島コス、相方がミズキコスでスペースに。", "url": "https://x.com/red_rum_rain/status/2135713403683631488", "at": "booth", "jump": "L-d2-e1-ka13a"},
+  {"zh": "【12/27 更新・莉可莉絲】千束 coser moca（@moca070521）第 2 天在 西1 な22a 頒布錦木千束 cosplay 寫真集新刊（詳見社團列表）；當天服裝未確認。", "ja": "【12/27更新・リコリコ】千束レイヤーのmocaさん（@moca070521）は2日目 西1 な22aで錦木千束コスプレ写真集の新刊を頒布（サークル一覧参照）。当日の衣装は未確認。", "url": "https://x.com/moca070521/status/2136243904391582139", "at": "maybe", "jump": "L-d2-w1-na22a"},
+  {"zh": "【12/28 新增・艾莉同學】ひ夢（@HiiiYuuu0403）預告第 2 天（12/30）cos 艾莉的姊姊マーシャ（瑪莎），第 3 天（12/31）cos 周防有希；本人表示這次不是アーリャ。地點依當天人潮而定，可能會到屋上展示場。", "ja": "【12/28追加・ロシデレ】ひ夢さん（@HiiiYuuu0403）が2日目（12/30）マーシャ、3日目（12/31）周防有希のコスで参加予定（アーリャではないとのこと）。場所は当日の混雑次第で、おそらく屋上には行くとのこと。", "url": "https://x.com/HiiiYuuu0403/status/2136774055059710098", "at": "place"},
+  {"zh": "【12/29 新增・湊あくあ】宮城きょう（@kmiyagi18）預告第 2 天（12/30）在 西2 こ35ab「Sepia Color」以湊あくあ cosplay 擔任賣子。", "ja": "【12/29追加・湊あくあ】宮城きょうさん（@kmiyagi18）が2日目（12/30）、西2 こ35ab「Sepia Color」で湊あくあコスの売り子として参加予定。", "url": "https://x.com/kmiyagi18/status/2135116906822807842", "at": "booth", "jump": "d2-w2-ko35ab"},
+  {"zh": "【FUWAMOCO】あしやみさき（@0603panini）第 2 天在自己的攤位 西2 い18b「うさうさみさや」，預告穿正月フワワ服裝。", "ja": "【FUWAMOCO】あしやみさきさん（@0603panini）が2日目、自サークル 西2 い18b「うさうさみさや」にお正月フワワ衣装で参加予定。", "url": "https://x.com/0603panini/status/2118679460199448906", "at": "booth", "jump": "d2-w2-i18b"}
 ];
 
 const TALENTS = {
@@ -663,7 +671,10 @@ const I18N = {
     tag_caution:'內容注意', tag_absent:'缺席', tag_corp:'企業攤位', day_multi:'第 1–3 天 12/29–12/31',
     embed_loading:'貼文載入中…', embed_fail:'無法內嵌這則貼文，請直接在 X 開啟。',
     items_none:'頒布內容尚未公布',
-    cos_title:'Cosplay 專區', cos_books:'Cosplay 寫真集', cos_venue:'會場 cosplay・賣子情報', jump:'查看社團卡片', source:'出處',
+    cos_title:'Cosplay 專區', cos_books:'Cosplay 寫真集・coser 攤位', cos_venue:'會場 cosplay・賣子情報',
+    coser_cos:'📸 攤位上有 coser', coser_other:'本人在場・cos 其他角色', coser_seller:'本人在場・服裝未確認', coser_consign:'寄售・coser 不一定在', coser_unknown:'coser 是否在場未確認',
+    at_booth:'📸 會在攤位上', at_place:'🚶 會來會場・地點未定', at_maybe:'❔ 攤位相關・是否 cos 未確認', at_over:'已結束',
+    cos_rule:'官方規定：遵守規則的話會場內各處都能拍照，但必須先取得本人同意；在攤位旁拍照不可影響排隊、販售或拍到旁人。以上都是事前預告，當天可能變動。', jump:'查看社團卡片', source:'出處',
     cos_none:'截至 '+UPDATED+'，以上之外尚未查到其他會在 cosplay 區出現的告知（這類預定多半在活動前幾天才發表）。海月雲ろあ、Sameko Saba 目前沒有查到會場 cosplay 或寫真集告知；紫咲シオン有寫真集，但會場 cosplay 告知尚未查到。可用下方連結查看各角色的最新貼文。',
     cos_s1:'X：結城さくな コスプレ C109', cos_s2:'X：#C109コスプレ さくな', cos_s3:'Yahoo!即時搜尋',
     f_sources:'資料來源', f_s1:'Comiket Web Catalog（社團名・筆名・攤位）', f_s2:'各社團作者在 X 的公開貼文（當選告知、お品書き）', f_s3:'Yahoo!リアルタイム検索', f_s4:'コミックマーケット109 官方資訊',
@@ -700,7 +711,10 @@ const I18N = {
     tag_caution:'内容注意', tag_absent:'欠席', tag_corp:'企業ブース', day_multi:'1〜3日目 12/29〜12/31',
     embed_loading:'ポストを読み込み中…', embed_fail:'ポストを埋め込めませんでした。Xで直接ご覧ください。',
     items_none:'頒布物は未発表',
-    cos_title:'コスプレ情報', cos_books:'コスプレ写真集', cos_venue:'会場コスプレ・売り子情報', jump:'カードを見る', source:'出典',
+    cos_title:'コスプレ情報', cos_books:'コスプレ写真集・レイヤーさんのいるスペース', cos_venue:'会場コスプレ・売り子情報',
+    coser_cos:'📸 スペースにレイヤーさん', coser_other:'本人在席・別キャラのコス', coser_seller:'本人在席・衣装未確認', coser_consign:'委託・本人不在の場合あり', coser_unknown:'本人の在席は未確認',
+    at_booth:'📸 スペースにいる予定', at_place:'🚶 来場予定・場所は未定', at_maybe:'❔ スペース関連・コスは未確認', at_over:'終了',
+    cos_rule:'公式ルール：ルールを守れば会場内のどこでも撮影できますが、必ず本人の許可が必要です。スペース付近での撮影は、列や頒布の妨げ、映り込みなど周囲の迷惑にならない場合に限ります。いずれも事前の告知で、当日変更になることがあります。', jump:'カードを見る', source:'出典',
     cos_none:UPDATED+' 時点で、上記以外にコスプレエリアでの参加告知は見つかっていません（直前に発表されることが多いです）。海月雲ろあ・サメコ・サバは会場コスプレ・写真集とも告知を確認できていません。紫咲シオンは写真集の頒布がありますが、会場コスプレの告知は未確認です。下のリンクからキャラ別の最新ポストをご確認ください。',
     cos_s1:'X：結城さくな コスプレ C109', cos_s2:'X：#C109コスプレ さくな', cos_s3:'Yahoo!リアルタイム検索',
     f_sources:'情報源', f_s1:'コミケWebカタログ（サークル名・執筆者名・配置）', f_s2:'各サークル作者のXでの公開ポスト（当選告知・お品書き）', f_s3:'Yahoo!リアルタイム検索', f_s4:'コミックマーケット109 公式情報',
@@ -709,6 +723,12 @@ const I18N = {
     f_update:'更新方法：このファイル内の CIRCLES 配列を編集してください。「未確認」は作者ご本人の明確な告知が見つかっていない項目です。'
   }
 };
+
+/* who is at the booth: cos = in costume of a listed character, other = there but as another character,
+   seller = there, costume unconfirmed, consign = book sold on consignment; other photobook booths = unknown */
+const COSER = { 'd2-s1-m16ab':'cos', 'd2-s1-m32a':'cos', 'd2-w2-i18b':'cos', 'd2-w2-ko35ab':'cos', 'd2-w2-u13a':'cos', 'L-d2-e1-ka13a':'cos',
+  'd2-w1-no11ab':'other', 'd2-s1-m31a':'seller', 'd2-w2-a25ab':'seller', 'd3-e7-B48ab':'seller', 'd2-s1-m24ab':'consign', 'd3-w2-i40ab':'consign', 'L-d2-e1-ka14a':'consign', 'd2-s1-m20b':'unknown' };
+const coserOf = c => COSER[c.id] || (c.types.includes('cosplay') ? 'unknown' : '');
 
 /* ---------- helpers ---------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -822,6 +842,8 @@ function cardHTML(c){
   const tags = c._tal.map(k => '<span class="tag tal" style="--tc:' + TALENTS[k].color + '" lang="ja">' + esc(TALENTS[k][lang]) + '</span>');
   tags.push('<span class="tag focus-' + c.focus + '">' + esc(t('focus_' + c.focus)) + '</span>');
   c.types.forEach(tp => tags.push('<span class="tag type">' + TYPE_ICON[tp] + ' ' + esc(t('type_' + tp)) + '</span>'));
+  const cz = coserOf(c);
+  if (cz) tags.push('<span class="tag coser-' + cz + '">' + esc(t('coser_' + cz)) + '</span>');
   if (c.corp) tags.push('<span class="tag type">🏢 ' + esc(t('tag_corp')) + '</span>');
   if (c.caution) tags.push('<span class="tag caution">⚠ ' + esc(t('tag_caution')) + '</span>');
   if (c.absent) tags.push('<span class="tag absent">' + esc(t('tag_absent')) + '</span>');
@@ -885,16 +907,22 @@ function renderStrip(shownIds){
 }
 function renderCosplay(){
   const ext = ' target="_blank" rel="noopener noreferrer"';
-  const books = CIRCLES.filter(c => c.types.includes('cosplay'));
+  const rank = ['cos', 'seller', 'other', 'consign', 'unknown'];
+  const books = CIRCLES.filter(c => c.types.includes('cosplay')).sort((a, b) => rank.indexOf(coserOf(a)) - rank.indexOf(coserOf(b)));
   const rows = books.map(c =>
     '<li><div class="r-sp" lang="ja">' + esc(spaceLabel(c)) + '<small>' + esc(dayLabel(c)) + '</small></div>' +
     '<div class="r-body"><div>' + esc((c.cos && c.cos[lang]) || c.items[lang][0] || '') + '</div>' +
+    '<span class="tag coser-' + coserOf(c) + '">' + esc(t('coser_' + coserOf(c))) + '</span>' +
     '<div class="hint"><span lang="ja">' + esc(c._tal.map(k => TALENTS[k][lang]).join('・') + ' ／ ' + c.circle) + '</span>' + (c.caution ? ' ・ ⚠ ' + esc(t('tag_caution')) : '') + '</div>' +
     '<button type="button" class="link-btn" data-jump="' + c.id + '">' + esc(t('jump')) + ' →</button></div></li>').join('');
-  const notes = COS_NOTES.map(n => '<li>' + esc(n[lang]) + ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(t('source')) + ' ↗</a></li>').join('');
+  const notes = ['booth', 'place', 'maybe', 'over'].map(g => {
+    const list = COS_NOTES.filter(n => n.at === g);
+    return list.length ? '<h4 class="at-h at-' + g + '">' + esc(t('at_' + g)) + '</h4><ul class="plain">' + list.map(n => '<li>' + esc(n[lang]) + ' <a href="' + esc(n.url) + '"' + ext + '>' + esc(t('source')) + ' ↗</a>' +
+      (n.jump ? ' <button type="button" class="link-btn" data-jump="' + n.jump + '">' + esc(t('jump')) + ' →</button>' : '') + '</li>').join('') + '</ul>' : '';
+  }).join('');
   $('#cos').innerHTML =
     '<div class="panel"><h3>' + esc(t('cos_books')) + '</h3><ul class="rows">' + rows + '</ul></div>' +
-    '<div class="panel"><h3>' + esc(t('cos_venue')) + '</h3><ul class="plain">' + notes + '<li>' + esc(t('cos_none')) + '</li></ul>' +
+    '<div class="panel"><h3>' + esc(t('cos_venue')) + '</h3><p class="note">' + esc(t('cos_rule')) + '</p>' + notes + '<p class="hint at-none">' + esc(t('cos_none')) + '</p>' +
     '<div class="links">' +
     TALENT_KEYS.map(k => '<a class="btn" href="' + esc(xSearch('C109 コスプレ ' + (k === 'fwmc' ? '(フワモコ OR FUWAMOCO OR フワワ OR モココ)' : k === 'alya' ? '(アーリャ OR ロシデレ)' : k === 'lyco' ? '(千束 OR たきな OR リコリコ)' : k === 'sakuna' ? '(さくな OR さくたん)' : k === 'roa' ? '(海月雲ろあ OR ろあちゃん)' : k === 'saba' ? '("Sameko Saba" OR #sabart OR サメコ・サバ)' : '"' + TALENTS[k].ja + '"'))) + '"' + ext + '>X：<span lang="ja">' + esc(TALENTS[k][lang]) + '</span> ↗</a>').join('') +
     '<a class="btn" href="https://search.yahoo.co.jp/realtime/search?p=' + encodeURIComponent('C109 コスプレ') + '"' + ext + '>' + esc(t('cos_s3')) + ' ↗</a>' +
@@ -1150,7 +1178,7 @@ function renderRoute(){
       return '<li class="' + (isDone(s) ? 'is-done' : s === next ? 'is-next' : '') + '" id="rt-' + s.no + '"><span class="rt-no">' + s.no + '</span><div class="rt-body">' + s.circles.map(c => {
         const p = plan.prio.includes(c.id), d = plan.done.includes(c.id), m = memoOf(c.id).trim();
         return '<div class="rt-c"><button type="button" class="rt-name" data-jump="' + c.id + '"><b lang="ja">' + esc(c.block + c.space) + '</b> <span lang="ja">' + esc(c.circle) + '</span></button>' +
-          (s.wall ? '<span class="tag type">' + esc(t('rt_wall')) + '</span>' : '') + (m ? '<div class="rt-memo">📝 ' + esc(m) + '</div>' : '') +
+          (s.wall ? '<span class="tag type">' + esc(t('rt_wall')) + '</span>' : '') + (coserOf(c) === 'cos' ? ' <span class="tag coser-cos">' + esc(t('coser_cos')) + '</span>' : '') + (m ? '<div class="rt-memo">📝 ' + esc(m) + '</div>' : '') +
           '<div class="rt-acts"><button type="button" class="chip" data-rt="done" data-val="' + c.id + '" aria-pressed="' + d + '">✓ ' + esc(t('rt_done')) + '</button>' +
           '<button type="button" class="chip" data-rt="prio" data-val="' + c.id + '" aria-pressed="' + p + '">⚡ ' + esc(t('rt_prio')) + '</button></div></div>';
       }).join('') + '</div></li>'; }).join('') +
