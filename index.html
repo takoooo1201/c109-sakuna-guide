@@ -151,6 +151,52 @@ h2{font-size:1.2rem}
 .memo-status{font-weight:400;color:var(--muted)}
 .memo-status.err{color:var(--warn);font-weight:700}
 .memo textarea{width:100%;min-height:84px;max-height:320px;resize:vertical;field-sizing:content;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:9px 12px;font:inherit;font-size:16px;line-height:1.5}
+.route-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.rt-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:10px;font-size:.88rem}
+.rt-row>b{flex:0 0 auto;min-width:3em}
+.rt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rt-sum{margin:6px 0 10px;font-size:.88rem;color:var(--muted)}
+.rt-sum b{color:var(--ink)}
+.rt-legs{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;padding:0}
+.rt-legs li{position:relative}
+.rt-legs li+li::before{content:'→';position:absolute;left:-16px;top:12px;color:var(--muted);font-size:.8rem}
+.rt-legs button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:5px 12px;min-height:46px;cursor:pointer;font-weight:800;display:grid;line-height:1.3;text-align:center}
+.rt-legs small{font-weight:400;font-size:.74rem}
+.rt-legs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.rt-legs .is-done{opacity:.55}
+.rt-main{display:grid;gap:14px;align-items:start}
+@media (min-width:860px){.rt-main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.rt-list{max-height:680px;overflow-y:auto}}
+.rt-map{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+.rt-map svg{display:block;width:100%;height:auto;max-height:680px}
+.rt-corp{padding:28px 16px;text-align:center;font-size:.92rem}
+.m-b{fill:var(--gray-soft);stroke:var(--line);stroke-width:.8}
+.m-l{stroke:var(--line);stroke-width:.8}
+.m-t{font-size:15px;font-weight:800;fill:var(--muted);text-anchor:middle}
+.m-g circle{fill:none;stroke:var(--warn);stroke-width:2.5}
+.m-g text{font-size:11px;font-weight:700;fill:var(--warn);text-anchor:middle}
+.m-r{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;opacity:.75}
+.m-e{stroke:var(--ink);stroke-width:1;fill:none;opacity:.6}
+.m-p{cursor:pointer}
+.m-p circle{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.m-p text{font-size:10px;font-weight:800;fill:var(--on-accent);text-anchor:middle}
+.m-p.is-next circle{stroke:var(--ink);stroke-width:3}
+.m-p.is-done circle{fill:var(--gray-ink)}
+.m-p.is-done{opacity:.5}
+.rt-list{list-style:none;margin:0;padding:0;min-width:0}
+.rt-list li{display:flex;gap:10px;padding:10px 6px;border-top:1px solid var(--line);scroll-margin-top:150px}
+.rt-list li:first-child{border-top:0}
+.rt-list .is-next{background:var(--accent-soft);border-radius:12px}
+.rt-list .is-done .rt-name{text-decoration:line-through;opacity:.6}
+.rt-no{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:800;font-size:.82rem}
+.rt-list .is-done .rt-no{background:var(--gray-ink);color:var(--surface)}
+.rt-body{min-width:0;flex:1;display:grid;gap:10px}
+.rt-name{border:0;background:none;padding:2px 6px 2px 0;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.rt-name b{color:var(--accent-ink)}
+.rt-memo{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere;white-space:pre-line}
+.rt-acts{display:flex;gap:8px;margin-top:6px}
+.rt-go{justify-content:center}
+.rt-notes{font-size:.8rem;color:var(--muted);margin-top:12px}
+.rt-notes a{display:inline-block;padding:4px 0}
 .embed{border-top:1px dashed var(--line);padding-top:10px;min-width:0}
 .embed-status{font-size:.86rem;color:var(--muted);text-align:center;padding:8px 0}
 .embed .twitter-tweet{margin:0 auto!important}
@@ -213,6 +259,12 @@ footer p{margin-bottom:10px;max-width:80ch}
     <div class="chips" id="chips"></div>
     <div class="tb-meta"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="reset" data-i18n="reset"></button></div>
   </div>
+
+  <section id="route" aria-labelledby="routeTitle">
+    <div class="sec-head"><h2 id="routeTitle" data-i18n="rt_title"></h2><span class="hint" data-i18n="rt_hint"></span></div>
+    <div class="route-panel"><div id="rtCtl"></div><div id="rtOut"></div>
+      <p class="rt-notes"><span data-i18n="rt_note"></span> <a href="https://www.comiket.co.jp/info-a/C109/C109CtlgMap.html" target="_blank" rel="noopener noreferrer" data-i18n="rt_official"></a></p></div>
+  </section>
 
   <section id="island" aria-labelledby="islandTitle">
     <div class="sec-head"><h2 id="islandTitle" data-i18n="island_title"></h2><span class="hint" data-i18n="island_hint"></span></div>
@@ -354,7 +406,7 @@ const CIRCLES = [
     items:{ zh:['『お嬢様みこちとメイドすいちゃん』'], ja:['『お嬢様みこちとメイドすいちゃん』'] },
     note:{ zh:'品項取自 Web Catalog 的社團 PR。', ja:'頒布物はWebカタログのサークルPRより。' } },
   {"id": "d2-w2-ke09b", "day": 2, "hall": "西2", "block": "け", "space": "09b", "circle": "ハチマルロク", "author": "しを", "handle": "7se806", "talents": ["nene", "miko"], "focus": "main", "types": ["goods", "book"], "tweetId": "2134665656545198321", "note": {"zh": "以桃鈴ねね為主。みこ 是依 Web Catalog 搜尋結果列入，みこ品項未確認。迷你色紙 12/30 10:30 起也在 BOOTH 販售。", "ja": "桃鈴ねね中心。さくらみこはWebカタログの検索結果によるもので、該当品は未確認。ミニ色紙は12/30 10:30〜BOOTHでも頒布。"}, "items": {"zh": ["坐姿壓克力立牌 ¥2,500・壓克力磚 ¥2,500（限 1 個）", "B2 海報 各 ¥1,500・橡膠墊 ¥2,000・壓克力鑰匙圈 ¥500", "迷你色紙 各 ¥1,000（ねね・メル・かなた）", "既刊『Soleil』¥500（B5／28 頁）・『Chew』¥500（A4／20 頁）", "拍立得風卡片・貼紙 各 ¥100"], "ja": ["おすわりアクスタ ¥2,500・アクリルブロック ¥2,500（1点限り）", "B2ポスター 各¥1,500・ラバーマット ¥2,000・アクキー ¥500", "ミニ色紙 各¥1,000（ねね・メル・かなた）", "既刊『Soleil』¥500（B5／28P）・『Chew』¥500（A4／20P）", "チェキ風カード・シール 各¥100"]}, "links": [{"url": "https://x.com/7se806/status/2137843209409876169", "label": {"zh": "迷你色紙", "ja": "ミニ色紙"}}]},
-  { id:'d2-w-ka13ab', day:2, hall:'西', block:'か', space:'13ab', circle:'永遠線香花火', author:null, handle:null, talents:['miko','ayame'],
+  { id:'d2-w-ka13ab', day:2, hall:'西2', block:'か', space:'13ab', circle:'永遠線香花火', author:null, handle:null, talents:['miko','ayame'],
     focus:'unconfirmed', types:[], wc:'さくらみこ／百鬼あやめ' },
   { id:'d2-w2-o10a', day:2, hall:'西2', block:'お', space:'10a', circle:'おっちゃんな唄', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
   {"id": "d2-w2-o10b", "day": 2, "hall": "西2", "block": "お", "space": "10b", "circle": "Gloomy Groove", "author": "kuruto", "handle": "kuruto_583", "talents": ["fwmc", "miko"], "focus": "partial", "types": ["book"], "wc": "みこち", "items": {"zh": ["既刊 FUWAMOCO 甜甜圈介紹本 ¥800（B5／34 頁）"], "ja": ["既刊 FUWAMOCO ドーナツ紹介本 ¥800（B5／34P）"]}, "note": {"zh": "品項整理自粉絲清單（@ATRAN10Sub），詳情以作者貼文為準。みこ 是依 Web Catalog 搜尋結果列入，品項未確認。", "ja": "頒布物はファンまとめ（@ATRAN10Sub）より。詳細は作者のポストをご確認ください。みこはWebカタログの検索結果によるもので、該当品は未確認。"}, "tweetId": "2137188568246436261"},
@@ -363,11 +415,11 @@ const CIRCLES = [
   { id:'d2-w2-e32b', day:2, hall:'西2', block:'え', space:'32b', circle:'よもぎのき', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
   { id:'d2-w2-e37a', day:2, hall:'西2', block:'え', space:'37a', circle:'C.R.C.', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
   { id:'d2-w2-e50b', day:2, hall:'西2', block:'え', space:'50b', circle:'CircleまStar。', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
-  { id:'d2-w-u31ab', day:2, hall:'西', block:'う', space:'31ab', circle:'博衣亭', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d2-w-u31ab', day:2, hall:'西2', block:'う', space:'31ab', circle:'博衣亭', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
   { id:'d2-w2-ko11ab', day:2, hall:'西2', block:'こ', space:'11ab', circle:'Akowarium', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
   { id:'d1-w2-so02a', day:1, hall:'西2', block:'そ', space:'02a', circle:'ねこちゃんかわいい', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
   { id:'d1-e7-H23a', day:1, hall:'東7', block:'H', space:'23a', circle:'はっさくだいふく', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
-  { id:'d1-s-s27a', day:1, hall:'南', block:'s', space:'27a', circle:'MK-M2 Seeker', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
+  { id:'d1-s-s27a', day:1, hall:'南1', block:'s', space:'27a', circle:'MK-M2 Seeker', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'さくらみこ' },
   { id:'d1-s1-k24a', day:1, hall:'南1', block:'k', space:'24a', circle:'音色符', author:null, handle:null, talents:['miko'], focus:'unconfirmed', types:[], wc:'みこち' },
 
   /* ============ hololive：百鬼あやめ ============ */
@@ -388,10 +440,10 @@ const CIRCLES = [
   {"id":"d2-w2-i06a","day":2,"hall":"西2","block":"い","space":"06a","circle":"ちね部屋","author":"ちねつ","handle":"Chinetttu","talents":["ayame"],"focus":"main","types":["cosplay"],"tweetId":"2128783520441278969","items":{"zh":["百鬼あやめ 軍服 cosplay 寫真集（C109 新刊封面）"],"ja":["百鬼あやめ 軍服衣装 コスプレ写真集（C109新刊表紙）"]},"cos":{"zh":"ちねつ — 百鬼あやめ 軍服 cosplay 寫真集","ja":"ちねつ — 百鬼あやめ 軍服コスプレ写真集"},"note":{"zh":"第 1 天另在 東2 テ14a 出攤；寫真集在哪一天販售請以本人告知為準。","ja":"1日目は 東2 テ14a にも参加。写真集の頒布日は本人の告知をご確認ください。"},"links":[{"url":"https://x.com/Chinetttu/status/2136807809723584518","label":{"zh":"新刊預覽（12/26）","ja":"新刊プレビュー（12/26）"}}]},
   {"id": "d2-w2-o33ab", "day": 2, "hall": "西2", "block": "お", "space": "33ab", "circle": "果廿酢 / かにジュース", "author": null, "handle": "kani_juice_v", "talents": ["ayame", "nene", "aqua", "shion"], "focus": "partial", "types": ["book"], "items": {"zh": ["『大空さん家のかなでちゃん』", "『ラプラス侵略中！』", "『はたらけ！SSRB（仮）』"], "ja": ["『大空さん家のかなでちゃん』", "『ラプラス侵略中！』", "『はたらけ！SSRB（仮）』"]}, "note": {"zh": "在 Web Catalog 以各成員名搜尋時列出；お品書き上的主角是スバル、奏、ラプラス等，あやめ、ねね、あくあ、シオン的登場比例未確認。", "ja": "Webカタログで各メンバー名の検索にヒット。お品書きの主役はスバル・奏・ラプラス等で、あやめ・ねね・あくあ・シオンの登場割合は未確認です。"}, "tweetId": "2132788617647157727"},
   { id:'d2-w2-a45ab', day:2, hall:'西2', block:'あ', space:'45ab', circle:'Stella Lucia', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
-  { id:'d2-w-u37b', day:2, hall:'西', block:'う', space:'37b', circle:'日のあたる場所', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
+  { id:'d2-w-u37b', day:2, hall:'西2', block:'う', space:'37b', circle:'日のあたる場所', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
   {"id": "d2-w2-ko35ab", "day": 2, "hall": "西2", "block": "こ", "space": "35ab", "circle": "Sepia Color", "author": "ゆうと", "handle": "yuto_sepiacolor", "talents": ["ayame", "aqua"], "focus": "partial", "types": ["goods", "cosplay"], "tweetId": "2133547271191199929", "items": {"zh": ["一伊那尓栖 壓克力鑰匙圈 各 ¥500、壓克力立牌 ¥1,000"], "ja": ["一伊那尓栖 アクリルキーホルダー 各¥500、アクリルスタンド ¥1,000"]}, "note": {"zh": "頒布物以一伊那尓栖為主，あくあ相關的是賣子 cosplay。Web Catalog 以「百鬼あやめ」搜尋也會列出，未確認有あやめ商品。", "ja": "頒布物は一伊那尓栖が中心で、あくあ関連は売り子のコスプレです。Webカタログの「百鬼あやめ」検索にもヒットしますが、あやめの頒布物は未確認。"}, "cos": {"zh": "賣子 宮城きょう（@kmiyagi18）預告第 2 天 cos 湊あくあ", "ja": "売り子 宮城きょうさん（@kmiyagi18）が2日目に湊あくあコスで参加予定"}, "links": [{"url": "https://x.com/kmiyagi18/status/2135116906822807842", "label": {"zh": "宮城きょう 參加告知", "ja": "宮城きょう 参加表明"}}]},
   { id:'d2-w2-i29a', day:2, hall:'西2', block:'い', space:'29a', circle:'BABOA', author:null, handle:null, talents:['ayame'], focus:'unconfirmed', types:[], wc:'百鬼あやめ' },
-  {"id":"d2-w-ku44a","day":2,"hall":"西","block":"く","space":"44a","circle":"V中部","author":null,"handle":null,"talents":["ayame","roa","saba"],"focus":"unconfirmed","types":[],"wc":"百鬼あやめ／海月雲ろあ／Sameko"},
+  {"id":"d2-w-ku44a","day":2,"hall":"西2","block":"く","space":"44a","circle":"V中部","author":null,"handle":null,"talents":["ayame","roa","saba"],"focus":"unconfirmed","types":[],"wc":"百鬼あやめ／海月雲ろあ／Sameko"},
   {"id": "d1-e7-E33a", "day": 1, "hall": "東7", "block": "E", "space": "33a", "circle": "（社團名未查到）", "author": "remi", "handle": "swi_m_ingoo", "talents": ["ayame"], "focus": "main", "types": ["book"], "tweetId": "2132818291244867830", "items": {"zh": ["新刊漫畫『百鬼ONSEN夜行』（A5／30 頁／全年齡）"], "ja": ["新刊漫画『百鬼ONSEN夜行』（A5／30P／全年齢）"]}, "note": {"zh": "第 1 天已結束；BOOTH 通販從 12/30 開始。", "ja": "1日目は終了。BOOTH通販は12/30から。"}, "links": [{"url": "https://x.com/swi_m_ingoo/status/2137822155903807777", "label": {"zh": "通販告知", "ja": "通販のお知らせ"}}]},
   /* ============ hololive：桃鈴ねね ============ */
   {"id": "d2-w2-ke02a", "day": 2, "hall": "西2", "block": "け", "space": "02a", "circle": "くるくるまわる", "author": "くるす", "handle": "kuru_3939", "talents": ["nene"], "focus": "main", "types": ["book", "goods"], "tweetId": "2135685622048362725", "items": {"zh": ["新刊：ねねトワ漫畫", "新刊套組", "女僕ねねち 大型壓克力立牌（附展示台座）", "鏡面壓克力立體場景", "トワ 周邊"], "ja": ["新刊：ねねトワ漫画", "新刊セット", "メイドねねち BIGアクスタ（台座付き）", "ミラーアクリルジオラマ", "トワ グッズ"]}, "links": [{"url": "https://x.com/kuru_3939/status/2135934958795669886", "label": {"zh": "新刊樣本", "ja": "新刊サンプル"}}, {"url": "https://x.com/kuru_3939/status/2134960932833128816", "label": {"zh": "鏡面立體場景", "ja": "ミラーアクリルジオラマ"}}, {"url": "https://x.com/kuru_3939/status/2137459168672149664", "label": {"zh": "影印本", "ja": "コピー本"}}], "note": {"zh": "新刊套組限定附ねねトワ影印本。", "ja": "新刊セット限定でねねトワのコピー本付き。"}},
@@ -399,8 +451,8 @@ const CIRCLES = [
   {"id": "d2-w2-ke07a", "day": 2, "hall": "西2", "block": "け", "space": "07a", "circle": "みみんがみ", "author": "みみに", "handle": "gigi_mimi3", "talents": ["nene"], "focus": "main", "types": ["book", "goods"], "tweetId": "2134272146268619164", "items": {"zh": ["ねねち滿載的新刊", "壓克力立牌・壓克力鑰匙圈", "瀏海夾・段數記號扣 等", "手繪色紙 ¥2,000"], "ja": ["ねねちたっぷりの新刊", "アクスタ・アクキー", "前髪クリップ・ステッチマーカー ほか", "手描き色紙 ¥2,000"]}, "links": [{"url": "https://x.com/gigi_mimi3/status/2137723251640107504", "label": {"zh": "色紙", "ja": "色紙"}}]},
   {"id": "d2-w2-ke07b", "day": 2, "hall": "西2", "block": "け", "space": "07b", "circle": "どろーどろぉ", "author": "どろー", "handle": "Draw_doro", "talents": ["nene"], "focus": "main", "types": ["book", "goods"], "tweetId": "2134672746177310918", "note": {"zh": "活動結束後會送出攤位海報，由 X 公告。", "ja": "使用したポスターはイベント終了後にプレゼント（Xで告知）。"}, "items": {"zh": ["新刊『Orange fever!!』¥500（ねねち插畫本，B5／16 頁全彩，附明信片）", "壓克力立牌（150×100mm）¥1,500・明信片 2 種 各 ¥100", "ねねち 手繪色紙 中 ¥2,000／小 ¥1,000（售完為止）", "既刊『ねねちのね』¥300（所剩不多）"], "ja": ["新刊『Orange fever!!』¥500（ねねちイラスト本、B5／16P フルカラー、ポストカード付き）", "アクリルスタンド（150×100mm）¥1,500・ポストカード2種 各¥100", "ねねちの色紙 中¥2,000／小¥1,000（なくなり次第終了）", "既刊『ねねちのね』¥300（残りわずか）"]}, "links": [{"url": "https://x.com/Draw_doro/status/2137518663771279650", "label": {"zh": "色紙（12/28）", "ja": "色紙（12/28）"}}]},
   {"id": "d2-w2-ke08a", "day": 2, "hall": "西2", "block": "け", "space": "08a", "circle": "ヒイロイズム", "author": "悠夜アキハル", "handle": "hiiro_yuya2nd", "talents": ["nene"], "focus": "main", "types": ["book", "goods"], "tweetId": "2131717731460477212", "items": {"zh": ["新刊插畫集『キミの日常にねねいろLog』（2025–26 X 作品精選＋4 張新繪）", "兔女郎聖誕ねねち 燙金壓克力立牌", "Q 版壓克力立牌 2・ピー滑鼠墊鑰匙圈", "ねっこ 夜光壓克力鑰匙圈・ねぽらぼ 全像壓克力立牌", "【委託】EQ8 的おかゆ・ねね周邊", "手繪色紙 3 張"], "ja": ["新刊イラスト集『キミの日常にねねいろLog』（2025〜26年のX投稿＋描き下ろし4枚）", "バニーサンタねねち 箔押しアクスタ", "ミニキャラアクスタ2・ピーマウスパッドキーホルダー", "ねっこ蓄光アクキー・ねぽらぼ ホロアクスタ", "【委託】EQ8さんのおかゆ・ねねグッズ", "手描き色紙 3枚"]}, "links": [{"url": "https://x.com/hiiro_yuya2nd/status/2128482563895574741", "label": {"zh": "周邊一覽", "ja": "グッズ一覧"}}, {"url": "https://x.com/hiiro_yuya2nd/status/2132436958622151142", "label": {"zh": "EQ8 委託", "ja": "EQ8 委託"}}, {"url": "https://x.com/hiiro_yuya2nd/status/2137107247683506642", "label": {"zh": "12/27 告知", "ja": "12/27の告知"}}], "note": {"zh": "新刊已在メロンブックス開放預約（附燙金明信片特典）。當天 15:20 發放布海報；也會帶沒列在お品書き上的既刊漫畫、壓克力立牌、貼紙。", "ja": "新刊はメロンブックスで予約受付中（箔押しポストカード特典付き）。当日15:20に布ポスターを配布。お品書きに載っていない既刊漫画・アクスタ・ステッカーも持参。"}},
-  { id:'d2-w-u04a', day:2, hall:'西', block:'う', space:'04a', circle:'Guild Plus', author:null, handle:null, talents:['nene'], focus:'unconfirmed', types:[], wc:'桃鈴ねね' },
-  { id:'d2-w-u02ab', day:2, hall:'西', block:'う', space:'02ab', circle:'新緑バンガード', author:null, handle:null, talents:['nene'],
+  { id:'d2-w-u04a', day:2, hall:'西2', block:'う', space:'04a', circle:'Guild Plus', author:null, handle:null, talents:['nene'], focus:'unconfirmed', types:[], wc:'桃鈴ねね' },
+  { id:'d2-w-u02ab', day:2, hall:'西2', block:'う', space:'02ab', circle:'新緑バンガード', author:null, handle:null, talents:['nene'],
     focus:'partial', types:['book'], caution:true,
     items:{ zh:['ねねち新刊（成人向）','白上フブキ 本'], ja:['ねねち新刊（成人向け）','白上フブキ本'] },
     note:{ zh:'品項取自 Web Catalog 的社團 PR。', ja:'頒布物はWebカタログのサークルPRより。' } },
@@ -433,35 +485,35 @@ const CIRCLES = [
   {"id": "L-d2-w1-na23a", "day": 2, "hall": "西1", "block": "な", "space": "23a", "circle": "Shadowlight Works", "author": "光影 あず", "handle": "azupachislot", "talents": ["lyco"], "focus": "main", "types": ["book", "goods", "cosplay"], "tweetId": "2137503867722146193", "items": {"zh": ["新刊 cosplay 寫真集『背中合わせの矜持』¥500（フキ＆サクラ，12 頁）", "既刊 cosplay 寫真集『理想の天秤』¥500（真島，B5／12 頁全彩）", "手繪迷你色紙 5 種 各 ¥2,000（千束・たきな・フキ・サクラ・真島）", "透明墊片 2 種 各 ¥500・缶徽章 5 種 各 ¥300"], "ja": ["新刊コスプレ写真集『背中合わせの矜持』¥500（フキ＆サクラ、12P）", "既刊コスプレ写真集『理想の天秤』¥500（真島、B5／12P フルカラー）", "手描きミニ色紙5種 各¥2,000（千束・たきな・フキ・サクラ・真島）", "クリアシート2種 各¥500・缶バッジ5種 各¥300"]}, "note": {"zh": "另有免費刊物；色紙可能再加 1 張。", "ja": "無配あり。色紙はもう1枚追加の可能性あり。"}, "cos": {"zh": "光影あず『背中合わせの矜持』— 春川フキ＆乙女サクラ／『理想の天秤』— 真島", "ja": "光影あず『背中合わせの矜持』— 春川フキ＆乙女サクラ／『理想の天秤』— 真島"}},
   {"id": "L-d2-w1-na22a", "day": 2, "hall": "西1", "block": "な", "space": "22a", "circle": "（社團名未查到）", "author": "moca", "handle": "moca070521", "talents": ["lyco"], "focus": "main", "types": ["book", "cosplay"], "items": {"zh": ["新刊：錦木千束 cosplay 寫真集", "新刊套組（附限定小冊子、限定提袋；數量少，可預留）", "豪華 5 件套組・月曆"], "ja": ["新刊：錦木千束 コスプレ写真集", "新刊セット（限定小冊子・限定ショッパー付き／少数・取り置き可）", "豪華5点セット・カレンダー"]}, "cos": {"zh": "moca — 錦木千束 cosplay 寫真集（攝影：@Vai_photo）", "ja": "moca — 錦木千束 コスプレ写真集（撮影：@Vai_photo）"}, "tweetId": "2136243904391582139", "links": [{"url": "https://x.com/moca070521/status/2136247123251548259", "label": {"zh": "預留說明", "ja": "取り置き案内"}}, {"url": "https://x.com/moca070521/status/2137334356582838722", "label": {"zh": "套組與月曆", "ja": "セット・カレンダー"}}]},
   {"id":"L-d2-w1-me29ab","day":2,"hall":"西1","block":"め","space":"29ab","circle":"メゾンイコぴよ","author":"蔦川イコ","handle":"ICO_999","talents":["lyco"],"focus":"partial","types":["book","cosplay","goods"],"items":{"zh":["新刊：錦木千束 cosplay 寫真集『LIVE AND LET LIVE』（制服＋樂團服裝）","ウマ娘 マンハッタンカフェ、原創修女 寫真集（其他作品）","¥500 扭蛋・周邊"],"ja":["新刊：錦木千束 コスプレ写真集『LIVE AND LET LIVE』（制服＋バンドマン衣装）","ウマ娘 マンハッタンカフェ・オリジナルシスター 写真集（別ジャンル）","500円ガチャ・グッズ"]},"cos":{"zh":"蔦川イコ『LIVE AND LET LIVE』— 錦木千束 cosplay 寫真集","ja":"蔦川イコ『LIVE AND LET LIVE』— 錦木千束 コスプレ写真集"},"tweetId":"2134952019400286485","note":{"zh":"第 1 天也在 南1 a53ab 出攤。","ja":"1日目も南1 a53abで参加。"},"links":[{"url":"https://x.com/ICO_999/status/2136401565070282922","label":{"zh":"千束寫真集介紹","ja":"千束写真集の紹介"}}]},
-  { id:"L-d1-e-chi46b", day:1, hall:"東", block:"チ", space:"46b", circle:"NEXVAF", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
-  { id:"L-d1-s-p11a", day:1, hall:"南", block:"p", space:"11a", circle:"～狂堂～", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d1-w-ku10ab", day:1, hall:"西", block:"く", space:"10ab", circle:"海を売る家", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d1-e-hi56b", day:1, hall:"東", block:"ヒ", space:"56b", circle:"リバフロ", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d1-w-ha10b", day:1, hall:"西", block:"は", space:"10b", circle:"天宙堂", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d1-w-sa25b", day:1, hall:"西", block:"さ", space:"25b", circle:"よんごーあんぐる", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／千束" },
-  { id:"L-d2-e-a01a", day:2, hall:"東", block:"ア", space:"01a", circle:"ねこかん", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d2-e-a08ab", day:2, hall:"東", block:"ア", space:"08ab", circle:"GUNP", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d2-e-a10ab", day:2, hall:"東", block:"ア", space:"10ab", circle:"めきめき亭", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d2-e-u12a", day:2, hall:"東", block:"ウ", space:"12a", circle:"～狂堂～", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d2-e-u31a", day:2, hall:"東", block:"ウ", space:"31a", circle:"なむあーる", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
-  { id:"L-d2-e-e06a", day:2, hall:"東", block:"エ", space:"06a", circle:"明日もヒマなので", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d1-e-chi46b", day:1, hall:"東2", block:"チ", space:"46b", circle:"NEXVAF", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
+  { id:"L-d1-s-p11a", day:1, hall:"南1", block:"p", space:"11a", circle:"～狂堂～", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d1-w-ku10ab", day:1, hall:"西2", block:"く", space:"10ab", circle:"海を売る家", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d1-e-hi56b", day:1, hall:"東3", block:"ヒ", space:"56b", circle:"リバフロ", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d1-w-ha10b", day:1, hall:"西1", block:"は", space:"10b", circle:"天宙堂", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d1-w-sa25b", day:1, hall:"西2", block:"さ", space:"25b", circle:"よんごーあんぐる", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／千束" },
+  { id:"L-d2-e-a01a", day:2, hall:"東1", block:"ア", space:"01a", circle:"ねこかん", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d2-e-a08ab", day:2, hall:"東1", block:"ア", space:"08ab", circle:"GUNP", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d2-e-a10ab", day:2, hall:"東1", block:"ア", space:"10ab", circle:"めきめき亭", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d2-e-u12a", day:2, hall:"東1", block:"ウ", space:"12a", circle:"～狂堂～", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d2-e-u31a", day:2, hall:"東1", block:"ウ", space:"31a", circle:"なむあーる", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
+  { id:"L-d2-e-e06a", day:2, hall:"東1", block:"エ", space:"06a", circle:"明日もヒマなので", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
   {"id": "L-d2-e1-ka08b", "day": 2, "hall": "東1", "block": "カ", "space": "08b", "circle": "２次元工場", "author": "才谷屋龍一", "handle": "xxsaitaniyaxx", "talents": ["lyco"], "focus": "main", "types": ["book", "goods"], "items": {"zh": ["新刊『リコリス・リコイル 痛みとの闘い 笑顔に変えるみちしるべ 05 Results are everything（結果が全て）前編』", "莉可莉絲 手繪色紙：迷你 4 張・中型 2 張（12:00 起）"], "ja": ["新刊『リコリス・リコイル 痛みとの闘い 笑顔に変えるみちしるべ 05 Results are everything（結果が全て）前編』", "リコリコ 手描き色紙：ミニ4枚・ミドル2枚（12時から）"]}, "note": {"zh": "新刊可在メロンブックス預約。第 3 天在 東7 T24a。", "ja": "新刊はメロンブックスで予約受付中。3日目は東7 T24a。"}, "tweetId": "2137444814014873835", "links": [{"url": "https://x.com/xxsaitaniyaxx/status/2137959765003452532", "label": {"zh": "色紙頒布時間", "ja": "色紙の頒布時間"}}]},
   { id:"L-d2-e1-ka11a", day:2, hall:"東1", block:"カ", space:"11a", circle:"びぃどろ屋", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
   { id:"L-d2-e1-ka11b", day:2, hall:"東1", block:"カ", space:"11b", circle:"だらけ組", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
   {"id":"L-d2-e1-ka12b","day":2,"hall":"東1","block":"カ","space":"12b","circle":"TENPA","author":"天pa","handle":"locomoco116","talents":["lyco"],"focus":"main","types":["book","goods"],"caution":true,"tweetId":"2135732481341128986","items":{"zh":["新刊『Catch me! If you can』（まじちさ再錄集，A5／300 頁，18 禁）","B6 贈品本・明信片・透明書籤（書籤先到先得）","準新刊『DATE』・既刊"],"ja":["新刊『Catch me! If you can』（まじちさ再録集・A5／300P・R18）","B6オマケ本・ポストカード・クリア栞（栞は先着順）","準新刊『DATE』・既刊"]},"note":{"zh":"真島 × 千束（まじちさ）專門；新刊為成人向。","ja":"まじちさ（真島×千束）専門。新刊は成人向けです。"}},
   { id:"L-d2-e1-ka13b", day:2, hall:"東1", block:"カ", space:"13b", circle:"ささくれ", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
-  { id:"L-d2-e-chi09b", day:2, hall:"東", block:"チ", space:"09b", circle:"真剣烈道", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
-  { id:"L-d2-e-te15a", day:2, hall:"東", block:"テ", space:"15a", circle:"一角鹿の島", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
-  { id:"L-d2-e-te18b", day:2, hall:"東", block:"テ", space:"18b", circle:"ちきんナンバンＳＰ", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d2-e-fu06a", day:2, hall:"東", block:"フ", space:"06a", circle:"Backimage", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／千束" },
-  { id:"L-d2-e-me51a", day:2, hall:"東", block:"メ", space:"51a", circle:"くらげ模様", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d2-e-mo53b", day:2, hall:"東", block:"モ", space:"53b", circle:"マジョっこクラブ（仮）", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d2-e-chi09b", day:2, hall:"東2", block:"チ", space:"09b", circle:"真剣烈道", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
+  { id:"L-d2-e-te15a", day:2, hall:"東2", block:"テ", space:"15a", circle:"一角鹿の島", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
+  { id:"L-d2-e-te18b", day:2, hall:"東2", block:"テ", space:"18b", circle:"ちきんナンバンＳＰ", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d2-e-fu06a", day:2, hall:"東3", block:"フ", space:"06a", circle:"Backimage", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／千束" },
+  { id:"L-d2-e-me51a", day:2, hall:"東3", block:"メ", space:"51a", circle:"くらげ模様", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d2-e-mo53b", day:2, hall:"東3", block:"モ", space:"53b", circle:"マジョっこクラブ（仮）", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
   { id:"L-d2-e7-W39b", day:2, hall:"東7", block:"Ｗ", space:"39b", circle:"科学姫亭", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d2-w-ha41a", day:2, hall:"西", block:"は", space:"41a", circle:"TAMAHIYO+HORIFOTO", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ／千束" },
-  { id:"L-d2-w-ho22a", day:2, hall:"西", block:"ほ", space:"22a", circle:"Growing Myself", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d3-e-sa34a", day:3, hall:"東", block:"サ", space:"34a", circle:"まよけ茶屋", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
-  { id:"L-d3-e-hi02a", day:3, hall:"東", block:"ヒ", space:"02a", circle:"寝そべり交通", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／千束" },
-  { id:"L-d3-e-he52a", day:3, hall:"東", block:"ヘ", space:"52a", circle:"重月書房", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d2-w-ha41a", day:2, hall:"西1", block:"は", space:"41a", circle:"TAMAHIYO+HORIFOTO", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ／千束" },
+  { id:"L-d2-w-ho22a", day:2, hall:"西1", block:"ほ", space:"22a", circle:"Growing Myself", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d3-e-sa34a", day:3, hall:"東1", block:"サ", space:"34a", circle:"まよけ茶屋", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ" },
+  { id:"L-d3-e-hi02a", day:3, hall:"東3", block:"ヒ", space:"02a", circle:"寝そべり交通", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／千束" },
+  { id:"L-d3-e-he52a", day:3, hall:"東3", block:"ヘ", space:"52a", circle:"重月書房", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
   { id:"L-d3-e7-A38b", day:3, hall:"東7", block:"Ａ", space:"38b", circle:"猫専用牛乳＋", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリコ" },
   { id:"L-d3-e7-Q08ab", day:3, hall:"東7", block:"Ｑ", space:"08ab", circle:"瑠璃瑠璃企画", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
   { id:"L-d3-e7-Q42a", day:3, hall:"東7", block:"Ｑ", space:"42a", circle:"縄のれん", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
@@ -470,13 +522,13 @@ const CIRCLES = [
   { id:"L-d3-e7-S38a", day:3, hall:"東7", block:"Ｓ", space:"38a", circle:"流石堂", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
   {"id": "L-d3-e7-T24a", "day": 3, "hall": "東7", "block": "Ｔ", "space": "24a", "circle": "2次元工場", "author": "才谷屋龍一", "handle": "xxsaitaniyaxx", "talents": ["lyco"], "focus": "main", "types": ["book"], "items": {"zh": ["新刊『リコリス・リコイル 痛みとの闘い 笑顔に変えるみちしるべ 05 Results are everything（結果が全て）前編』"], "ja": ["新刊『リコリス・リコイル 痛みとの闘い 笑顔に変えるみちしるべ 05 Results are everything（結果が全て）前編』"]}, "note": {"zh": "與第 2 天 東1 カ08b 同社團；第 3 天實際品項請以作者告知為準。", "ja": "2日目の東1 カ08bと同サークル。3日目の頒布物は作者の告知をご確認ください。"}, "tweetId": "2137444814014873835"},
   { id:"L-d3-e7-T24b", day:3, hall:"東7", block:"Ｔ", space:"24b", circle:"まなちゃんねる", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル／リコリコ／千束" },
-  { id:"L-d3-w-ki10a", day:3, hall:"西", block:"き", space:"10a", circle:"ロードパッカー", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
+  { id:"L-d3-w-ki10a", day:3, hall:"西2", block:"き", space:"10a", circle:"ロードパッカー", author:null, handle:null, talents:['lyco'], focus:'unconfirmed', types:[], wc:"リコリス・リコイル" },
   /* 時々ボソッとロシア語でデレる隣のアーリャさん */
   {"id": "A-corp-kadokawa", "day": 1, "days": [1, 2, 3], "corp": true, "hall": "西3・4", "block": "企業", "space": "1141", "circle": "KADOKAWA ブース", "author": null, "handle": "roshidere", "talents": ["alya"], "focus": "partial", "types": ["goods"], "tweetId": "2128761229070282974", "items": {"zh": ["アーリャ＆有希 泳裝新繪周邊", "壓克力立牌・B2 半版掛軸（アーリャ／有希）", "資料夾・徽章・貼紙 套組", "特典：ロシデレ 周邊單筆滿 3,000 円（含稅）送 L 判相片卡 1 張（共 2 種，隨機，送完為止）"], "ja": ["アーリャ＆有希 水着描き下ろしグッズ", "アクリルスタンドフィギュア・B2ハーフタペストリー（アーリャ／有希）", "クリアファイル・缶バッジ・ステッカー 各セット", "特典：ロシデレ対象グッズ1会計3,000円（税込）以上でL判ブロマイド1枚（全2種・ランダム・なくなり次第終了）"]}, "note": {"zh": "企業攤位，三天皆有（10:30–17:00，最後一天到 16:00）。カドスト線上同步預購至 2027/1/15。", "ja": "企業ブース、3日間とも出展（10:30〜17:00、最終日は16:00まで）。カドストでも2027/1/15まで予約受付。"}, "links": [{"url": "https://promo.kadokawa.co.jp/comiket/", "label": {"zh": "KADOKAWA 官方特設頁", "ja": "KADOKAWA特設サイト"}}, {"url": "https://x.com/kadokawastore/status/2135300593183043756", "label": {"zh": "カドスト 商品介紹", "ja": "カドスト商品紹介"}}]},
   {"id": "A-corp-geestore", "day": 1, "days": [1, 2, 3], "corp": true, "hall": "南3・4", "block": "企業", "space": "2243", "circle": "GEE!STORE（コスパ）", "author": null, "handle": "geestore", "talents": ["alya"], "focus": "partial", "types": ["goods"], "tweetId": "2133508417473925468", "items": {"zh": ["アーリャ 桌上套組 ¥5,500", "全彩印 T 恤（女僕裝）¥6,930", "薄款速乾連帽外套 ¥6,380", "水彩風 T 恤 ¥3,300", "肩背托特包 ¥2,200・大托特包 ¥1,980"], "ja": ["アーリャ デスクセット ¥5,500", "フルグラフィックTシャツ（メイド服）¥6,930", "薄手ドライパーカー ¥6,380", "ウォーターカラー Tシャツ ¥3,300", "ショルダートート ¥2,200・ラージトート ¥1,980"]}, "note": {"zh": "企業攤位，三天皆有。官方 C109 商品頁列為先行販售，也可線上預購；各品項的現場庫存未確認。", "ja": "企業ブース、3日間とも出展。公式C109ページに先行販売品として掲載、通販予約も可。各商品の会場在庫は未確認です。"}, "links": [{"url": "https://www.geestore.com/event/comiket/", "label": {"zh": "GEE!STORE C109 商品頁", "ja": "GEE!STORE C109ページ"}}]},
   {"id": "A-d3-e7-B41a", "day": 3, "hall": "東7", "block": "Ｂ", "space": "41a", "circle": "さくら前線", "author": null, "handle": null, "talents": ["alya"], "focus": "unconfirmed", "types": [], "caution": true, "wc": "ロシデレ／アーリャ"},
   {"id": "A-d3-e7-C44a", "day": 3, "hall": "東7", "block": "Ｃ", "space": "44a", "circle": "MEGA-MIX PARTY", "author": null, "handle": null, "talents": ["alya"], "focus": "unconfirmed", "types": [], "wc": "アーリャ"},
-  {"id": "A-d3-e-ta36b", "day": 3, "hall": "東", "block": "タ", "space": "36b", "circle": "香魚亭", "author": null, "handle": null, "talents": ["alya"], "focus": "unconfirmed", "types": [], "caution": true, "wc": "隣のアーリャさん／ロシア語でデレる"},
+  {"id": "A-d3-e-ta36b", "day": 3, "hall": "東2", "block": "タ", "space": "36b", "circle": "香魚亭", "author": null, "handle": null, "talents": ["alya"], "focus": "unconfirmed", "types": [], "caution": true, "wc": "隣のアーリャさん／ロシア語でデレる"},
   /* 湊あくあ・紫咲シオン */
   {"id": "Q-w1-te03b", "day": 2, "hall": "西1", "block": "て", "space": "03b", "circle": "めろちゃん寝る", "author": "メロンパン", "handle": "xnstts7_7", "talents": ["aqua"], "focus": "main", "types": ["cosplay", "goods"], "tweetId": "2137553801339117809", "items": {"zh": ["新刊套組 ¥4,000（寫真集＋簽名壓克力色紙＋15cm 壓克力立牌＋徽章 2 個；先到者另送壓克力鑰匙圈）", "寫真集單本 ¥1,500（B5／28 頁，附拍立得風卡片）", "15cm 壓克力立牌 ¥1,000・徽章 2 個組 ¥1,000", "裝飾拍立得（あくたん／トワ様）¥1,500"], "ja": ["新刊セット ¥4,000（写真集＋サイン入りアクリル色紙＋15cmアクスタ＋缶バッジ2個、先着特典アクキー）", "写真集単品 ¥1,500（B5／28P、チェキ風カード付き）", "15cmアクスタ ¥1,000・缶バッジ2個セット ¥1,000", "デコチェキ（あくたん／トワ様）¥1,500"]}, "note": {"zh": "另有常闇トワ的簽名壓克力色紙 ¥1,000。", "ja": "常闇トワのサイン入りアクリル色紙 ¥1,000 もあり。"}, "cos": {"zh": "メロンパン — 湊あくあ cosplay 寫真集", "ja": "メロンパン — 湊あくあ コスプレ写真集"}},
   {"id": "Q-w2-i05a", "day": 2, "hall": "西2", "block": "い", "space": "05a", "circle": "ひろさん家", "author": "HIRO × ちねつ", "handle": "HIROcos_shutter", "talents": ["shion"], "focus": "main", "types": ["cosplay", "goods"], "tweetId": "2136797922448773609", "items": {"zh": ["🌙 套組 ¥3,500：寫真集『shi.』（A4／40 頁）＋約 10cm 壓克力立牌"], "ja": ["🌙セット ¥3,500：写真集『shi.』（A4／40P）＋アクリルスタンド（約10cm）"]}, "note": {"zh": "目前沒有單品販售的計畫。內容選自 C108 頒布本所用的紫咲シオン照片，沒有新拍攝的照片。ちねつ表示自己的攤位（西2 い06a）第 2 天也會放少量。", "ja": "現時点で単品頒布の予定はなし。C108頒布本で使用した紫咲シオンの写真から抜粋したもので、新規撮影分はありません。ちねつさんのスペース（西2 い06a）にも2日目に少数置かれるとのこと。"}, "cos": {"zh": "ちねつ × HIRO『shi.』— 紫咲シオン cosplay 寫真集", "ja": "ちねつ × HIRO『shi.』— 紫咲シオン コスプレ写真集"}, "links": [{"url": "https://x.com/HIROcos_shutter/status/2136820516006854724", "label": {"zh": "內容說明", "ja": "内容について"}}, {"url": "https://x.com/Chinetttu/status/2136812853210583226", "label": {"zh": "ちねつ 告知", "ja": "ちねつ 告知"}}]},
@@ -595,6 +647,13 @@ const I18N = {
     wc_note:w=>'在 Comiket Web Catalog 以「'+w+'」搜尋時列出；頒布內容尚未確認。',
     type_book:'同人誌・插畫本', type_goods:'周邊', type_cosplay:'Cosplay 寫真集',
     focus_main:'主打', focus_partial:'部分相關', focus_unconfirmed:'未確認',
+    rt_title:'🗺 場地地圖與最佳動線', rt_hint:'依攤位實際位置排出較短的步行順序',
+    rt_day:'日期', rt_dayn:n=>'12/'+(28+n), rt_src:'要逛的攤位', rt_src_fav:'★ 收藏', rt_src_memo:'📝 有筆記', rt_src_main:'主打', rt_src_filter:'全部', rt_start:'入場', rt_sw:'西・南側', rt_e:'東側',
+    rt_sum:(n,l)=>'共 '+n+' 站，剩 '+l+' 站', rt_walk:m=>'步行約 '+m+' 公尺', rt_other_e:m=>'改從東側入場約 '+m+' 公尺', rt_other_sw:m=>'改從西・南側入場約 '+m+' 公尺',
+    rt_n:n=>n+' 站', rt_wall:'靠牆攤', rt_done:'已逛', rt_prio:'先去', rt_next:h=>'前往 '+h, rt_mapof:h=>h+' 攤位圖與路線', rt_gate_in:'入口', rt_gate_out:'出口', rt_gate_both:'出入口',
+    rt_corp:h=>h+' 是 4 樓的企業攤位區。這裡沒有攤位圖，請依現場標示找攤位號。',
+    rt_empty_fav:'這天還沒有收藏攤位。在攤位卡片按 ☆ 收藏，或改選「主打」。', rt_empty_memo:'這天還沒有寫筆記的攤位。', rt_empty:'目前的篩選條件下，這天沒有攤位。',
+    rt_note:'「主打」「全部」會套用上方的角色、類型與搜尋篩選。「先去」的攤位會排在最前面。東側入場只限アーリー與午前入場，12:00 以後一律從西・南側入場。距離是概算，不含排隊與現場管制繞行；請以現場工作人員引導為準。地圖為依官方攤位圖重繪的示意圖。', rt_official:'官方攤位地圖 ↗',
     fav_only:'★ 只看收藏', memo_only:'📝 只看有筆記', memo_add:'📝 寫筆記', memo_label:'📝 我的筆記', memo_ph:'預算、想買的東西、已購買…', memo_hint:'自動儲存，只存在這台裝置', memo_saved:'已儲存', memo_fail:'無法儲存，請先複製文字備份', search_ph:'搜尋社團、作者、攤位、商品…', reset:'清除篩選',
     count:(n,t)=>'顯示 '+n+' / '+t+' 筆',
     island_title:'さくな・ろあ島：南1「m」區 攤位順序', island_hint:'依攤位號排列，並非實際平面圖。點一下可跳到該社團，★ 為已收藏。',
@@ -625,6 +684,13 @@ const I18N = {
     wc_note:w=>'コミケWebカタログで「'+w+'」検索にヒット。頒布物は未確認。',
     type_book:'同人誌・イラスト本', type_goods:'グッズ', type_cosplay:'コスプレ写真集',
     focus_main:'メイン', focus_partial:'一部', focus_unconfirmed:'未確認',
+    rt_title:'🗺 会場マップとおすすめルート', rt_hint:'スペースの実際の位置から、歩く距離が短い順に並べます',
+    rt_day:'日付', rt_dayn:n=>'12/'+(28+n), rt_src:'回る場所', rt_src_fav:'★ お気に入り', rt_src_memo:'📝 メモあり', rt_src_main:'メイン', rt_src_filter:'すべて', rt_start:'入場', rt_sw:'西・南側', rt_e:'東側',
+    rt_sum:(n,l)=>'全'+n+'か所・残り'+l+'か所', rt_walk:m=>'徒歩 約'+m+'m', rt_other_e:m=>'東側から入場だと約'+m+'m', rt_other_sw:m=>'西・南側から入場だと約'+m+'m',
+    rt_n:n=>n+'か所', rt_wall:'壁', rt_done:'訪問済み', rt_prio:'先に行く', rt_next:h=>h+' へ', rt_mapof:h=>h+' の配置図とルート', rt_gate_in:'入口', rt_gate_out:'出口', rt_gate_both:'出入口',
+    rt_corp:h=>h+'は4階の企業ブースエリアです。配置図はないため、現地の案内でブース番号をご確認ください。',
+    rt_empty_fav:'この日のお気に入りはまだありません。カードの☆を押すか、「メイン」を選んでください。', rt_empty_memo:'この日のメモはまだありません。', rt_empty:'現在の条件では、この日のサークルがありません。',
+    rt_note:'「メイン」「すべて」には、上のキャラ・種類・検索の条件が反映されます。「先に行く」は最初に回ります。東側からの入場はアーリー・午前入場のみで、12:00以降は西・南側からの入場です。距離は概算で、待機列や現地の規制による迂回は含みません。現地スタッフの誘導に従ってください。地図は公式配置図をもとに描き直した略図です。', rt_official:'公式スペース地図 ↗',
     fav_only:'★ お気に入りのみ', memo_only:'📝 メモありのみ', memo_add:'📝 メモを書く', memo_label:'📝 自分用メモ', memo_ph:'予算・欲しいもの・購入済みなど…', memo_hint:'自動保存（この端末のみ）', memo_saved:'保存しました', memo_fail:'保存できません。テキストをコピーして控えてください', search_ph:'サークル・作者・スペース・頒布物で検索…', reset:'条件をクリア',
     count:(n,t)=>n+' / '+t+' 件を表示',
     island_title:'さくな・ろあ島：南1「ｍ」ブロック スペース順', island_hint:'スペース番号順で、実際の配置図ではありません。タップでカードへ移動、★はお気に入り。',
@@ -653,7 +719,7 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
-const K = { lang:'c109sakuna:lang', theme:'c109sakuna:theme', favs:'c109sakuna:favs', memos:'c109sakuna:memos' };
+const K = { lang:'c109sakuna:lang', theme:'c109sakuna:theme', favs:'c109sakuna:favs', memos:'c109sakuna:memos', route:'c109sakuna:route' };
 
 let lang = store.get(K.lang, null);
 if (lang !== 'zh' && lang !== 'ja') lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'zh';
@@ -690,8 +756,8 @@ const dayLabel = c => c.days ? t('day_multi') : t('day_full', c.day, DAYS[c.day]
 const xSearch = q => 'https://x.com/search?q=' + encodeURIComponent(q) + '&f=live';
 
 /* ---------- filtering ---------- */
-function matches(c){
-  if (state.day !== 'all' && !onDay(c, +state.day)) return false;
+function matches(c, anyDay){
+  if (!anyDay && state.day !== 'all' && !onDay(c, +state.day)) return false;
   if (state.types.size && !c.types.some(x => state.types.has(x))) return false;
   if (state.focus.size && !state.focus.has(c.focus)) return false;
   if (state.tal.size && !c._tal.some(k => state.tal.has(k))) return false;
@@ -792,7 +858,7 @@ function cardHTML(c){
     '<div class="embed" hidden></div></article>';
 }
 function renderList(){
-  const shown = CIRCLES.filter(matches);
+  const shown = CIRCLES.filter(c => matches(c));
   const box = $('#cards');
   if (shown.length){
     box.innerHTML = shown.map(cardHTML).join('');
@@ -801,6 +867,7 @@ function renderList(){
   }
   $('#count').textContent = t('count', shown.length, CIRCLES.length);
   renderStrip(new Set(shown.map(c => c.id)));
+  renderRoute();
 }
 function renderStrip(shownIds){
   const island = CIRCLES.filter(c => c.day === 2 && c.hall === '南1' && c.block === 'm');
@@ -845,6 +912,289 @@ function renderFooter(){
 }
 function renderAll(){
   renderStatic(); renderHero(); renderControls(); renderList(); renderCosplay(); renderFooter();
+}
+
+/* ---------- venue model (positions read from the official C109 space map) ---------- */
+const VENUE = (() => {
+  const W_UP = [[110.3,181,8],[198.7,260.6,7],[270,365.5,11]], W_LOW = [[384.6,446,7],[457,510,6],[520,581,7],[597.5,650.5,6]];
+  const W_26 = [[110.3,181,8],[198.7,243,5]], W_28 = [[110.3,181,8],[198.7,252,6]];
+  const S_44 = [[156.4,229,6],[251.8,337,7],[367,476,9]], S_46 = [[143.5,229,7],[251.8,337,7],[367,476,9]], S_42 = [[167.5,228.7,5],[251.8,337,7],[367,476,9]];
+  const E_60 = [[192.7,247.7,7],[256.6,318.7,8],[344.3,406.3,8],[415,468.9,7]], E_52 = [[192.7,247.7,7],[256.6,303.3,6],[359.7,406.3,6],[415,468.9,7]], E_48 = [[209,248,5],[256.5,310.9,7],[351,406.3,7],[415,453.5,5]];
+  const N_UP = [[129.4,233.3,12],[258,362,12]], N_LOW = [[388.4,492.7,12],[512.7,617,12]], N_46 = [[388.4,492.7,12],[512.7,608,11]], N_24 = [[388.4,492.7,12]], N_12 = [[388.4,441.4,6]];
+  const cols = (names, xs, segs) => Array.from(names).map((n, i) => ({ n, x: xs[i], segs: typeof segs === 'function' ? segs(n) : segs }));
+  const wallA = {};
+  const put = (o, y, x, list) => list.forEach(([n, v]) => { o[n] = y === null ? [x, v] : [v, y]; });
+  for (let i = 1; i <= 15; i++) wallA[i] = [773 + (i - 1) * 11.66, 673.6];
+  put(wallA, null, 959.7, [[22,530],[23,518],[24,507],[25,436],[26,424],[27,412],[28,333],[29,321],[30,309],[31,241],[32,229.5],[33,217.5],[37,136],[38,124],[39,111.5]]);
+  put(wallA, null, 964.7, [[34,191],[35,176],[36,160.7]]);
+  put(wallA, 81.5, null, [[40,920],[41,908],[42,896.6],[46,808],[47,796],[48,784],[49,703],[50,690.6],[51,679],[55,589],[56,577],[57,565]]);
+  put(wallA, 74.6, null, [[43,867.5],[44,852],[45,836.7],[52,650],[53,634.5],[54,619]]);
+  put(wallA, 280, null, [[58,672],[59,684],[60,695.6],[61,707.5]]);
+  put(wallA, null, 741.8, [[66,505],[67,516],[68,528],[69,540],[70,605],[71,616],[72,628],[73,640]]);
+  const wallMe = {};
+  Object.keys(wallA).forEach(k => { wallMe[k] = [1043 - wallA[k][0], wallA[k][1]]; });
+  put(wallMe, null, 83.7, [[16,636.7],[17,625],[18,613.6]]);
+  put(wallMe, null, 74.6, [[19,585.6],[20,571],[21,557.5]]);
+  const wallS = {};
+  put(wallS, 110, null, [[43,102.4],[44,90],[42,153],[41,203.6],[40,222.8],[39,242],[38,357],[37,369],[36,389],[35,401.5],[34,427],[33,440],[32,586.7],[31,599],[30,626],[26,830],[25,842],[24,862],[23,874.4],[22,900],[21,912.6]]);
+  put(wallS, 126, null, [[29,733.7],[28,753],[27,772.5]]);
+  put(wallS, 518, null, [[4,944.5],[3,932],[2,912.6],[1,900]]);
+  put(wallS, 507.6, null, [[51,427.5],[52,440],[53,453],[54,466]]);
+  put(wallS, null, 969.5, [[20,149],[19,182],[18,199],[17,211],[16,235],[15,248],[14,259.6],[13,271],[12,343],[11,355],[10,375],[9,386.6],[8,398],[7,420],[6,433],[5,450]]);
+  put(wallS, null, 64, [[45,417.5],[46,430],[47,453],[48,465],[49,488],[50,500]]);
+  const wallE = {};
+  put(wallE, null, 987.6, [[1,475.9],[2,466],[3,456.7],[8,388],[9,379],[10,369.6],[11,360],[12,310],[13,301],[14,291],[15,282],[20,215],[21,206],[22,197]]);
+  put(wallE, null, 994.4, [[4,432],[5,423],[6,413.6],[7,404.4],[16,266],[17,256.6],[18,247],[19,238]]);
+  put(wallE, 169.6, null, [[23,960],[24,951.5],[25,939],[26,925.6],[27,917.3],[28,905],[29,896.5],[33,776],[34,767.7],[35,753],[36,744],[37,735.6],[38,721],[39,712],[40,650.5],[41,641.7],[42,626],[43,617],[44,609.6],[45,595],[46,586],[50,465.5],[51,457],[52,442],[53,433.5],[54,425],[55,410],[56,401.8],[57,340.6],[58,332],[59,316],[60,308],[61,299.6],[62,285],[63,276.7],[67,146.5],[68,138],[69,124.6],[70,116],[71,103],[72,91.5],[73,83]]);
+  put(wallE, 159, null, [[30,875],[31,867],[32,858],[47,565.6],[48,557],[49,548.5],[64,253],[65,244.6],[66,235.4]]);
+  put(wallE, null, 51.6, [[74,199],[75,208.7],[76,218],[81,282],[82,291],[83,301],[84,310],[85,360],[86,369.6],[87,379],[88,388.5],[93,456],[94,466],[95,475.6]]);
+  put(wallE, null, 45, [[77,238],[78,247.7],[79,257],[80,266]]);
+  const wallN = {};
+  put(wallN, 99.6, null, [[19,395],[20,382],[21,369],[22,355.7],[23,266],[24,252.5],[25,238],[26,225.5],[27,202],[28,189.4],[29,176],[30,162.7],[31,141],[32,128.6],[33,114.5],[34,101.6]]);
+  put(wallN, null, 95.7, [[35,432.7],[36,444.5],[37,457.5],[38,469],[39,486],[40,496.7],[41,509],[42,521],[43,537.5],[44,549.6],[45,583],[46,596],[47,607],[48,618.6]]);
+  [[1,4,377,617.5,394.5,588],[5,8,405.5,573.5,424,544.5],[9,11,448,506.5,460,486],[12,15,475,465,493,434.7],[16,18,504.7,417,518,396]].forEach(([a, b, x1, y1, x2, y2]) => {
+    for (let n = a; n <= b; n++) wallN[n] = [x1 + (x2 - x1) * (n - a) / (b - a), y1 + (y2 - y1) * (n - a) / (b - a)];
+  });
+  const areas = {
+    W1:{ m:.25, cross:[97,190,265,375,451.5,515,589,662], walls:{ 'め':wallMe }, rows:[
+      cols('ふひはのねぬになとてつ', [122.5,155,188.4,220.6,254.3,286,317.5,350.4,382.5,424.5,457.8], n => 'ふひはのね'.includes(n) ? W_UP : 'ぬに'.includes(n) ? W_26 : W_28),
+      cols('むみまほへ', [122.5,155,188.4,220.6,254.3], W_LOW)],
+      gates:[['W1a',410,305,'in'],['W1b',330,378,'in'],['W1o',330,568,'out']] },
+    W2:{ m:.25, cross:[97,190,265,375,451.5,515,589,662], walls:{ 'あ':wallA }, rows:[
+      cols('ちたそせすしさこけくき', [581,614.5,659.5,691.5,723.7,755,787.5,820,852.5,885.5,919.5], n => 'さこけくき'.includes(n) ? W_UP : 'すし'.includes(n) ? W_26 : W_28),
+      cols('かおえうい', [787.5,820,852.5,885.5,919.5], W_LOW)],
+      gates:[['W2a',632,305,'in'],['W2b',712,378,'in'],['W2o',712,568,'out']] },
+    S:{ m:.25, cross:[130,240,352,490], walls:{ a:wallS }, rows:[
+      cols('tsrqponmlkjihgfedcb', [121,159,197,254.4,292.7,331.5,382.7,420.6,458.5,497.3,560,601.4,643.5,705,749,793,835.7,880,918], n => 'nmlkjdcb'.includes(n) ? S_46 : 'gfe'.includes(n) ? S_42 : S_44)],
+      gates:[['Sg',42,370,'both']] },
+    E:{ m:.28, cross:[182,252,331,411,480], walls:{ 'ア':wallE }, rows:[
+      cols('ユヤモメムミマホヘフヒハノネヌニナトテツチタソセスシサコケクキカオエウイ', [87.4,111,134,156.7,200.4,222.8,244.6,266,287.8,309.3,331,365.4,397,421,444,466.7,489,525,547,569.6,592,614,637,659.4,691.7,722,744,766.3,788,822,845,867.4,889.5,913,936,958.5],
+        n => 'ユイ'.includes(n) ? E_52 : 'ハノセス'.includes(n) ? E_48 : E_60)],
+      gates:[175,255,490,560,800,870].map(x => ['E' + x, x, 490, 'both']) },
+    E7:{ m:.25, cross:[115,246,375,503,635], walls:{ A:wallN }, rows:[
+      cols('MLKJIHGFEDCB', [140.8,173,204,235,276.5,308,338,380,410.6,440.8,469.8,499], N_UP),
+      cols('WVUTSRQPON', [140.8,173,204,235,276.5,308.6,339.6,380,410.6,440.8], n => 'WVUT'.includes(n) ? N_LOW : 'SRQ'.includes(n) ? N_46 : n === 'N' ? N_12 : N_24)],
+      gates:[['E7g',160,665,'both']] },
+    W4:{ m:.25, cross:[], walls:{}, rows:[], gates:[['W4g',0,0,'both']] },
+    S4:{ m:.25, cross:[], walls:{}, rows:[], gates:[['S4g',0,0,'both']] }
+  };
+  /* rough walking links between halls, in metres */
+  const links = [['A','W4g',120],['A','Sg',150],['W4g','S4g',150],['S4g','Sg',120],['A','C',80],['C','R',180],['L','E7g',90]];
+  Object.keys(areas).forEach(k => {
+    const a = areas[k];
+    a.rows.forEach(r => r.forEach((c, i) => {
+      c.total = c.segs.reduce((s, g) => s + g[2], 0) * 2;
+      c.l = i ? (r[i - 1].x + c.x) / 2 : c.x - 14;
+      c.r = i < r.length - 1 ? (r[i + 1].x + c.x) / 2 : c.x + 14;
+    }));
+    a.g = a.gates.map(g => ({ id:g[0], ax:g[1], y:g[2], dir:g[3] }));
+  });
+  const dg = {}, nodes = new Set();
+  const edge = (a, b, d) => { nodes.add(a); nodes.add(b); dg[a + '>' + b] = d; };
+  links.forEach(([a, b, d]) => { edge(a, b, d); edge(b, a, d); });
+  ['W1','W2'].forEach(k => areas[k].g.forEach(g => g.dir === 'in' ? edge('A', g.id, 12) : edge(g.id, 'A', 12)));
+  const line = [['L',40]].concat(areas.E.g.map(g => [g.id, g.ax]), [['R',1000]]);
+  for (let i = 1; i < line.length; i++){ const d = (line[i][1] - line[i - 1][1]) * .28; edge(line[i][0], line[i - 1][0], d); edge(line[i - 1][0], line[i][0], d); }
+  const N = Array.from(nodes), D = {};
+  N.forEach(a => { D[a] = {}; N.forEach(b => { D[a][b] = a === b ? 0 : (dg[a + '>' + b] === undefined ? Infinity : dg[a + '>' + b]); }); });
+  N.forEach(k => N.forEach(i => N.forEach(j => { if (D[i][k] + D[k][j] < D[i][j]) D[i][j] = D[i][k] + D[k][j]; })));
+
+  const hallName = (area, x) => area === 'E' ? (x >= 680 ? '東1' : x >= 350 ? '東2' : '東3') : area === 'S' ? (x < 530 ? '南1' : '南2') :
+    { W1:'西1', W2:'西2', E7:'東7', W4:'西3・4', S4:'南3・4' }[area];
+  function locate(c){
+    if (c.corp || /3・4/.test(c.hall)){ const a = c.hall[0] === '西' ? 'W4' : 'S4'; return { area:a, x:0, y:0, ax:0, hall:hallName(a), key:a + c.space }; }
+    const b = c.block.normalize('NFKC'), n = parseInt(c.space, 10);
+    const pool = c.hall[0] === '西' ? ['W1','W2'] : c.hall[0] === '南' ? ['S'] : /7/.test(c.hall) || /^[A-Z]$/.test(b) ? ['E7'] : ['E'];
+    for (const k of pool){
+      const w = areas[k].walls[b];
+      if (w) return w[n] ? { area:k, x:w[n][0], y:w[n][1], ax:w[n][0], wall:true, hall:hallName(k, w[n][0]), key:k + b + n } : null;
+      for (const r of areas[k].rows) for (const col of r) if (col.n === b){
+        if (!(n >= 1 && n <= col.total)) return null;
+        const left = n > col.total / 2;
+        let i = left ? n - col.total / 2 - 1 : col.total / 2 - n;
+        for (const s of col.segs){
+          if (i < s[2]) return { area:k, x:col.x + (left ? -6 : 6), y:s[0] + (i + .5) * (s[1] - s[0]) / s[2], ax:left ? col.l : col.r, hall:hallName(k, col.x), key:k + b + n };
+          i -= s[2];
+        }
+      }
+    }
+    return null;
+  }
+  function via(area, p, q){
+    if (Math.abs(p.ax - q.ax) < 1) return [Math.abs(p.y - q.y), null];
+    let best = Infinity, at = null;
+    for (const c of areas[area].cross){ const d = Math.abs(p.y - c) + Math.abs(q.y - c); if (d < best){ best = d; at = c; } }
+    return [(best === Infinity ? 0 : best) + Math.abs(p.ax - q.ax), at];
+  }
+  const inHall = (area, p, q) => via(area, p, q)[0] * areas[area].m;
+  /* p or q may be a graph node ({node}) or a stop */
+  function travel(p, q){
+    if (p.area && p.area === q.area) return { d:inHall(p.area, p, q) };
+    const outs = p.node ? [{ id:p.node, d:0 }] : areas[p.area].g.filter(g => g.dir !== 'in').map(g => ({ id:g.id, g, d:inHall(p.area, p, g) }));
+    const ins = areas[q.area].g.filter(g => g.dir !== 'out').map(g => ({ id:g.id, g, d:inHall(q.area, g, q) }));
+    let best = { d:Infinity };
+    outs.forEach(o => ins.forEach(i => { const d = o.d + D[o.id][i.id] + i.d; if (d < best.d) best = { d, out:o.g, in:i.g }; }));
+    return best;
+  }
+  /* open path from `start` through all stops: hall-order seeds + 2-opt / or-opt */
+  function solve(start, stops){
+    const n = stops.length;
+    if (n < 2) return stops.slice();
+    const P = [start].concat(stops), M = P.map((p, i) => P.map((q, j) => i === j || j === 0 ? 0 : travel(p, q).d));
+    const cost = o => { let s = 0, a = 0; for (const b of o){ s += M[a][b]; a = b; } return s; };
+    const groups = {};
+    stops.forEach((s, i) => { (groups[s.area] = groups[s.area] || []).push(i + 1); });
+    const perms = ks => ks.length < 2 ? [ks] : ks.reduce((r, k, i) => r.concat(perms(ks.slice(0, i).concat(ks.slice(i + 1))).map(p => [k].concat(p))), []);
+    const seeds = perms(Object.keys(groups)).map(ks => {
+      const o = []; let at = 0;
+      ks.forEach(k => { const left = new Set(groups[k]); while (left.size){ let b = -1, d = Infinity; left.forEach(j => { if (M[at][j] < d){ d = M[at][j]; b = j; } }); left.delete(b); o.push(b); at = b; } });
+      return [cost(o), o];
+    }).sort((a, b) => a[0] - b[0]).slice(0, 3);
+    let best = null, bc = Infinity;
+    seeds.forEach(([, seed]) => {
+      const o = [0].concat(seed); let improved = true, guard = 0;
+      const e = (a, b) => b === undefined ? 0 : M[a][b];
+      while (improved && guard++ < 60){
+        improved = false;
+        for (let i = 1; i < n; i++){
+          let f = 0, r = 0;
+          for (let j = i + 1; j <= n; j++){
+            f += M[o[j - 1]][o[j]]; r += M[o[j]][o[j - 1]];
+            const was = M[o[i - 1]][o[i]] + f + e(o[j], o[j + 1]), now = M[o[i - 1]][o[j]] + r + e(o[i], o[j + 1]);
+            if (now < was - 1e-6){ for (let a = i, b = j; a < b; a++, b--){ const t = o[a]; o[a] = o[b]; o[b] = t; } improved = true; f = 0; r = 0; for (let k = i + 1; k <= j; k++){ f += M[o[k - 1]][o[k]]; r += M[o[k]][o[k - 1]]; } }
+          }
+        }
+        for (let len = 1; len <= 3; len++) for (let i = 1; i + len - 1 <= n; i++){
+          const a = o[i - 1], s = o[i], t = o[i + len - 1], b = o[i + len];
+          const gain = M[a][s] + e(t, b) - e(a, b);
+          let bj = -1, bd = -1e-6;
+          for (let j = 0; j <= n; j++){
+            if (j >= i - 1 && j <= i + len - 1) continue;
+            const d = M[o[j]][s] + e(t, o[j + 1]) - e(o[j], o[j + 1]) - gain;
+            if (d < bd){ bd = d; bj = j; }
+          }
+          if (bj >= 0){ const seg = o.splice(i, len); o.splice(bj < i ? bj + 1 : bj - len + 1, 0, ...seg); improved = true; }
+        }
+      }
+      const c = cost(o.slice(1));
+      if (c < bc){ bc = c; best = o.slice(1); }
+    });
+    return best.map(i => stops[i - 1]);
+  }
+  return { areas, locate, travel, solve, via, START:{ sw:{ node:'A' }, e:{ node:'L' } } };
+})();
+
+/* ---------- map & route ---------- */
+const VIEWS = { '西1':['W1',36,40,520,660], '西2':['W2',540,40,466,660], '南1':['S',18,85,517,440], '南2':['S',530,85,470,450],
+  '東1':['E',680,140,335,360], '東2':['E',345,140,345,360], '東3':['E',30,140,330,360], '東7':['E7',75,80,460,600] };
+CIRCLES.forEach(c => { c._loc = VENUE.locate(c); });
+const plan = Object.assign({ day:0, src:'', start:'sw', prio:[], done:[] }, (v => v && typeof v === 'object' ? v : {})(store.get(K.route, null)));
+if (!Array.isArray(plan.prio)) plan.prio = [];
+if (!Array.isArray(plan.done)) plan.done = [];
+if (!VENUE.START[plan.start]) plan.start = 'sw';
+{
+  const jst = new Date(Date.now() + 9 * 36e5), n = jst.getUTCFullYear() === 2026 && jst.getUTCMonth() === 11 ? jst.getUTCDate() - 28 : 0;
+  plan.day = n >= 1 && n <= 3 ? n : ([1, 2, 3].includes(plan.day) ? plan.day : 2);
+}
+const savePlan = () => store.set(K.route, plan);
+let legSel = 0, legs = [], routeKey = '';
+function routeSource(){
+  const pool = CIRCLES.filter(c => !c.absent && c._loc && onDay(c, plan.day));
+  const by = { fav:pool.filter(c => favs.has(c.id)), memo:pool.filter(c => memoOf(c.id).trim()), main:pool.filter(c => c.focus === 'main' && matches(c, true)), filter:pool.filter(c => matches(c, true)) };
+  const src = by[plan.src] ? plan.src : by.fav.length ? 'fav' : 'main';
+  return { by, src, list:by[src] };
+}
+function buildRoute(list, startId){
+  const m = new Map();
+  list.forEach(c => { const k = c._loc.key; if (!m.has(k)) m.set(k, Object.assign({ circles:[] }, c._loc)); m.get(k).circles.push(c); });
+  const all = Array.from(m.values()), isP = s => s.circles.some(c => plan.prio.includes(c.id));
+  const first = VENUE.solve(VENUE.START[startId], all.filter(isP));
+  const rest = VENUE.solve(first.length ? first[first.length - 1] : VENUE.START[startId], all.filter(s => !isP(s)));
+  const order = first.concat(rest);
+  let total = 0, at = VENUE.START[startId];
+  order.forEach((s, i) => { s.no = i + 1; s.hop = VENUE.travel(at, s); s.prev = at; total += s.hop.d; at = s; });
+  return { order, total };
+}
+const walkText = m => t('rt_walk', Math.max(50, Math.round(m / 50) * 50));
+function renderRoute(){
+  const { by, src, list } = routeSource();
+  const seg = (name, cur, opts) => '<div class="seg rt-seg" role="group" aria-label="' + esc(t('rt_' + name)) + '">' + opts.map(([v, l]) =>
+    '<button type="button" data-rt="' + name + '" data-val="' + v + '" aria-pressed="' + (String(cur) === String(v)) + '">' + esc(l) + '</button>').join('') + '</div>';
+  $('#rtCtl').innerHTML =
+    '<div class="rt-row"><b>' + esc(t('rt_day')) + '</b>' + seg('day', plan.day, [1, 2, 3].map(n => [n, t('rt_dayn', n)])) + '</div>' +
+    '<div class="rt-row"><b>' + esc(t('rt_src')) + '</b><div class="rt-chips">' + ['fav', 'memo', 'main', 'filter'].map(v =>
+      '<button type="button" class="chip" data-rt="src" data-val="' + v + '" aria-pressed="' + (src === v) + '">' + esc(t('rt_src_' + v)) + ' ' + by[v].length + '</button>').join('') + '</div></div>' +
+    '<div class="rt-row"><b>' + esc(t('rt_start')) + '</b>' + seg('start', plan.start, [['sw', t('rt_sw')], ['e', t('rt_e')]]) + '</div>';
+  const key = JSON.stringify([plan.day, plan.start, plan.prio, list.map(c => c.id)]);
+  const box = $('#rtOut');
+  if (!list.length){ routeKey = ''; legs = []; box.innerHTML = '<p class="empty">' + esc(t(src === 'fav' ? 'rt_empty_fav' : src === 'memo' ? 'rt_empty_memo' : 'rt_empty')) + '</p>'; return; }
+  if (key !== routeKey){
+    routeKey = key; legSel = -1;
+    const r = buildRoute(list, plan.start), other = buildRoute(list, plan.start === 'sw' ? 'e' : 'sw');
+    renderRoute.sum = [r.order.length, r.total, other.total];
+    /* `other` shares no stop objects with r, so r's numbering is intact */
+    legs = [];
+    r.order.forEach(s => { const L = legs[legs.length - 1]; if (L && L.hall === s.hall) L.stops.push(s); else legs.push({ hall:s.hall, area:s.area, stops:[s] }); });
+  }
+  const isDone = s => s.circles.every(c => plan.done.includes(c.id));
+  const next = legs.flatMap(l => l.stops).find(s => !isDone(s));
+  if (legSel < 0 || legSel >= legs.length) legSel = Math.max(0, legs.findIndex(l => l.stops.includes(next)));
+  const [n, tot, oth] = renderRoute.sum, L = legs[legSel];
+  const left = legs.reduce((a, l) => a + l.stops.filter(s => !isDone(s)).length, 0);
+  box.innerHTML =
+    '<p class="rt-sum"><b>' + esc(t('rt_sum', n, left)) + '</b> ' + esc(walkText(tot)) + ' ・ ' + esc(t(plan.start === 'sw' ? 'rt_other_e' : 'rt_other_sw', Math.round(oth / 50) * 50)) + '</p>' +
+    '<ol class="rt-legs">' + legs.map((l, i) => { const d = l.stops.every(isDone);
+      return '<li><button type="button" data-leg="' + i + '" aria-pressed="' + (i === legSel) + '"' + (d ? ' class="is-done"' : '') + '><span lang="ja">' + esc(l.hall) + '</span><small>' + (d ? '✓' : esc(t('rt_n', l.stops.length))) + '</small></button></li>'; }).join('') + '</ol>' +
+    '<div class="rt-main"><div class="rt-map">' + mapSVG(L, isDone, next) + '</div>' +
+    '<ol class="rt-list">' + L.stops.map(s => {
+      return '<li class="' + (isDone(s) ? 'is-done' : s === next ? 'is-next' : '') + '" id="rt-' + s.no + '"><span class="rt-no">' + s.no + '</span><div class="rt-body">' + s.circles.map(c => {
+        const p = plan.prio.includes(c.id), d = plan.done.includes(c.id), m = memoOf(c.id).trim();
+        return '<div class="rt-c"><button type="button" class="rt-name" data-jump="' + c.id + '"><b lang="ja">' + esc(c.block + c.space) + '</b> <span lang="ja">' + esc(c.circle) + '</span></button>' +
+          (s.wall ? '<span class="tag type">' + esc(t('rt_wall')) + '</span>' : '') + (m ? '<div class="rt-memo">📝 ' + esc(m) + '</div>' : '') +
+          '<div class="rt-acts"><button type="button" class="chip" data-rt="done" data-val="' + c.id + '" aria-pressed="' + d + '">✓ ' + esc(t('rt_done')) + '</button>' +
+          '<button type="button" class="chip" data-rt="prio" data-val="' + c.id + '" aria-pressed="' + p + '">⚡ ' + esc(t('rt_prio')) + '</button></div></div>';
+      }).join('') + '</div></li>'; }).join('') +
+    (legSel < legs.length - 1 ? '<li class="rt-go"><button type="button" class="btn primary" data-leg="' + (legSel + 1) + '">' + esc(t('rt_next', legs[legSel + 1].hall)) + ' →</button></li>' : '') + '</ol></div>';
+}
+function mapSVG(L, isDone, next){
+  const v = VIEWS[L.hall];
+  if (!v) return '<p class="rt-corp">' + esc(t('rt_corp', L.hall)) + '</p>';
+  const [ak, x, y, w, h] = v, A = VENUE.areas[ak], inV = px => px >= x && px <= x + w, f = n => Math.round(n * 10) / 10;
+  const o = [];
+  A.rows.forEach(r => r.forEach(c => {
+    if (!inV(c.x)) return;
+    c.segs.forEach(s => o.push('<rect class="m-b" x="' + f(c.x - 11) + '" y="' + s[0] + '" width="22" height="' + f(s[1] - s[0]) + '"/><path class="m-l" d="M' + f(c.x) + ' ' + s[0] + 'V' + s[1] + '"/>'));
+  }));
+  Object.keys(A.walls).forEach(b => Object.keys(A.walls[b]).forEach(n => { const p = A.walls[b][n]; if (inV(p[0])) o.push('<rect class="m-b" x="' + f(p[0] - 5) + '" y="' + f(p[1] - 5) + '" width="10" height="10"/>'); }));
+  const txt = [];
+  A.rows.forEach(r => r.forEach(c => { if (!inV(c.x)) return; const g = c.segs, k = g.length === 1 ? g[0][1] + 13 : g.length === 4 && ak !== 'E' ? (g[2][1] + g[3][0]) / 2 : ak === 'E' ? (g[1][1] + g[2][0]) / 2 : ak === 'S' ? (g[1][1] + g[2][0]) / 2 : (g[0][1] + g[1][0]) / 2;
+    txt.push('<text class="m-t" x="' + f(c.x) + '" y="' + f(k + 5) + '" lang="ja">' + c.n + '</text>'); }));
+  A.g.forEach(g => { if (inV(g.ax)) o.push('<g class="m-g"><circle cx="' + g.ax + '" cy="' + g.y + '" r="5"/><text x="' + g.ax + '" y="' + (g.y + (ak === 'E7' ? -9 : ak === 'E' ? -8 : 17)) + '">' + esc(t('rt_gate_' + g.dir)) + '</text></g>'); });
+  const line = (p, q) => { const c = VENUE.via(ak, p, q)[1]; const px = p.x === undefined ? p.ax : p.x, qx = q.x === undefined ? q.ax : q.x;
+    return 'M' + [f(px), f(p.y)] + 'L' + [f(p.ax), f(p.y)] + (c === null ? '' : 'L' + [f(p.ax), c] + 'L' + [f(q.ax), c]) + 'L' + [f(q.ax), f(q.y)] + 'L' + [f(qx), f(q.y)]; };
+  const paths = [];
+  L.stops.forEach(s => {
+    if (s.prev.area === ak) paths.push(line(s.prev, s)); else if (s.hop.in) paths.push(line(s.hop.in, s));
+  });
+  const last = L.stops[L.stops.length - 1], nl = legs[legs.indexOf(L) + 1];
+  if (nl){ const s = nl.stops[0]; if (s.area === ak) paths.push(line(last, s)); else if (s.hop.out) paths.push(line(last, s.hop.out)); }
+  const placed = [];
+  L.stops.forEach(s => {
+    const dir = s.ax < s.x ? -1 : 1;
+    s.px = s.x;
+    for (const k of [0, 1, 2, 3, 4]){ const X = s.x + dir * k * 16; if (X < x + 8 || X > x + w - 8) break; if (placed.every(q => Math.hypot(q[0] - X, q[1] - s.y) >= 15.5)){ s.px = X; break; } }
+    placed.push([s.px, s.y]);
+  });
+  const lead = L.stops.filter(s => s.px !== s.x).map(s => 'M' + f(s.x) + ' ' + f(s.y) + 'H' + f(s.px)).join('');
+  const pins = '<path class="m-e" d="' + lead + '"/>' + L.stops.slice().reverse().map(s => '<g class="m-p' + (isDone(s) ? ' is-done' : s === next ? ' is-next' : '') + '" data-stop="' + s.no + '"><title>' + s.no + '. ' + esc(s.circles.map(c => c.block + c.space + ' ' + c.circle).join(' / ')) + '</title><circle cx="' + f(s.px) + '" cy="' + f(s.y) + '" r="8"/><text x="' + f(s.px) + '" y="' + f(s.y + 3.8) + '">' + s.no + '</text></g>').join('');
+  return '<svg viewBox="' + [x, y, w, h].join(' ') + '" role="img" aria-label="' + esc(t('rt_mapof', L.hall)) + '">' + o.join('') + txt.join('') + '<path class="m-r" d="' + paths.join('') + '"/>' + pins + '</svg>';
+}
+function routeAct(el){
+  const k = el.dataset.rt, v = el.dataset.val;
+  if (k === 'done' || k === 'prio'){ const a = plan[k], i = a.indexOf(v); if (i < 0) a.push(v); else a.splice(i, 1); }
+  else plan[k] = k === 'day' ? +v : v;
+  savePlan(); renderRoute();
+  const b = $('#route [data-rt="' + k + '"][data-val="' + CSS.escape(v) + '"]'); if (b) b.focus({ preventScroll:true });
 }
 
 /* ---------- X embed (lazy) ---------- */
@@ -920,7 +1270,8 @@ function toggleFav(id){
     btn.setAttribute('aria-label', t(on ? 'fav_remove' : 'fav_add'));
     btn.title = t(on ? 'fav_remove' : 'fav_add');
   }
-  renderStrip(new Set(CIRCLES.filter(matches).map(c => c.id)));
+  renderStrip(new Set(CIRCLES.filter(c => matches(c)).map(c => c.id)));
+  renderRoute();
 }
 function openMemo(btn){
   const box = $('.memo', btn.closest('.card'));
@@ -936,6 +1287,7 @@ function saveMemo(ta){
   if (ok) memos = next;
   st.textContent = t(ok ? 'memo_saved' : 'memo_fail');
   st.classList.toggle('err', !ok);
+  renderRoute();
 }
 document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.memo) saveMemo(e.target); });
 window.addEventListener('storage', e => {
@@ -945,11 +1297,14 @@ window.addEventListener('storage', e => {
   if (!(a && a.dataset && a.dataset.memo)) renderList();
 });
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-act],[data-jump],[data-day],[data-group],[data-lang]');
+  const el = e.target.closest('[data-act],[data-jump],[data-day],[data-group],[data-lang],[data-rt],[data-leg],[data-stop]');
   if (!el) return;
   if (el.dataset.act === 'fav') return toggleFav(el.dataset.id);
   if (el.dataset.act === 'memo') return openMemo(el);
   if (el.dataset.act === 'embed') return toggleEmbed(el);
+  if (el.dataset.rt) return routeAct(el);
+  if (el.dataset.leg){ legSel = +el.dataset.leg; renderRoute(); $('.rt-legs').scrollIntoView({ block:'nearest' }); return; }
+  if (el.dataset.stop){ const li = $('#rt-' + el.dataset.stop); if (li) li.scrollIntoView({ block:'nearest' }); return; }
   if (el.dataset.jump) return jumpTo(el.dataset.jump);
   if (el.dataset.day){ state.day = el.dataset.day; renderControls(); renderList(); return; }
   if (el.dataset.group){
@@ -974,7 +1329,7 @@ $('#themeBtn').addEventListener('click', () => {
 
 if (theme) document.documentElement.dataset.theme = theme;
 renderAll();
-window.__C109 = { CIRCLES, state, favs };
+window.__C109 = { CIRCLES, state, favs, VENUE, plan };
 })();
 </script>
 </body>
