@@ -145,6 +145,12 @@ h2{font-size:1.2rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:.86rem;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
+.memo{display:grid;gap:4px;min-width:0}
+.memo[hidden]{display:none}
+.memo-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--accent-ink)}
+.memo-status{font-weight:400;color:var(--muted)}
+.memo-status.err{color:var(--warn);font-weight:700}
+.memo textarea{width:100%;min-height:84px;max-height:320px;resize:vertical;field-sizing:content;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:9px 12px;font:inherit;font-size:16px;line-height:1.5}
 .embed{border-top:1px dashed var(--line);padding-top:10px;min-width:0}
 .embed-status{font-size:.86rem;color:var(--muted);text-align:center;padding:8px 0}
 .embed .twitter-tweet{margin:0 auto!important}
@@ -589,7 +595,7 @@ const I18N = {
     wc_note:w=>'在 Comiket Web Catalog 以「'+w+'」搜尋時列出；頒布內容尚未確認。',
     type_book:'同人誌・插畫本', type_goods:'周邊', type_cosplay:'Cosplay 寫真集',
     focus_main:'主打', focus_partial:'部分相關', focus_unconfirmed:'未確認',
-    fav_only:'★ 只看收藏', search_ph:'搜尋社團、作者、攤位、商品…', reset:'清除篩選',
+    fav_only:'★ 只看收藏', memo_only:'📝 只看有筆記', memo_add:'📝 寫筆記', memo_label:'📝 我的筆記', memo_ph:'預算、想買的東西、已購買…', memo_hint:'自動儲存，只存在這台裝置', memo_saved:'已儲存', memo_fail:'無法儲存，請先複製文字備份', search_ph:'搜尋社團、作者、攤位、商品…', reset:'清除篩選',
     count:(n,t)=>'顯示 '+n+' / '+t+' 筆',
     island_title:'さくな・ろあ島：南1「m」區 攤位順序', island_hint:'依攤位號排列，並非實際平面圖。點一下可跳到該社團，★ 為已收藏。',
     list_title:'社團一覽', empty:'沒有符合條件的社團。', empty_day1:'目前沒有查到第 1 天（12/29）的結城さくな相關社團。',
@@ -619,7 +625,7 @@ const I18N = {
     wc_note:w=>'コミケWebカタログで「'+w+'」検索にヒット。頒布物は未確認。',
     type_book:'同人誌・イラスト本', type_goods:'グッズ', type_cosplay:'コスプレ写真集',
     focus_main:'メイン', focus_partial:'一部', focus_unconfirmed:'未確認',
-    fav_only:'★ お気に入りのみ', search_ph:'サークル・作者・スペース・頒布物で検索…', reset:'条件をクリア',
+    fav_only:'★ お気に入りのみ', memo_only:'📝 メモありのみ', memo_add:'📝 メモを書く', memo_label:'📝 自分用メモ', memo_ph:'予算・欲しいもの・購入済みなど…', memo_hint:'自動保存（この端末のみ）', memo_saved:'保存しました', memo_fail:'保存できません。テキストをコピーして控えてください', search_ph:'サークル・作者・スペース・頒布物で検索…', reset:'条件をクリア',
     count:(n,t)=>n+' / '+t+' 件を表示',
     island_title:'さくな・ろあ島：南1「ｍ」ブロック スペース順', island_hint:'スペース番号順で、実際の配置図ではありません。タップでカードへ移動、★はお気に入り。',
     list_title:'サークル一覧', empty:'条件に合うサークルがありません。', empty_day1:'1日目（12/29）の結城さくな関連サークルは見つかっていません。',
@@ -647,14 +653,20 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
-const K = { lang:'c109sakuna:lang', theme:'c109sakuna:theme', favs:'c109sakuna:favs' };
+const K = { lang:'c109sakuna:lang', theme:'c109sakuna:theme', favs:'c109sakuna:favs', memos:'c109sakuna:memos' };
 
 let lang = store.get(K.lang, null);
 if (lang !== 'zh' && lang !== 'ja') lang = (navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'zh';
 let theme = store.get(K.theme, null);
 if (theme !== 'light' && theme !== 'dark') theme = null;
 const favs = new Set((store.get(K.favs, []) || []).filter(id => typeof id === 'string'));
-const state = { day:'all', types:new Set(), focus:new Set(), tal:new Set(), q:'', favOnly:false };
+const readMemos = () => {
+  const v = store.get(K.memos, {});
+  return Object.assign(Object.create(null), v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+};
+let memos = readMemos();
+const memoOf = id => typeof memos[id] === 'string' ? memos[id] : '';
+const state = { memoOnly:false, day:'all', types:new Set(), focus:new Set(), tal:new Set(), q:'', favOnly:false };
 const BY_ID = {};
 CIRCLES.forEach(c => {
   BY_ID[c.id] = c;
@@ -684,14 +696,16 @@ function matches(c){
   if (state.focus.size && !state.focus.has(c.focus)) return false;
   if (state.tal.size && !c._tal.some(k => state.tal.has(k))) return false;
   if (state.favOnly && !favs.has(c.id)) return false;
+  if (state.memoOnly && !memoOf(c.id).trim()) return false;
   if (state.q){
     const terms = norm(state.q).split(/\s+/).filter(Boolean);
-    if (!terms.every(tm => c._hay.includes(tm))) return false;
+    const hay = c._hay + ' ' + norm(memoOf(c.id));
+    if (!terms.every(tm => hay.includes(tm))) return false;
   }
   return true;
 }
 function resetFilters(){
-  state.day = 'all'; state.types.clear(); state.focus.clear(); state.tal.clear(); state.q = ''; state.favOnly = false;
+  state.day = 'all'; state.types.clear(); state.focus.clear(); state.tal.clear(); state.q = ''; state.favOnly = false; state.memoOnly = false;
   $('#q').value = '';
   renderControls(); renderList();
 }
@@ -725,18 +739,19 @@ function renderControls(){
     '<button type="button" data-day="' + d[0] + '" aria-pressed="' + (state.day === d[0]) + '">' + esc(d[1]) + '</button>').join('');
   const chip = (group, val, label) =>
     '<button type="button" class="chip" data-group="' + group + '" data-val="' + val + '" aria-pressed="' +
-    (group === 'fav' ? state.favOnly : state[group].has(val)) + '">' + esc(label) + '</button>';
+    (group === 'fav' ? state.favOnly : group === 'memo' ? state.memoOnly : state[group].has(val)) + '">' + esc(label) + '</button>';
   $('#talChips').innerHTML = TALENT_KEYS.map(k =>
     '<button type="button" class="chip tal" style="--tc:' + TALENTS[k].color + '" data-group="tal" data-val="' + k + '" aria-pressed="' +
     state.tal.has(k) + '"><span lang="ja">' + esc(TALENTS[k][lang]) + '</span> <small>' + CIRCLES.filter(c => c._tal.includes(k)).length + '</small></button>').join('');
   $('#chips').innerHTML =
-    chip('fav', '1', t('fav_only')) + '<span class="chip-sep" aria-hidden="true"></span>' +
+    chip('fav', '1', t('fav_only')) + chip('memo', '1', t('memo_only')) + '<span class="chip-sep" aria-hidden="true"></span>' +
     ['main', 'partial', 'unconfirmed'].map(f => chip('focus', f, t('focus_' + f))).join('') +
     '<span class="chip-sep" aria-hidden="true"></span>' +
     ['book', 'goods', 'cosplay'].map(tp => chip('types', tp, TYPE_ICON[tp] + ' ' + t('type_' + tp))).join('');
 }
 function cardHTML(c){
   const fav = favs.has(c.id);
+  const memo = memoOf(c.id);
   const items = (c.items && c.items[lang]) || [];
   const tags = c._tal.map(k => '<span class="tag tal" style="--tc:' + TALENTS[k].color + '" lang="ja">' + esc(TALENTS[k][lang]) + '</span>');
   tags.push('<span class="tag focus-' + c.focus + '">' + esc(t('focus_' + c.focus)) + '</span>');
@@ -754,6 +769,7 @@ function cardHTML(c){
   } else {
     acts.push('<a class="btn" href="' + esc(xSearch('"' + c.circle + '" C109')) + '"' + ext + '>' + esc(t('btn_search')) + ' ↗</a>');
   }
+  if (!memo) acts.push('<button type="button" class="btn" data-act="memo" data-id="' + c.id + '">' + esc(t('memo_add')) + '</button>');
   (c.links || []).forEach(l => acts.push('<a class="btn" href="' + esc(l.url) + '"' + ext + '>' + esc(l.label[lang]) + ' ↗</a>'));
   const by = (c.author ? '<span lang="ja">' + esc(c.author) + '</span>' : '') +
     (c.handle ? (c.author ? ' ・ ' : '') + '<a href="https://x.com/' + esc(c.handle) + '"' + ext + '>@' + esc(c.handle) + '</a>' : '');
@@ -769,6 +785,9 @@ function cardHTML(c){
     (items.length ? '<ul class="items">' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>'
                   : '<ul class="items none"><li>' + esc(t('items_none')) + '</li></ul>') +
     (note ? '<p class="note">' + esc(note) + '</p>' : '') +
+    '<div class="memo"' + (memo ? '' : ' hidden') + '><div class="memo-head"><label for="memo-' + c.id + '">' + esc(t('memo_label')) + '</label>' +
+    '<span class="memo-status" role="status">' + esc(t('memo_hint')) + '</span></div>' +
+    '<textarea id="memo-' + c.id + '" data-memo="' + c.id + '" rows="3" maxlength="5000" placeholder="' + esc(t('memo_ph')) + '">\n' + esc(memo) + '</textarea></div>' +
     '<div class="actions">' + acts.join('') + '</div>' +
     '<div class="embed" hidden></div></article>';
 }
@@ -903,16 +922,40 @@ function toggleFav(id){
   }
   renderStrip(new Set(CIRCLES.filter(matches).map(c => c.id)));
 }
+function openMemo(btn){
+  const box = $('.memo', btn.closest('.card'));
+  box.hidden = false; btn.remove();
+  $('textarea', box).focus();
+}
+function saveMemo(ta){
+  const id = ta.dataset.memo, st = $('.memo-status', ta.closest('.memo'));
+  const next = readMemos();
+  if (ta.value.trim()) next[id] = ta.value; else delete next[id];
+  let ok = true;
+  try{ localStorage.setItem(K.memos, JSON.stringify(next)); }catch(e){ ok = false; if (ta.value.trim()) memos[id] = ta.value; else delete memos[id]; }
+  if (ok) memos = next;
+  st.textContent = t(ok ? 'memo_saved' : 'memo_fail');
+  st.classList.toggle('err', !ok);
+}
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.memo) saveMemo(e.target); });
+window.addEventListener('storage', e => {
+  if (e.key !== K.memos && e.key !== null) return;
+  memos = readMemos();
+  const a = document.activeElement;
+  if (!(a && a.dataset && a.dataset.memo)) renderList();
+});
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act],[data-jump],[data-day],[data-group],[data-lang]');
   if (!el) return;
   if (el.dataset.act === 'fav') return toggleFav(el.dataset.id);
+  if (el.dataset.act === 'memo') return openMemo(el);
   if (el.dataset.act === 'embed') return toggleEmbed(el);
   if (el.dataset.jump) return jumpTo(el.dataset.jump);
   if (el.dataset.day){ state.day = el.dataset.day; renderControls(); renderList(); return; }
   if (el.dataset.group){
     const g = el.dataset.group, v = el.dataset.val;
     if (g === 'fav') state.favOnly = !state.favOnly;
+    else if (g === 'memo') state.memoOnly = !state.memoOnly;
     else if (state[g].has(v)) state[g].delete(v); else state[g].add(v);
     renderControls(); renderList(); return;
   }
